@@ -24328,18 +24328,19 @@ function pnKuspeCiz(B, H) {
     if (!r.tarih) { toast(T("Hesaba işlemek için satıra tarih yazın."), true); return null; }
     return { hesap_id, tarih: r.tarih, yon: +r.tutar >= 0 ? "Giren" : "Çıkan", tutar: +r.tutar, kategori_id: kat.id, isletme_id: V.ayar.isletme_id || sirketIslId(), aciklama1: r.alici || T("Küspe satışı"),
       aciklama2: [T("Küspe"), kisiAd(r.kisi_id), +r.miktar > 0 ? `${pnN(+r.miktar, 3)} ${T("ton")}` : "", r.aciklama].filter(Boolean).join(" · "), kaynak: "pnkuspe", kid: r.id }; };
-  // hak: kota × ilk oran; teslim kotanın eşiğine (%90) ulaşınca kota × ek oran daha
-  const hk = hak.map(m => { const sat = L.filter(x => +x.kisi_id === m.kisi_id), ton = m.B / 1000, tes = m.B ? (m.oz?.net || 0) / m.B : 0, ilk = ton * oran, ek = ton * ekO, ok = m.B > 0 && tes >= esik - 1e-9;
+  // hak: kota × ilk oran; teslim kotanın eşiğine (%90) ulaşınca kota × ek oran daha. Hak edişler en yakın tam tona yuvarlanır (fabrika küsuratlı ton vermez)
+  const tn = v => pnN(v, Math.abs(v % 1) > 0.0005 ? 1 : 0);
+  const hk = hak.map(m => { const sat = L.filter(x => +x.kisi_id === m.kisi_id), ton = m.B / 1000, tes = m.B ? (m.oz?.net || 0) / m.B : 0, ilk = Math.round(ton * oran + 1e-9), ek = Math.round(ton * ekO + 1e-9), ok = m.B > 0 && tes >= esik - 1e-9;
     const mk = sat.reduce((t, x) => t + +x.miktar, 0), top = ilk + (ok ? ek : 0); return { m, ton, tes, ilk, ek, ok, mk, top, kalan: top - mk, tu: sat.reduce((t, x) => t + +x.tutar, 0) }; });
   const S2 = k => hk.reduce((t, x) => t + x[k], 0), pc = v => { const x = Math.round(v * 1000) / 10; return pnN(x, x % 1 ? 1 : 0); };
   B.innerHTML = `
     <section class="panel"><div class="panel-h"><h2>${T("Küspe hakkı")}</h2><span class="muted">${T("Kota × %{o}; teslim kotanın %{e}'ına ulaşınca kota × %{k} daha", { o: pc(oran), e: pc(esik), k: pc(ekO) })}</span></div>
       ${hk.length ? `<div class="tw"><table class="t"><thead><tr><th>${T("Müstahsil")}</th><th class="r">${T("Kota (ton)")}</th><th class="r" title="${esc(T("Teslim edilen / kota"))}">${T("Teslim")}</th><th class="r">${T("İlk hak %{o}", { o: pc(oran) })}</th>
           <th class="r" title="${esc(T("Teslim kotanın %{e}'ına ulaşınca verilir", { e: pc(esik) }))}">${T("Ek hak %{k}", { k: pc(ekO) })}</th><th class="r">${T("Toplam hak")}</th><th class="r">${T("Satılan")}</th><th class="r">${T("Kalan")}</th><th class="r">${T("Tutar")}</th></tr></thead>
-        <tbody>${hk.map(x => `<tr><td>${esc(kisiAd(x.m.kisi_id))}</td><td class="r num">${pnTon(x.m.B)}</td><td class="r num">${x.m.B ? pnYuzde(x.tes, 1) : ""}</td><td class="r num">${pnN(x.ilk, 1)}</td>
-          <td class="r num">${x.ok ? pnN(x.ek, 1) : `<span class="faint" title="${esc(T("Teslim kotanın %{e}'ına ulaşınca verilir", { e: pc(esik) }))}">(${pnN(x.ek, 1)})</span>`}</td><td class="r num"><b>${pnN(x.top, 1)}</b></td>
-          <td class="r num">${pnN(x.mk, 1)}</td><td class="r num ${x.kalan < -0.05 ? "neg" : ""}">${pnN(x.kalan, 1)}</td><td class="r num">${nf2.format(x.tu)}</td></tr>`).join("")}
-          ${hk.length > 1 ? `<tr class="tot"><td>${T("Toplam")}</td><td class="r num">${pnN(S2("ton"), 1)}</td><td></td><td class="r num">${pnN(S2("ilk"), 1)}</td><td class="r num">${pnN(hk.filter(x => x.ok).reduce((t, x) => t + x.ek, 0), 1)}</td><td class="r num">${pnN(S2("top"), 1)}</td><td class="r num">${pnN(S2("mk"), 1)}</td><td class="r num">${pnN(S2("kalan"), 1)}</td><td class="r num">${nf2.format(S2("tu"))}</td></tr>` : ""}</tbody></table></div>
+        <tbody>${hk.map(x => `<tr><td>${esc(kisiAd(x.m.kisi_id))}</td><td class="r num">${pnTon(x.m.B)}</td><td class="r num">${x.m.B ? pnYuzde(x.tes, 1) : ""}</td><td class="r num">${tn(x.ilk)}</td>
+          <td class="r num">${x.ok ? tn(x.ek) : `<span class="faint" title="${esc(T("Teslim kotanın %{e}'ına ulaşınca verilir", { e: pc(esik) }))}">(${tn(x.ek)})</span>`}</td><td class="r num"><b>${tn(x.top)}</b></td>
+          <td class="r num">${tn(x.mk)}</td><td class="r num ${x.kalan < -0.05 ? "neg" : ""}">${tn(Math.abs(x.kalan) < 0.0005 ? 0 : x.kalan)}</td><td class="r num">${nf2.format(x.tu)}</td></tr>`).join("")}
+          ${hk.length > 1 ? `<tr class="tot"><td>${T("Toplam")}</td><td class="r num">${tn(S2("ton"))}</td><td></td><td class="r num">${tn(S2("ilk"))}</td><td class="r num">${tn(hk.filter(x => x.ok).reduce((t, x) => t + x.ek, 0))}</td><td class="r num">${tn(S2("top"))}</td><td class="r num">${tn(S2("mk"))}</td><td class="r num">${tn(Math.abs(S2("kalan")) < 0.0005 ? 0 : S2("kalan"))}</td><td class="r num">${nf2.format(S2("tu"))}</td></tr>` : ""}</tbody></table></div>
         <div class="hint yrd" style="padding:8px 16px 12px">${T("Parantez içindeki ek hak, teslim kotanın %{e}'ına ulaşınca hakka eklenir. Oranlar Fiyatlar ve ayarlar sekmesinde.", { e: pc(esik) })}</div>`
         : `<div class="empty">${T("Bu sezon için kota yok.")}</div>`}</section>
     <section class="panel pn-uza"><div class="panel-h"><h2>${T("Küspe satışları")}</h2><span class="muted">${T("Miktar ve birim fiyat girilirse tutar ikisinin çarpımıdır")}</span></div>

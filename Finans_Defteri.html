@@ -1414,6 +1414,7 @@ body.nt-boyutla,body.nt-boyutla *{cursor:var(--bycur,nwse-resize)!important;user
 .pr-iki>#ucBody>.panel{margin-top:0!important}
 @media (max-width:1400px){.pr-iki{grid-template-columns:minmax(0,1fr)}}
 .pr-izk{margin-top:16px}.pr-izk:empty{display:none}
+.dc-tarih{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto}
 /* düzenli kalem: birden çok işletme için tutar listesi */
 .sr-cok{display:flex;flex-direction:column;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px}
 .sr-cok-s{display:grid;grid-template-columns:auto minmax(0,1fr) 140px;gap:10px;align-items:center;padding:5px 10px;font-size:13px;cursor:pointer}
@@ -7913,6 +7914,8 @@ const EN = {
   "Küspe satışı": "Pulp sale",
   "Küspe satışını hesaba işlemek için güncel kurulum.sql dosyasını Supabase'te bir kez çalıştırın.": "To post pulp sales to an account, run the current kurulum.sql once in Supabase.",
   "Küspe satışını hesaba işlemek için güncel <span class='mono'>kurulum.sql</span> dosyasını Supabase'te (SQL Editor) bir kez çalıştırıp sayfayı yenileyin; \"Hesaba işle\" sütunu o zaman görünür.": "To post pulp sales to an account, run the current <span class='mono'>kurulum.sql</span> once in Supabase (SQL Editor) and refresh the page; the \"Post to account\" column appears then.",
+  "Hızlı tarih": "Quick date",
+  "Son durum": "Latest",
 };
 
 /* =====================================================================
@@ -12829,12 +12832,15 @@ async function depoCari(B) {
     S.api.belgeDurumlari().catch(() => null)]);   // null: belge bilgisi tablosu henüz kurulmamış
   if (!B.isConnected || ["hareket", "hizli", "kart", "cekdef"].includes(S.depo.tab)) return;   // yüklenirken başka sekmeye geçildiyse onun üstüne yazma
   const alisBaslik = t ? T("{ay} alış", { ay: ayAdi(+t.slice(5, 7) - 1) }) : T("Bu ay alış");
-  const tarihKutu = `<label class="f" style="flex-direction:row;align-items:center;gap:8px;margin-left:auto">${T("Tarih")}<input class="i" id="dcTar" style="width:132px"></label>${t ? `<button class="btn sm ghost" id="dcTarX">${T("Son duruma dön")}</button>` : ""}`;
+  // hızlı tarih: geçen ayın son günü (ay sonu mutabakatı) ve bugün (son durum); seçili olan basılı görünür
+  const gecenAySon = addDays(todayISO().slice(0, 7) + "-01", -1);
+  const tarihKutu = `<div class="dc-tarih"><div class="seg" role="group" aria-label="${esc(T("Hızlı tarih"))}"><button type="button" data-dch="${gecenAySon}" aria-pressed="${t === gecenAySon}" title="${esc(fdate(gecenAySon))}">${T("{ay} sonu", { ay: ayAdi(+gecenAySon.slice(5, 7) - 1) })}</button><button type="button" data-dch="" aria-pressed="${!t}" title="${esc(T("Son durum"))}">${T("Bugün")}</button></div>
+    <label class="f" style="flex-direction:row;align-items:center;gap:8px">${T("Tarih")}<input class="i" id="dcTar" style="width:132px"></label></div>`;
   const isls = [...new Set(bak.map(r => r.isletme_id))].map(id => ({ id, ad: bak.find(r => r.isletme_id === id).isletme })).sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
   const tarihBagla = () => {
     const inp = $("#dcTar", B); if (!inp) return;
     dateField(inp, { mode: "past", value: t, onChange: v => { S.depo.cariTarih = v || ""; depoCari(B); } }); inp.placeholder = T("son durum");
-    $("#dcTarX", B)?.addEventListener("click", () => { S.depo.cariTarih = ""; depoCari(B); });
+    $$("[data-dch]", B).forEach(b => b.onclick = () => { S.depo.cariTarih = b.dataset.dch; depoCari(B); });
   };
   if (!isls.length) { B.innerHTML = `<div style="display:flex;gap:10px;margin-bottom:12px">${tarihKutu}</div><div class="panel"><div class="empty">${t ? T("Bu tarihte depo hareketi yok.") : T("Henüz depo hareketi yok. Ayarlar'dan Excel verilerini aktarabilir ya da <b>Yeni depo hareketi</b> ile başlayabilirsiniz.")}</div></div>`; tarihBagla(); return; }
   const acik = new Map(); // isletme|depo -> {cek, senet}

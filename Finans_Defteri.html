@@ -7983,6 +7983,24 @@ const EN = {
   "{n} fiş · brüt {k} ton (fire %{f})": "{n} slips · gross {k} t (waste {f}%)",
   "Havuç bedeli ÷ ekili alan ({a} da){b}": "Carrot revenue ÷ sown area ({a} da){b}",
   "Dekar başına": "Per decare",
+  "tarlalar": "fields",
+  "sökülen {a} da": "harvested {a} da",
+  "Alan yok: ÇKS'de pancar ekimini girin": "No area: enter the beet sowing in ÇKS",
+  "sezon tarlaları": "season fields",
+  "✎ ile düzenleyin · kutuları işaretleyince seçilenlerin toplamı görünür · kesintinin üzerine gelince dökümü görünür": "Edit with ✎ · tick the boxes to see the totals of the selected rows · hover over a deduction to see its breakdown",
+  "Ürün yılı": "Crop year",
+  "sezon": "season",
+  "Stoktan satılan önceki yılın ürünüyse hasat yılını yazın; boş bırakılırsa satışın sezonu sayılır. Verim bu yıla göre hesaplanır; alıcı hesabı ve destek satış sezonunda kalır.": "If this is last year's crop sold from stock, type the harvest year; empty means the sale's season. Yield uses this year; buyer accounts and support stay in the sale's season.",
+  "Ürün yılını 4 haneli yazın (ör. 2025).": "Type the crop year with 4 digits (e.g. 2025).",
+  "Ürün yılı satışın sezonundan ({s}) sonra olamaz.": "The crop year cannot be after the sale's season ({s}).",
+  "Hasat yılı; stoktan satılan önceki yılın ürünü koyu yazılır": "Harvest year; last year's crop sold from stock is in bold",
+  "{y} hasadı: hangi sezonda satılmış olursa olsun o yılın ürünü + elde kalan stok − başkasından alınan. Alan ÇKS'den.": "{y} harvest: that year's crop whatever season it was sold in + stock on hand − bought from others. Area from ÇKS.",
+  "{y} ürünü · verim": "{y} crop · yield",
+  "ÇKS'de alan yok": "no area in ÇKS",
+  "elde {k} ton dahil": "incl. {k} t on hand",
+  "sonraki sezonlarda satılan {k} ton dahil": "incl. {k} t sold in later seasons",
+  "{y} ürünü · elde kalan stok": "{y} crop · stock on hand",
+  "Henüz satılmamış ürün; verime eklenir. Satınca buradan düşün.": "Crop not yet sold; added to the yield. Reduce it here when you sell.",
 };
 
 /* =====================================================================
@@ -23894,7 +23912,12 @@ function trCiz() {
   const ileri = H.fis.filter(f => !f.teslim && f.tarih >= today), ilk = ileri.map(f => f.tarih).sort()[0];
   const bekT = Hp.top.kalanBek;
   B.innerHTML = `
-    <div class="grid pn-tiles">
+    <div class="grid pn-tiles hv-tiles">
+      ${(() => { /* alan: sezon tarlalarının toplamı (Tarla verimi tablosunun genel toplamıyla aynı); tarla girilmemişse ÇKS ya da elle yazılan */
+        const taA = V.tarla.filter(t => +t.sezon === +s).reduce((t, x) => t + (+x.alan || 0), 0), AL = taA > 0 ? { alan: taA, kaynak: "tarla" } : pnVerimAlan(V, s);
+        const HS = pnHasat(V, Hg), tlKg = oz.net ? Hg.top.urun / oz.net : 0, kay = { elle: T("elle"), cks: T("ÇKS"), tarla: T("sezon tarlaları") }[AL.kaynak] || "";
+        return `<div class="panel tile"><span class="eyebrow">${T("Ekili alan · verim")}</span><span class="v">${HS ? `${pnN(HS.verim, 0)} ${T("kg/da")} <small class="muted">${T("net")}</small>` : AL.alan ? `${pnN(AL.alan, 1)} ${T("da")}` : "—"}</span>
+          <span class="s">${AL.alan ? `${pnN(AL.alan, 1)} ${T("da")} (${esc(kay)})${HS && Math.abs(HS.alan - AL.alan) > 0.05 ? ` · ${T("sökülen {a} da", { a: pnN(HS.alan, 1) })}` : ""}` : T("Alan yok: ÇKS'de pancar ekimini girin")}${HS && tlKg ? ` · ${esc(money(HS.verim * tlKg))}/${T("da")}` : ""}</span></div>`; })()}
       <div class="panel tile"><span class="eyebrow">${T("Teslim edilen")}${H.ana ? ` · ${esc(H.ana)}` : ""}</span><span class="v">${esc(pnTon(oz.net))} ${T("ton")}</span>
         ${B0 ? `<div class="sd-bar" role="img" aria-label="${esc(T("Kota doluluğu: %{p}", { p: Math.round(pct) }))}"><i style="width:${pct.toFixed(1)}%"></i></div>` : ""}
         <span class="s">${B0 ? T("Kota {k} ton · %{p} · kalan {r} ton", { k: pnTon(B0), p: pnN(pct, 1), r: pnTon(Math.max(0, B0 - oz.net)) }) : T("Kota girilmemiş")}</span></div>
@@ -24466,6 +24489,12 @@ function pnKuspeCiz(B, H) {
 }
 
 /* ---------- kota ---------- */
+/* sezonun verimi (üst kutu): teslimi başlamış ve alanı girilmiş tarlaların neti / alanı (Tarla verimi tablosunun genel toplamıyla aynı) */
+function pnHasat(V, H) {
+  const T_ = V.tarla.filter(t => +t.sezon === +H.s && +t.alan > 0).map(t => ({ alan: +t.alan, net: pnOzet(H.fis.filter(f => f.tarla === t.ad)).net })).filter(x => x.net > 0);
+  const alan = T_.reduce((t, x) => t + x.alan, 0), net = T_.reduce((t, x) => t + x.net, 0);
+  return alan > 0 ? { alan, net, verim: net / alan } : null;
+}
 /* tarla verimi (Kota ve verim sekmesi): sezonun tarlaları ve fişlerde geçen tarla adları; verim = net / alan */
 function pnTarlaVerimHtml(H) {
   const tarlalar = TR.V.tarla.filter(t => +t.sezon === +H.s).sort(pnTaSira);   // sezon tarlaları tablosuyla aynı sıra; yalnız fişlerde geçen adlar sonda
@@ -25075,6 +25104,18 @@ async function hbAyarYaz(fn) { const a = JSON.parse(JSON.stringify(HB.V.ayar)); 
 const hbSezonYaz = (s, fn) => hbAyarYaz(a => { const x = (a.sezonlar[s] = a.sezonlar[s] || {}); fn(x); });
 
 // bir satırın tutarı, kesintileri ve neti (Excel: Tutar … Net Fiyat)
+/* ürün yılının verimi (ürün ürün): o yılın hasadı hangi sezonda satılmış olursa olsun (ürün yılı boşsa satışın sezonu),
+   üretim = giden − başkasından alınan + elde kalan stok (Fiyatlar ve oranlar › elde kalan); alan: o yılın ÇKS'sinde ekilen ürünü bu ürün olan tarlalar.
+   Gelir / da = verim × giden satışların ortalama net fiyatı (stok da bu fiyattan sayılır) */
+function hbVerim(V, y) {
+  const bugun = todayISO(), stok = (V.ayar.sezonlar[y] || {}).stok || {}, yilOf = x => +(x.urun_yili || x.sezon);
+  const R = V.sa.filter(x => yilOf(x) === +y).map(x => hbSatir(x, hbSA(V, +x.sezon), bugun));
+  const ck = u => (CK.V ? CK.V.ta.filter(r => +r.yil === +y && trFold(r.ekilen_urun || "").includes(trFold(u))).reduce((t, r) => t + (+r.ekilen_alan || 0), 0) : 0);
+  const urunler = [...new Set([...R.map(x => x.urun), ...Object.keys(stok).filter(u => +stok[u] > 0)])].sort((a, b) => (HB_URUN.indexOf(a) + 1 || 99) - (HB_URUN.indexOf(b) + 1 || 99) || a.localeCompare(b, "tr"));
+  return urunler.map(u => { const X = R.filter(x => x.urun === u), G = X.filter(x => x.m > 0), giden = G.reduce((t, x) => t + x.m, 0), alinan = -X.filter(x => x.m < 0).reduce((t, x) => t + x.m, 0);
+    const st = +stok[u] || 0, uretim = giden - alinan + st, alan = ck(u), tlKg = giden ? G.reduce((t, x) => t + x.net, 0) / giden : 0, onceki = G.filter(x => +x.sezon !== +y).reduce((t, x) => t + x.m, 0), sonra = G.filter(x => +x.sezon > +y).reduce((t, x) => t + x.m, 0);
+    return { urun: u, giden, alinan, stok: st, uretim, alan, verim: alan ? uretim / alan : null, tlKg, gelirDa: alan ? (uretim / alan) * tlKg : null, sonra }; });
+}
 function hbSatir(r, SA, bugun = todayISO()) {
   const O = SA.O, m = +r.miktar || 0, tu = (m * (+r.fiyat || 0)) / 1000, v = r.vergi, el = v === "ELÜS", kd = 1 + O.kdv, bs = 1 + O.bsmv;
   const gun = el ? dayDiff(r.tarih, r.odeme_tarihi || bugun) + 1 : 0, k = {};
@@ -25182,7 +25223,12 @@ function hbCiz() {
   $("#hbSzSec").onchange = e => sezGit(+e.target.value);
   const ort = H.kg ? (H.net / H.kg) * 1000 : 0;
   B.innerHTML = `
-    <div class="grid pn-tiles">
+    <div class="grid pn-tiles hv-tiles">
+      ${(() => { if (!CK.V && !HB.ckYuk) { HB.ckYuk = true; ckVeri().then(v => { CK.V = v; if (S.view === "tarim" && TR.urun === "hububat") hbCiz(); }).catch(() => {}); }
+        const VR = hbVerim(V, s), top = VR.reduce((t, x) => t + x.uretim, 0), stT = VR.reduce((t, x) => t + x.stok, 0);
+        return `<div class="panel tile" title="${esc(T("{y} hasadı: hangi sezonda satılmış olursa olsun o yılın ürünü + elde kalan stok − başkasından alınan. Alan ÇKS'den.", { y: s }))}"><span class="eyebrow">${T("{y} ürünü · verim", { y: s })}</span><span class="v">${top ? `${esc(pnTon(top))} ${T("ton")}` : "—"}</span>
+          ${VR.length ? VR.map(x => `<span class="s kv"><span>${esc(x.urun)}${x.alan ? ` · ${pnN(x.alan, 1)} ${T("da")}` : ""}</span><b>${x.verim != null ? `${pnN(x.verim, 0)} ${T("kg/da")}${x.gelirDa ? ` · ${esc(money(x.gelirDa))}/${T("da")}` : ""}` : `<span class="faint">${T("ÇKS'de alan yok")}</span>`}</b></span>`).join("") : `<span class="s">${T("Henüz satış yok")}</span>`}
+          ${stT || VR.some(x => x.sonra) ? `<span class="s">${[stT ? T("elde {k} ton dahil", { k: pnTon(stT) }) : "", VR.some(x => x.sonra) ? T("sonraki sezonlarda satılan {k} ton dahil", { k: pnTon(VR.reduce((t, x) => t + x.sonra, 0)) }) : ""].filter(Boolean).join(" · ")}</span>` : ""}</div>`; })()}
       <div class="panel tile"><span class="eyebrow">${T("Teslim edilen")}</span><span class="v">${esc(pnTon(H.kg))} ${T("ton")}</span>
         <span class="s">${H.U.filter(u => u.kg).map(u => `${esc(u.urun)} ${pnTon(u.kg)} ${T("ton")}`).join(" · ") || T("Henüz satış yok")}${H.giden.length ? ` · ${T("{n} araç", { n: H.giden.length })}` : ""}</span></div>
       <div class="panel tile"><span class="eyebrow">${T("Satış tutarı")}</span><span class="v">${money(H.tu)}</span><span class="s">${T("Kesintiler {k}", { k: money(H.kesinti + H.banka) })}</span></div>
@@ -25210,17 +25256,18 @@ const hbKesTitle = r => [...HB_KES.filter(([k]) => r.k[k]).map(([k, l]) => `${T(
 
 /* ---------- satışlar ---------- */
 // satış alanları: üstteki giriş formu ve düzenleme çekmecesi aynı kutuları kullanır — [alan, kimlik, etiket, tür, genişlik, öneri listesi]
-const HB_ALAN = [["tarih", "T", "Tarih", "tarih", 118], ["urun", "U", "Ürün", "metin", 92, "hbUrunL"], ["cesit", "C", "Çeşit", "metin", 100, "hbCesitL"], ["kullanim", "Ku", "Kullanım", "metin", 96, "hbKulL"],
+const HB_ALAN = [["tarih", "T", "Tarih", "tarih", 118], ["urun", "U", "Ürün", "metin", 92, "hbUrunL"], ["urun_yili", "Uy", "Ürün yılı", "yil", 78], ["cesit", "C", "Çeşit", "metin", 100, "hbCesitL"], ["kullanim", "Ku", "Kullanım", "metin", 96, "hbKulL"],
   ["mustahsil", "M", "Müstahsil", "metin", 110, "hbMusL"], ["miktar", "Mk", "Miktar (kg)", "sayi", 96], ["fiyat", "F", "Fiyat (TL/ton)", "sayi", 96, "hbFiyatL"], ["vergi", "V", "Vergi", "vergi", 100],
   ["hamaliye", "H", "Hamaliye", "evet", 74], ["alici", "A", "Alıcı", "metin", 120, "hbAliciL"], ["sofor", "So", "Şoför", "metin", 104, "hbSoforL"], ["plaka", "P", "Plaka", "metin", 100, "hbPlakaL"],
   ["tmo_satis", "Ts", "TMO satış", "tarih", 118], ["odeme_tarihi", "O", "Ödeme tarihi", "tarih", 118]];
 const HB_VERGI = [["", "—"], ["Var", "Stopaj"], ["ELÜS", "ELÜS"]];
-const HB_ALAN_T = { miktar: "Eksi miktar: başka üreticiden alınan ürün", vergi: "Stopaj: özel alıcı (stopaj + borsa tescil) · ELÜS: lisanslı depo kesintileri", hamaliye: "Hamaliye kesilir (ton × hamaliye ücreti)", odeme_tarihi: "ELÜS: depo kirası ve fire teslimden bu tarihe kadar işler" };
+const HB_ALAN_T = { urun_yili: "Stoktan satılan önceki yılın ürünüyse hasat yılını yazın; boş bırakılırsa satışın sezonu sayılır. Verim bu yıla göre hesaplanır; alıcı hesabı ve destek satış sezonunda kalır.", miktar: "Eksi miktar: başka üreticiden alınan ürün", vergi: "Stopaj: özel alıcı (stopaj + borsa tescil) · ELÜS: lisanslı depo kesintileri", hamaliye: "Hamaliye kesilir (ton × hamaliye ücreti)", odeme_tarihi: "ELÜS: depo kirası ve fire teslimden bu tarihe kadar işler" };
 function hbKutu([k, id, l, tip, w, list], p, r, sabit) {
   const v = r?.[k], st = sabit ? ` style="width:${w}px"` : "", t = HB_ALAN_T[k] ? ` title="${esc(T(HB_ALAN_T[k]))}"` : "";
   if (tip === "evet") return `<label class="f hb-cbf"${st}${t}>${T(l)}<span class="hb-cbk"><input type="checkbox" id="${p}${id}" ${v ? "checked" : ""}></span></label>`;
   if (tip === "vergi") return `<label class="f"${st}${t}>${T(l)}<select class="i" id="${p}${id}">${HB_VERGI.map(([x, e]) => `<option value="${x}" ${(v || "") === x ? "selected" : ""}>${esc(T(e))}</option>`).join("")}</select></label>`;
   if (tip === "tarih") return `<label class="f"${st}${t}>${T(l)}<input class="i" type="date" id="${p}${id}" value="${v || ""}"></label>`;
+  if (tip === "yil") return `<label class="f"${st}${t}>${T(l)}<input class="i amount" id="${p}${id}" inputmode="numeric" maxlength="4" value="${v || ""}" placeholder="${esc(T("sezon"))}"></label>`;
   if (tip === "sayi") return `<label class="f"${st}${t}>${T(l)}<input class="i amount" id="${p}${id}" inputmode="decimal" value="${v == null || v === "" ? "" : pnN(v, 0)}" ${list ? `list="${list}"` : ""}></label>`;
   return `<label class="f"${st}${t}>${T(l)}<input class="i" id="${p}${id}" value="${esc(v ?? "")}" ${list ? `list="${list}"` : ""}${k === "plaka" ? ` style="text-transform:uppercase"` : ""}></label>`;
 }
@@ -25231,12 +25278,15 @@ function hbKutuOku(p, root) {
     const el = g(id); if (!el) continue;
     if (tip === "evet") r[k] = el.checked;
     else if (tip === "sayi") { const v = pnSayi(el.value); if (Number.isNaN(v)) return { hata: T("Sayıyı kontrol edin."), el }; r[k] = v; }
+    else if (tip === "yil") { const t = el.value.trim(); if (!t) { r[k] = null; continue; } if (!/^\d{4}$/.test(t)) return { hata: T("Ürün yılını 4 haneli yazın (ör. 2025)."), el }; r[k] = +t; }
     else r[k] = el.value.trim() || null;
   }
   if (!r.tarih) return { hata: T("Tarih seçin."), el: g("T") };
   if (!r.urun) return { hata: T("{a} boş olamaz.", { a: T("Ürün") }), el: g("U") };
   if (!r.miktar) return { hata: T("Miktarı yazın."), el: g("Mk") };
   r.miktar = Math.round(r.miktar); if (r.plaka) r.plaka = r.plaka.toLocaleUpperCase("tr"); r.sezon = hbSezonOf(r.tarih);
+  if (r.urun_yili != null) { if (r.urun_yili > r.sezon) return { hata: T("Ürün yılı satışın sezonundan ({s}) sonra olamaz.", { s: r.sezon }), el: g("Uy") }; if (r.urun_yili === r.sezon) r.urun_yili = null; }
+  if (r.urun_yili == null) delete r.urun_yili;   // veritabanı güncellenmemişse boş alan kaydı bozmasın
   return { r };
 }
 function hbSatisCiz(B, H) {
@@ -25257,18 +25307,18 @@ function hbSatisCiz(B, H) {
       <div class="hint hb-on" id="hsOn"></div></section>
     <section class="panel" style="margin-top:16px"><div class="panel-h"><h2>${T("Satışlar")}</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">${sec("hbFu", "Tüm ürünler", H.urunler, f.u)}${sec("hbFm", "Tüm müstahsiller", musL, f.m)}${sec("hbFa", "Tüm alıcılar", alL, f.a)}</div></div>
-      ${L.length ? `<div class="tw"><table class="t hb-t"><thead><tr><th>${T("Tarih")}</th><th>${T("Ürün")}</th><th>${T("Çeşit")}</th><th>${T("Kullanım")}</th><th>${T("Müstahsil")}</th><th class="r">${T("Miktar (kg)")}</th>
+      ${L.length ? `<div class="sec-bar sec-tek" id="hbSecBar" hidden></div><div class="tw"><table class="t hb-t"><thead><tr>${secTh()}<th>${T("Tarih")}</th><th>${T("Ürün")}</th><th class="r" title="${esc(T("Hasat yılı; stoktan satılan önceki yılın ürünü koyu yazılır"))}">${T("Ürün yılı")}</th><th>${T("Çeşit")}</th><th>${T("Kullanım")}</th><th>${T("Müstahsil")}</th><th class="r">${T("Miktar (kg)")}</th>
           <th class="r">${T("Fiyat")}</th><th class="c" title="${esc(T("Hamaliye"))}">${T("Ham.")}</th><th>${T("Vergi")}</th><th>${T("Alıcı")}</th><th>${T("Şoför")}</th><th>${T("Plaka")}</th><th>${T("TMO satış")}</th><th>${T("Ödeme")}</th>
           <th class="r">${T("Tutar")}</th><th class="r">${T("Kesinti")}</th><th class="r">${T("Net")}</th></tr></thead>
-        <tbody>${L.map(x => `<tr data-sid="${x.id}" class="click ${x.m < 0 ? "hb-al" : ""}" tabindex="0" title="${esc(x.aciklama || "")}"><td class="num">${fdate(x.tarih)}</td><td>${esc(x.urun)}</td><td>${esc(x.cesit || "")}</td><td>${esc(x.kullanim || "")}</td><td>${esc(x.mustahsil || "")}</td>
+        <tbody>${L.map(x => `<tr data-sid="${x.id}" class="${x.m < 0 ? "hb-al" : ""}" title="${esc(x.aciklama || "")}">${secHucre(x.id)}<td class="num">${fdate(x.tarih)}</td><td>${esc(x.urun)}</td><td class="r num">${x.urun_yili && +x.urun_yili !== +x.sezon ? `<b>${x.urun_yili}</b>` : `<span class="faint">${x.sezon}</span>`}</td><td>${esc(x.cesit || "")}</td><td>${esc(x.kullanim || "")}</td><td>${esc(x.mustahsil || "")}</td>
           <td class="r num ${x.m < 0 ? "neg" : ""}">${kg(x.m)}</td><td class="r num">${pnN(x.fiyat, 0)}</td><td class="c">${x.hamaliye ? "✓" : ""}</td><td>${x.vergi ? esc(T(HB_VERGI.find(v => v[0] === x.vergi)?.[1] || x.vergi)) : ""}</td><td>${esc(x.alici || "")}</td>
           <td>${esc(x.sofor || "")}</td><td class="num">${esc(x.plaka || "")}</td><td class="num">${x.tmo_satis ? fdate(x.tmo_satis) : ""}</td><td class="num">${x.odeme_tarihi ? fdate(x.odeme_tarihi) : ""}</td>
           <td class="r num ${x.tu < 0 ? "neg" : ""}">${nf2.format(x.tu)}</td><td class="r num">${x.kesinti + x.banka ? `<span title="${esc(hbKesTitle(x))}" class="hb-kes">${nf2.format(x.kesinti + x.banka)}${x.gunTahmin ? "<sup>*</sup>" : ""}</span>` : `<span class="faint">·</span>`}</td>
           <td class="r num"><b class="${x.net < 0 ? "neg" : ""}" title="${esc(T("Net fiyat: {f} TL/ton", { f: pnN(x.netF, 2) }))}">${nf2.format(x.net)}</b></td></tr>`).join("")}</tbody>
-        <tfoot><tr class="tot"><td colspan="5">${T("Giden")} · ${T("{n} araç", { n: G.length })}</td><td class="r num">${kg(sm(G, x => x.m))}</td><td colspan="8"></td><td class="r num">${nf2.format(sm(G, x => x.tu))}</td><td class="r num">${nf2.format(sm(G, x => x.kesinti + x.banka))}</td><td class="r num">${nf2.format(sm(G, x => x.net))}</td></tr>
-          ${L.length > G.length ? `<tr class="hb-al"><td colspan="5">${T("Başkasından alınan")}</td><td class="r num neg">${kg(sm(L.filter(x => x.m < 0), x => x.m))}</td><td colspan="8"></td><td class="r num neg">${nf2.format(sm(L.filter(x => x.m < 0), x => x.tu))}</td><td></td><td></td></tr>` : ""}</tfoot></table></div>`
+        <tfoot><tr class="tot"><td colspan="7">${T("Giden")} · ${T("{n} araç", { n: G.length })}</td><td class="r num">${kg(sm(G, x => x.m))}</td><td colspan="8"></td><td class="r num">${nf2.format(sm(G, x => x.tu))}</td><td class="r num">${nf2.format(sm(G, x => x.kesinti + x.banka))}</td><td class="r num">${nf2.format(sm(G, x => x.net))}</td></tr>
+          ${L.length > G.length ? `<tr class="hb-al"><td colspan="7">${T("Başkasından alınan")}</td><td class="r num neg">${kg(sm(L.filter(x => x.m < 0), x => x.m))}</td><td colspan="8"></td><td class="r num neg">${nf2.format(sm(L.filter(x => x.m < 0), x => x.tu))}</td><td></td><td></td></tr>` : ""}</tfoot></table></div>`
         : `<div class="empty">${H.sat.length ? T("Bu seçime uyan satış yok.") : T("Henüz satış yok")}</div>`}
-      <div class="sumrow"><span class="muted">${T("Satıra tıklayıp düzenleyin · kesintinin üzerine gelince dökümü görünür")}</span>${H.gunTahmin ? `<span class="muted">* ${T("ödeme tarihi girilmemiş ELÜS satırlarında depo kirası ve fire bugüne kadar hesaplandı")}</span>` : ""}</div></section>
+      <div class="sumrow"><span class="muted">${T("✎ ile düzenleyin · kutuları işaretleyince seçilenlerin toplamı görünür · kesintinin üzerine gelince dökümü görünür")}</span>${H.gunTahmin ? `<span class="muted">* ${T("ödeme tarihi girilmemiş ELÜS satırlarında depo kirası ve fire bugüne kadar hesaplandı")}</span>` : ""}</div></section>
     <div class="pn-iki" style="margin-top:16px"><div class="pn-sut">
       <section class="panel"><div class="panel-h"><h2>${T("Kesinti dökümü")}</h2><span class="muted">${T("Satılan ürün (giden) üzerinden")}</span></div><div class="panel-b hv-oz">
         ${ozS(T("Satış tutarı"), nf2.format(H.tu), "ara")}${HB_KES.map(([k, l]) => ozS(T(l), H.kes[k] ? nf2.format(-H.kes[k]) : `<span class="faint">·</span>`)).join("")}${ozS(T("Banka komisyonu"), H.banka ? nf2.format(-H.banka) : `<span class="faint">·</span>`)}
@@ -25292,13 +25342,15 @@ function hbSatisCiz(B, H) {
     e.preventDefault();
     const { r, hata, el } = hbKutuOku("hs", fm); if (hata) { el?.focus(); return toast(hata, true); }
     try { await S.api.hububatSatisKaydet(r); toast(r.miktar < 0 ? T("Alış eklendi · {n} kg", { n: kg(-r.miktar) }) : T("Satış eklendi · {n} kg", { n: kg(r.miktar) }));
-      HB.form = { ...r }; delete HB.form.sezon; if (r.sezon !== HB.sezon) HB.sezon = r.sezon; await hbYenile({ id: "hsT" }); } catch (er) { toast(errMsg(er), true); }
+      HB.form = { ...r }; delete HB.form.sezon; delete HB.form.urun_yili; if (r.sezon !== HB.sezon) HB.sezon = r.sezon; await hbYenile({ id: "hsT" }); } catch (er) { toast(errMsg(er), true); }
   };
   $("#hbFu", B).onchange = e => { f.u = e.target.value === "*" ? null : e.target.value; hbCiz(); };
   $("#hbFm", B).onchange = e => { f.m = e.target.value === "*" ? null : e.target.value; hbCiz(); };
   $("#hbFa", B).onchange = e => { f.a = e.target.value === "*" ? null : e.target.value; hbCiz(); };
-  const tb = $(".hb-t tbody", B), ac = e => { const tr = e.target.closest("tr[data-sid]"); if (tr) hbSatisFormu(H.sat.find(x => x.id === +tr.dataset.sid)); };
-  tb?.addEventListener("click", ac); tb?.addEventListener("keydown", e => { if (e.key === "Enter") ac(e); });
+  /* düzeltme yalnız ✎ ile; seçilen satırların araç, miktar, tutar, kesinti ve net toplamı seçim çubuğunda */
+  secimBagla($(".hb-t tbody", B), "hb_sat", { ac: id => hbSatisFormu(H.sat.find(x => x.id === +id)), bar: $("#hbSecBar", B),
+    ozet: keys => { const R = keys.map(k => H.sat.find(x => x.id === +k)).filter(Boolean), t = fn => R.reduce((a, x) => a + fn(x), 0), b = (l, v) => `<span>${l} <b class="num">${v}</b></span>`;
+      return b(T("Araç"), R.filter(x => x.m > 0).length) + b(T("Miktar (kg)"), kg(t(x => x.m))) + b(T("Tutar"), nf2.format(t(x => x.tu))) + b(T("Kesinti"), nf2.format(t(x => x.kesinti + x.banka))) + b(T("Net"), nf2.format(t(x => x.net))); } });
 }
 function hbSatisFormu(x) {
   if (!x) return;
@@ -25314,7 +25366,7 @@ function hbSatisFormu(x) {
   g("heVz").onclick = closeDrawer;
   g("heK").onclick = async () => {
     const { r, hata, el } = hbKutuOku("he", d); if (hata) { el?.focus(); return toast(hata, true); }
-    try { await S.api.hububatSatisKaydet({ id: x.id, ...r, aciklama: g("heAc").value.trim() || null }); toast(T("Kaydedildi")); closeDrawer(); await hbYenile(); } catch (er) { toast(errMsg(er), true); }
+    try { await S.api.hububatSatisKaydet({ id: x.id, ...(x.urun_yili != null && !("urun_yili" in r) ? { urun_yili: null } : {}), ...r, aciklama: g("heAc").value.trim() || null }); toast(T("Kaydedildi")); closeDrawer(); await hbYenile(); } catch (er) { toast(errMsg(er), true); }
   };
   g("heSil").onclick = async () => {
     if (!(await confirmBox(T("{t} tarihli {k} kg satır silinsin mi?", { t: fdate(x.tarih), k: nf0.format(+x.miktar) })))) return;
@@ -25397,7 +25449,10 @@ function hbAyarCiz(B, H) {
   const onceki = Object.keys(HB.V.ayar.sezonlar).map(Number).filter(y => y < s && (HB.V.ayar.sezonlar[y].tmo || []).length).sort((a, b) => b - a)[0];
   const sat = (k, l, y, t, kendi) => `<label class="pn-sat" title="${esc(T(t))}"><span>${T(l)}${y ? " (%)" : ""}${kendi ? "" : ` <span class="faint" title="${esc(T("Önceki sezondan ya da varsayılan"))}">·</span>`}</span>
     <input class="i amount" data-hbo="${k}" data-y="${y}" inputmode="decimal" value="${hbSayiYaz(y ? SA.O[k] * 100 : SA.O[k])}"></label>`;
+  const stokU = [...new Set([...HB_URUN, ...H.urunler, ...Object.keys(x.stok || {})])];
   B.innerHTML = `<div class="pn-iki"><div class="pn-sut">
+      <section class="panel"><div class="panel-h"><h2>${T("{y} ürünü · elde kalan stok", { y: s })}</h2><span class="muted">${T("Henüz satılmamış ürün; verime eklenir. Satınca buradan düşün.")}</span></div><div class="panel-b pn-sb"><div class="pn-satirlar">
+        ${stokU.map(u => `<label class="pn-sat"><span>${esc(u)} (kg)</span><input class="i amount" data-hbst="${esc(u)}" inputmode="decimal" value="${+(x.stok || {})[u] ? pnN(+x.stok[u], 0) : ""}" placeholder="0"></label>`).join("")}</div></div></section>
       <div class="pn-ikili">
         <section class="panel"><div class="panel-h"><h2>${T("Kesinti oranları")}</h2></div><div class="panel-b pn-sb"><div class="pn-satirlar">
           ${HB_ORAN_ET.map(([k, l, y, t]) => sat(k, l, y, t, x.oran && k in x.oran)).join("")}</div></div></section>
@@ -25421,6 +25476,8 @@ function hbAyarCiz(B, H) {
     if (Number.isNaN(v)) { el.classList.add("bad"); return toast(T("Sayıyı kontrol edin."), true); }
     hbSezonYaz(s, z => { z.kira = z.kira || {}; z.kira[u] = v ?? 0; }).then(() => hbYenile()).catch(er => toast(errMsg(er), true));
   }));
+  $$("[data-hbst]", B).forEach(el => el.addEventListener("change", () => { const v = pnSayi(el.value); if (Number.isNaN(v) || (v != null && v < 0)) { el.classList.add("bad"); return toast(T("Sayıyı kontrol edin."), true); }
+    hbSezonYaz(s, z => { z.stok = z.stok || {}; if (v) z.stok[el.dataset.hbst] = Math.round(v); else delete z.stok[el.dataset.hbst]; }).then(() => hbYenile()).catch(er => toast(errMsg(er), true)); }));
   const tmoYaz = fn => hbSezonYaz(s, z => { z.tmo = Array.isArray(z.tmo) ? z.tmo : JSON.parse(JSON.stringify(SA.tmo)); fn(z.tmo); });
   pnTabloBagla(B, "htm", tmoCols, { yenile: hbYenile,
     kaydet: (id, p) => tmoYaz(L => { const r = L[id - 1]; if (!r) return; for (const [k, v] of Object.entries(p)) { if (k === "urun") r.urun = v; else { r.f = r.f || [null, null, null, null]; r.f[+k.slice(1)] = v; } } }),

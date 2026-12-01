@@ -8312,6 +8312,35 @@ const EN = {
   "Gruptan çıkar": "Remove group",
   "yok (kesinti yapılmaz)": "none (no deduction)",
   "Reçete grubu ekle": "Add prescription group",
+  "yazın, listeden seçin": "type, pick from the list",
+  "hesap hareketi yok": "no account transaction",
+  "Hesap bazında · verilen avans ve ödenen": "By account · advance given and paid",
+  "Verilen avans": "Advance given",
+  "Aşağıdaki tabloda ödendi olan aylarda bu hesaptan ödenen maaş ve nöbet ücreti": "Salary and duty pay paid from this account in the months marked paid in the table below",
+  "Ödenen: kesinti tablosunda \"ödendi\" görünen aylarda o hesaptan ödenen maaş ve nöbet ücreti. Tutarın üzerine gelince ay ay dökümü görünür.": "Paid: salary and duty pay paid from that account in the months shown as \"paid\" in the deduction table. Hover the amount for the month-by-month breakdown.",
+  "Hangi hesaptan verilmişti (kesinti hesabı için)": "Which account was it given from (for the deduction account)",
+  "devreden bakiye (hesap seçilmedi)": "carried-over balance (no account selected)",
+  "Hesap bazında · verilen, kesilen, kalan": "By account · given, deducted, remaining",
+  "Ödenmiş aylarda bu hesaptan ödenecek tutardan kesilen": "Deducted from the amount payable from this account in paid months",
+  "Bu hesaptan ileride ödenecek tutarlardan kesilecek": "To be deducted from future amounts payable from this account",
+  "hesaba dağıtılmamış kesinti": "deduction not allocated to an account",
+  "Bazı ayların kesintisi hesaplara programın önerisiyle dağıtıldı. Aşağıdaki tabloda ödenmiş ayın yanındaki hesap işaretine tıklayıp doğrusunu kaydedin.": "Some months' deductions were allocated to accounts by the program's suggestion. Click the account mark next to the paid month in the table below and save the correct one.",
+  "Kesintinin hangi hesaptan yapıldığını aşağıdaki tabloda ödenmiş ayın yanındaki hesap işaretinden değiştirebilirsiniz.": "You can change which account a deduction was made from using the mark next to the paid month in the table below.",
+  "Bu ayda kesinti yok.": "No deduction in this month.",
+  "{ay} kesintisi hangi hesaptan": "{ay} deduction: from which account",
+  "Bu kesintiyi hangi hesaptan ödenecek tutardan yaptınız? Örneğin bankadan verilen avansı bordro tutarından, kasadan verileni elden ödenen kısımdan. Kesinti tutarı değişmez; yalnız hesaplara dağılımı kaydedilir.": "From which account's payable amount did you make this deduction? E.g. an advance given from the bank from the payroll amount, one given from cash from the part paid by hand. The deduction amount does not change; only its allocation to accounts is saved.",
+  "O gün kalan avans": "Advance remaining that day",
+  "Bu aydan kesilen": "Deducted this month",
+  "Kutulardaki dağılım programın önerisi; doğruysa Kaydet deyin.": "The allocation in the boxes is the program's suggestion; press Save if correct.",
+  "Öneriye dön": "Back to suggestion",
+  "Dağıtılan": "Allocated",
+  "eksik {t}": "short {t}",
+  "fazla {t}": "over {t}",
+  "tamam": "ok",
+  "Dağılım programın önerisine döndü": "Allocation reverted to the suggestion",
+  "Dağıtılan toplam kesintiye eşit olmalı.": "The allocated total must equal the deduction.",
+  "Kesintinin hesabı kaydedildi": "Deduction account saved",
+  "Bu kesinti hangi hesaptan yapıldı": "Which account this deduction was made from",
 };
 
 /* =====================================================================
@@ -9240,7 +9269,9 @@ function demoApi() {
     async depoGuncelle(id, patch) { dnYaz("depo_hareketleri", "degistir", byId(D.depo, id), patch); const d = byId(D.depo, id), eski = { ...d }; Object.assign(d, patch); if (patch.islem_id) d.yon = byId(D.depoIslemleri, d.islem_id).yon; syncFromDepo(d, false, eski); return tick(); },
     async depoSil(id) { dnYaz("depo_hareketleri", "sil", byId(D.depo, id)); const d = byId(D.depo, id); D.depo = D.depo.filter(x => x.id !== id); if (d) syncFromDepo(d, true); for (const c of D.kc.cekimler) if (c.depo_hareket_id === id) c.depo_hareket_id = null; return tick(); },
     /* nakit akış */
-    async nakitListe(f, offset, limit) { const r = nfiltre(f).sort(nsort); if (f?.sira === "desc") r.reverse(); return tick(r.slice(offset, offset + limit)); },
+    async nakitListe(f, offset, limit) { const ad = n => [n.kategori, n.isletme, n.hesap, n.kisi].map(x => trFold(x || "")), K = new Map(), k = n => K.get(n) || (K.set(n, ad(n)), K.get(n));
+      const adCmp = (a, b) => { const x = k(a), y = k(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; };   // veritabanındaki fn_nakit_liste ile aynı sıra
+      const r = nfiltre(f); if (f?.sira === "desc") r.sort(nsort).reverse(); else r.sort((a, b) => a.tarih.localeCompare(b.tarih) || adCmp(a, b) || a.id - b.id); return tick(r.slice(offset, offset + limit)); },
     async nakitToplam(f) {
       const m = new Map();
       for (const n of nfiltre(f)) { const r = m.get(n.para_birimi) || { para_birimi: n.para_birimi, giren: 0, cikan: 0, net: 0, adet: 0, belirsiz: 0 };
@@ -16212,7 +16243,7 @@ function nakitProjeksiyon(d, { kisiId = "", tahmin = true, ufuk = 90 } = {}) {
   let items = d.rows.map(r => nkTl(r, d.kur)).filter(r => r.para_birimi === "TRY").concat(nakitDepoKalemleri(d.bel, d.conf, isletmeSahibi(d.rows), d.rows));
   if (kisiId) items = items.filter(r => r.kisi_id == kisiId);
   if (!tahmin) items = items.filter(r => r.kesin);
-  items.sort((a, b) => a.tarih.localeCompare(b.tarih) || (a.sanal ? 1 : 0) - (b.sanal ? 1 : 0) || (+a.id || 0) - (+b.id || 0));
+  items.sort(nkSira);
   const ac = nakitAcilis(d, kisiId), gecikmis = items.filter(r => r.tarih < today);
   const baslangic = ac.toplam + gecikmis.reduce((s, r) => s + +r.net, 0);
   const byDay = new Map();
@@ -16295,6 +16326,12 @@ const nkAcik = r => [r.aciklama1, r.aciklama2].filter(Boolean).join(" · ");
 // sıra: kalem · kim · tutar · (bakiye) · açıklama — rakamlar kalemin hemen yanında, açıklama en sonda boş kalan genişliği kullanır
 // işletme ayrı sütunda; "Hesap" sütununda hesap sahibi · banka / kart
 const nkHesapMetin = r => [r.kisi, r.hesap].filter(Boolean).join(" · ");
+/* Nakit akışta sıra: tarih → kalem adı → işletme adı → hesap (banka / kart adı) → hesap sahibi → kayıt numarası.
+   Adlar Türkçe harfler sadeleştirilip (ç→c, ş→s…) küçük harfle karşılaştırılır; veritabanındaki sıra (fn_nakit_liste) ile aynı kural. */
+const NK_SIRA_AD = new WeakMap();
+const nkSiraAd = r => { let k = NK_SIRA_AD.get(r); if (!k) { const ad = nkKatAd(r); k = [ad === "—" ? "" : ad, r.isletme, r.hesap, r.kisi].map(x => trFold(x || "")); NK_SIRA_AD.set(r, k); } return k; };
+const nkSiraCmp = (a, b) => { const x = nkSiraAd(a), y = nkSiraAd(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; };
+const nkSira = (a, b) => a.tarih.localeCompare(b.tarih) || nkSiraCmp(a, b) || (a.sanal ? 1 : 0) - (b.sanal ? 1 : 0) || (+a.id || 0) - (+b.id || 0);
 const nkKatAd = r => r.kategori || (isNobet(r) ? T("Nöbet") : "—");   // kategorisiz nöbet günü işareti "Nöbet" diye görünür
 const nkKalemTd = r => `<td class="nk-kalem"><b>${esc(nkKatAd(r))}</b>${nkRozetler(r)}</td><td class="nk-kim" title="${esc(r.isletme || "")}">${esc(r.isletme || "")}</td><td class="nk-kim" title="${esc(nkHesapMetin(r))}">${esc(nkHesapMetin(r))}</td>`;
 // açıklama bir kutu içinde: telefonda plan tablosunda en çok iki satır gösterilir (stil), tamamı title'da; dokununca açılır
@@ -16882,7 +16919,7 @@ async function loadNakit() {
   const count = tots.reduce((s, t) => s + +t.adet, 0), pages = Math.max(1, Math.ceil(count / 100)), bel = tots.reduce((s, t) => s + +t.belirsiz, 0);
   // bu sayfaya düşen çek/senetler: önceki sayfanın son tarihinden sonra, bu sayfanın son tarihine kadar (son sayfada sonrası da)
   const sayfaSanal = sanal.filter(x => (!once || x.tarih > once.tarih) && (sonSayfa || !rows.length || x.tarih <= rows[rows.length - 1].tarih));
-  const liste = rows.map(r => ({ r })).concat(sayfaSanal.map((x, i) => ({ r: x, s: i }))).sort((a, b) => a.r.tarih.localeCompare(b.r.tarih) || (a.s != null) - (b.s != null));
+  const liste = rows.map(r => ({ r })).concat(sayfaSanal.map((x, i) => ({ r: x, s: i }))).sort((a, b) => a.r.tarih.localeCompare(b.r.tarih) || nkSiraCmp(a.r, b.r) || (a.s != null) - (b.s != null) || (+a.r.id || 0) - (+b.r.id || 0));
   Tb.innerHTML = liste.length ? `<table class="t nk-t">${nkCols(58, 100, 250, 150, 190, 150, 130, 0)}<thead><tr>${secTh()}<th>${T("Tarih")}</th><th>${T("Kalem")}</th><th>${T("İşletme")}</th><th>${T("Hesap")}</th><th class="r">${T("Tutar")}</th><th style="padding-left:22px">${T("Durum")}</th><th>${T("Açıklama")}</th></tr></thead><tbody>
     ${liste.map(({ r, s }) => `<tr class="${haftaSonu(r.tarih) ? "we" : ""}" ${s != null ? `data-sanal="${s}" title="${esc(T("Depolar bölümündeki açık çek / senet"))}"` : `data-nk="${r.id}"`}>${secHucre(s != null ? "s" + s : r.id)}<td class="num">${fdate(r.tarih)}</td>${nkKalemTd(r)}<td class="r num">${nkTutarDv(r, K)}</td><td style="padding-left:22px">${nkDurumRozet(r)}</td>${nkAcikTd(r)}</tr>`).join("")}
   </tbody></table>` : `<div class="empty">${T("Bu filtrelere uyan kayıt yok.")}</div>`;
@@ -16903,7 +16940,7 @@ async function exportNakitCsv() {
   const f = { ...S.nakit.f, bugun: todayISO() }, rows = [];
   for (let off = 0; ; off += 1000) { const part = await S.api.nakitListe(f, off, 1000); rows.push(...part); if (part.length < 1000) break; }
   for (const x of await nkSanalKayitlar(f).catch(() => [])) rows.push({ ...x, kisi: x.kisi_id ? kisiAd(x.kisi_id) : null, hesap: null });   // depolardaki çek/senetler
-  rows.sort((a, b) => a.tarih.localeCompare(b.tarih));
+  rows.sort(nkSira);
   const head = ["Tarih", "Hesap Sahibi", "Banka", "İşletme", "İşlem Açıklaması", "Hareket", "Tutar", "Para Birimi", "Açıklama 1", "Açıklama 2", "Kesinleşti", "Ödendi", "Net"].map(x => T(x));
   const yn = b => (b ? T("Evet") : T("Hayır"));
   const lines = [head.join(";"), ...rows.map(r => [fdate(r.tarih), r.kisi, r.hesap, r.isletme, r.kategori, T(r.yon), r.tutar == null ? "" : +r.tutar, r.para_birimi, r.aciklama1, r.aciklama2, yn(r.kesin), yn(r.odendi), +r.net].map(csvCell).join(";"))];
@@ -17156,7 +17193,8 @@ async function openNakitOde(r) {
       <div class="hint">${T("Örneğin bir kısmı bankadan, kalanı kasadan. Her hesap için ayrı hareket oluşur; ödenen toplam plandan farklıysa (yuvarlama gibi) plan tutarı ödenen toplama göre düzeltilir.")}${r.yon === "Çıkan" ? " " + T("Kredi kartı seçerseniz yanında taksit kutusu açılır (boş = tek çekim).") : ""}</div>
       <div id="oBolS"></div>
       <div class="row nk-bol-alt"><label class="f">${T("Tarih")}<input class="i" type="date" id="oBolT" value="${esc(r.tarih < todayISO() ? r.tarih : todayISO())}"></label>
-        ${/personel|maaş|ücret/i.test(r.kategori || "") ? `<label class="f">${T("Personel")}<input class="i" id="oBolP" data-yazi="isim" placeholder="${esc(T("isteğe bağlı"))}"></label>` : ""}
+        ${/personel|maaş|ücret/i.test(r.kategori || "") ? `<label class="f">${T("Personel")}<input class="i" id="oBolP" autocomplete="off" spellcheck="false" placeholder="${esc(T("yazın, listeden seçin"))}" value="${esc(/^(maas|nobetucret):/.test(r.kaynak || "") ? r.aciklama1 || "" : "")}"></label>
+          <label class="f">${T("Ödeme türü")}<select class="i" id="oBolOt">${enumOptions(["Maaş", "Avans", "Nöbet", "İkramiye", "Yıllık İzin", "Günlük"], /^nobetucret:/.test(r.kaynak || "") ? "Nöbet" : "Maaş", "—")}</select></label>` : ""}
         <button type="button" class="btn sm ghost" id="oBolEk">${icon("plus")} ${T("Hesap ekle")}</button></div>
       <div class="nk-bol-top" id="oBolTop"></div>
       <div><button class="btn primary" id="oBolKay">${T("Hareketleri oluştur ve kapat")}</button></div></div>` : ""}
@@ -17202,6 +17240,8 @@ async function openNakitOde(r) {
     // döviz kalemi TL hesaptan ödenecekse: tutar günün kuruyla TL önerilir (ödediğiniz TL'yi yazın; döviz hesabından ödüyorsanız para birimini değiştirin)
     const k0 = kismi(), oran = k0 && plan ? k0.od / plan : 1;
     const values = { tarih: r.tarih < today ? r.tarih : today, kategori_id: katR || "", isletme_id: r.isletme_id || "", tutar: dv ? r2k(Math.abs(dv.net) * oran) : k0 ? k0.od : r.tutar ?? null, para_birimi: dv ? "TRY" : r.para_birimi, aciklama1: r.aciklama1, aciklama2: r.aciklama2 };
+    // personel maaş / nöbet ücreti kalemi: personel adı ve ödeme türü hazır gelir (hareket formunda değiştirilebilir)
+    if (/^(maas|nobetucret):/.test(r.kaynak || "") && r.aciklama1) { values.personel = r.aciklama1; values.odeme_turu = /^nobetucret:/.test(r.kaynak) ? "Nöbet" : "Maaş"; }
     let mode = r.yon === "Giren" ? "giris" : "cikis";
     if (k?.rol === "kk_odeme" && hs?.tur === "Kredi Kartı") { mode = "transfer"; values.karsi_hesap_id = hs.id; values.aciklama1 = r.aciklama1 || null; }
     else if (hs && ["Banka", "Kasa", "Kredi Kartı"].includes(hs.tur)) values.hesap_id = hs.id;
@@ -17248,8 +17288,14 @@ async function openNakitOde(r) {
     };
     ciz();
     $("#oBolEk", d).onclick = () => { P.push({ h: "", t: null }); ciz(); };
+    // personel kutusu: kayıtlı personel (önce bu işletmeninkiler) ve hareketlerde daha önce yazılmış adlar; yazdıkça süzülür
+    if ($("#oBolP", d)) { let PL = [];
+      Promise.all([S.api.personeller().catch(() => []), S.api.otoIsimler ? S.api.otoIsimler().catch(() => []) : []]).then(([A, O]) => { const gor = new Set(), ek = (ad, h) => { const k = trFold(ad || "").trim(); if (!k || gor.has(k)) return; gor.add(k); PL.push({ l: ad, h }); };
+        for (const x of A.filter(x => !x.ayrilis).sort((a, b) => (b.isletme_id == r.isletme_id) - (a.isletme_id == r.isletme_id) || a.ad.localeCompare(b.ad, "tr"))) ek(x.ad, isletmeAd(x.isletme_id) || "");
+        for (const x of O) ek(x.personel, ""); });
+      oneriAlani($("#oBolP", d), { liste: () => PL, min: 1 }); }
     $("#oBolKay", d).onclick = async () => {
-      const L = P.filter(x => +x.t > 0), tarih = $("#oBolT", d).value, per = $("#oBolP", d)?.value.trim() || null;
+      const L = P.filter(x => +x.t > 0), tarih = $("#oBolT", d).value, per = $("#oBolP", d)?.value.trim() || null, perOt = $("#oBolOt", d)?.value || null;
       if (r.yon === "Çıkan" && L.some(x => +x.h === +r.hesap_id && hesap(x.h)?.tur === "Kredi Kartı")) { toast(T("Kart kendi borcunu ödeyemez: başka bir hesap seçin."), true); return; }
       if (L.some(x => bolTkAcik(x) && x.tk === null)) { toast(T("Eksik veya hatalı:") + " " + T("taksit (1–{n})", { n: TAKSIT_MAX }), true); return; }
       if (L.length < 1 || L.some(x => !x.h) || !tarih) { toast(T("Eksik veya hatalı:") + " " + [L.length ? "" : T("tutar"), L.some(x => !x.h) ? T("hesap") : "", tarih ? "" : T("tarih")].filter(Boolean).join(", "), true); return; }
@@ -17260,7 +17306,7 @@ async function openNakitOde(r) {
         const rows = kart ? L.flatMap(x => { const tid = uuid(), b = { tarih, kategori_id: r.kategori_id ?? null, aciklama1: r.aciklama1 ?? null, aciklama2: r.aciklama2 ?? null, transfer_id: tid, tutar: x.t, para_birimi: r.para_birimi };
             return [{ ...b, hesap_id: +x.h, karsi_hesap_id: kart, yon: "Çıkan" }, { ...b, hesap_id: kart, karsi_hesap_id: +x.h, yon: "Giren" }]; })
           : L.map(x => ({ tarih, hesap_id: +x.h, isletme_id: r.isletme_id ?? null, kategori_id: katR ?? null, yon: r.yon, tutar: x.t, para_birimi: r.para_birimi,
-          aciklama1: r.aciklama1 ?? null, aciklama2: r.aciklama2 ?? null, personel: per, odeme_turu: per ? "Maaş" : null, ...(bolTkAcik(x) && x.tk > 1 ? { taksit: x.tk } : {}) }));
+          aciklama1: r.aciklama1 ?? null, aciklama2: r.aciklama2 ?? null, personel: per, odeme_turu: per ? perOt : null, ...(bolTkAcik(x) && x.tk > 1 ? { taksit: x.tk } : {}) }));
         const res = await S.api.ekle(rows), ids = (res || []).map(x => x.id).filter((_, i) => !kart || i % 2 === 0);   // kartta yalnız çıkan ayaklar plana bağlanır
         let bi = 0; L.forEach((x, i) => { if (+x.t > +L[bi].t) bi = i; });
         const ekH = ids.filter((id, i) => id && i !== bi);   // diğer parçalar da kaleme bağlanır (Hareketler'de hepsinde "Plan" rozeti)
@@ -23573,10 +23619,10 @@ const AV_SEKIL = [["tek", "Sonraki maaştan tamamı"], ["aylik", "Her ay sabit t
 // k: kesinleşmiş (o: ödenen maaş + nöbetten bulunan) ya da elle değiştirilen kesintiler
 // km: maaşı ödenmiş ama aynı gün ödenecek nöbet ücreti henüz ödenmemiş ayın maaştan kesilen kısmı (nöbetten kesilecek kısım planla bulunur)
 // nb: o ödeme günü ödenecek nöbet ücretleri (brüt)
-const avDuzle = a => { const o = k => (a?.[k] && typeof a[k] === "object" ? a[k] : {}); return { L: Array.isArray(a?.L) ? a.L : [], k: o("k"), o: o("o"), nb: o("nb"), km: o("km"), kn: o("kn"), yok: Array.isArray(a?.yok) ? a.yok : [] }; };   // yok: "avans değil" denen hesap hareketleri
+const avDuzle = a => { const o = k => (a?.[k] && typeof a[k] === "object" ? a[k] : {}); return { L: Array.isArray(a?.L) ? a.L : [], k: o("k"), o: o("o"), nb: o("nb"), km: o("km"), kn: o("kn"), kh: o("kh"), yok: Array.isArray(a?.yok) ? a.yok : [] }; };   // yok: "avans değil" denen hesap hareketleri
 async function avAyar() { return ayarTaban(avDuzle(await ayarG("avans"))); }
 // başka cihazda (sayfa açıkken) eklenen avanslar silinmesin: güncel halle birleştirilip yazılır, bellekteki AV de birleşmiş hale gelir
-const avKaydet = async AV => { const son = await ayarBirlesikYaz("avans", AV, { L: AV.L, k: AV.k, o: AV.o || {}, nb: AV.nb || {}, km: AV.km || {}, kn: AV.kn || {}, yok: AV.yok || [] }, avDuzle); Object.assign(AV, ayarKopya(son)); ayarTaban(AV, son); };
+const avKaydet = async AV => { const son = await ayarBirlesikYaz("avans", AV, { L: AV.L, k: AV.k, o: AV.o || {}, nb: AV.nb || {}, km: AV.km || {}, kn: AV.kn || {}, kh: AV.kh || {}, yok: AV.yok || [] }, avDuzle); Object.assign(AV, ayarKopya(son)); ayarTaban(AV, son); };
 const avOdendi = (AV, pid, ay) => !!AV.o?.[`${pid}|${ay}`];
 const avNobet = (AV, pid, ay) => +AV.nb?.[`${pid}|${ay}`] || 0;   // o ödeme günü ödenecek nöbet ücreti (brüt)
 // avansın ilk kesinti ayı: verildiği günden sonraki ilk maaş ödemesinin ayı
@@ -23637,7 +23683,11 @@ async function avGercekleri(AV, A, plan) {
     const rn = plan.find(y => y.kaynak === `nobetucret:${pid}:${isAy}`);
     // kesinleşmiş ay sonradan bekleyen bir nöbet kalemi bulursa (örn. silinip geri getirildi) yeniden açılır
     let yeni = false;
-    if (key in AV.k) { if (!(rn && !rn.odendi && AV.o?.[key] && !(key in AV.km))) continue; AV.km[key] = r2k(Math.max(0, maas - odenen(r))); delete AV.k[key]; delete AV.o[key]; degisti = yeni = true; }
+    if (key in AV.k) { if (!(rn && !rn.odendi && AV.o?.[key] && !(key in AV.km))) {
+        // kesintisi elle yazılmış ay: maaş (ve varsa nöbet ücreti) ödendiyse ay kapanır; elle yazılan kesinti aynen geçerli kalır
+        if (!AV.o?.[key] && (!rn || rn.odendi)) { AV.o = AV.o || {}; AV.o[key] = true; if (AV.kn) delete AV.kn[key]; degisti = true; }
+        continue; }
+      AV.km[key] = r2k(Math.max(0, maas - odenen(r))); delete AV.k[key]; delete AV.o[key]; degisti = yeni = true; }
     if (!(key in AV.km)) { AV.km[key] = r2k(Math.max(0, maas - odenen(r))); degisti = yeni = true; }
     if (yeni) {
       const d = AV.km[key];
@@ -23667,9 +23717,11 @@ async function avCiz() {
   AVG = AV;
   const P = IZ.V?.P || [], sira = ucSiradakiAy();
   // Hareketler'den ödeme türü "Avans" seçilerek girilmiş ama avans listesinde olmayan personel ödemeleri (Excel'den aktarılanlar hariç): maaştan kesilmezler, burada gösterilir
-  let aday = [];
+  let aday = [], PH = [];
+  try { PH = await S.api.personelHareketleri(); } catch (e) { console.warn(e); }
+  AVOD = await avOdemeHesap(PH).catch(e => { console.warn(e); return new Map(); });
   try { const var_ = new Set(AV.L.map(a => +a.hareket_id).filter(Boolean)), yok = new Set((AV.yok || []).map(Number));
-    aday = (await S.api.personelHareketleri()).filter(h => h.odeme_turu === "Avans" && !h.kaynak && h.yon === "Çıkan" && +h.tutar > 0 && (h.para_birimi || "TRY") === "TRY" && !var_.has(+h.id) && !yok.has(+h.id))
+    aday = PH.filter(h => h.odeme_turu === "Avans" && !h.kaynak && h.yon === "Çıkan" && +h.tutar > 0 && (h.para_birimi || "TRY") === "TRY" && !var_.has(+h.id) && !yok.has(+h.id))
       .map(h => ({ h, p: P.find(p => trFold(p.ad) === trFold(h.personel)) })).filter(x => x.p).sort((a, b) => b.h.tarih.localeCompare(a.h.tarih) || b.h.id - a.h.id);
   } catch (e) { console.warn(e); }
   if (!B.isConnected) return;
@@ -23698,22 +23750,89 @@ async function avCiz() {
   $$("[data-avp]", B).forEach(tr => { const f = () => { AV_SEC.pid = AV_SEC.pid === +tr.dataset.avp ? 0 : +tr.dataset.avp; avCiz(); }; tr.onclick = f; tr.onkeydown = e => { if (e.key === "Enter") f(); }; });
   $$("[data-aved]", B).forEach(b => b.onclick = () => avFormu(AV.L.find(a => a.id === b.dataset.aved), AV, A));
   $$("[data-avkes]", B).forEach(b => b.onclick = () => avKesintiFormu(+b.dataset.avkes, b.dataset.ay, AV, A));
+  $$("[data-avkh]", B).forEach(b => b.onclick = () => avKesintiHesapFormu(+b.dataset.avkh, b.dataset.ay, AV, A));
 }
 const AV_SEC = { pid: 0, kapali: false };
+/* Ödenmiş maaş ve nöbet ücreti kalemlerinin hangi hesaptan ödendiği: "<personel>|<maaş ödeme ayı>" → [{ hesap_id, tutar }].
+   Nakit akıştaki kalem (kaynak "maas:<pid>:<ay>", "nobetucret:<pid>:<iş ayı>", kısmi parçaları "#k…") bağlı olduğu hesap hareketlerinden okunur;
+   hareketsiz "ödendi" işaretlenmiş kalem hesapsız (hesap_id null) sayılır. Nöbet ücreti, ödendiği maaş gününün ayına yazılır (iş ayı + 1). */
+let AVOD = new Map();
+async function avOdemeHesap(PH) {
+  const N = []; for (const on of ["maas:", "nobetucret:"]) for (let off = 0; ; off += 1000) { const P = await S.api.nakitListe({ kaynak_on: on, durum: "gerceklesen" }, off, 1000); N.push(...P); if (P.length < 1000) break; }
+  const NM = new Map(), HM = new Map(), O = new Map(), kul = new Set(), ekle = (o, hesap_id, tutar) => { const k = o.pid + "|" + o.ay; if (!O.has(k)) O.set(k, []); O.get(k).push({ hesap_id: hesap_id ?? null, tutar: +tutar || 0 }); };
+  for (const x of N) { const m = /^(maas|nobetucret):(\d+):(\d{4}-\d{2})(#k.*)?$/.exec(x.kaynak || ""); if (!m || !x.odendi) continue;
+    NM.set(+x.id, { pid: +m[2], ay: m[1] === "maas" ? m[3] : kartAyEkle(m[3], 1), x }); for (const id of [x.hareket_id, ...(x.ek_hareketler || [])].filter(Boolean)) HM.set(+id, +x.id); }
+  for (const h of PH) { if (h.yon !== "Çıkan" || (h.para_birimi || "TRY") !== "TRY") continue; const nid = HM.get(+h.id) ?? (h.nakit_id != null ? +h.nakit_id : null), o = nid != null ? NM.get(nid) : null; if (!o) continue; ekle(o, h.hesap_id, h.tutar); kul.add(nid); }
+  for (const [id, o] of NM) if (!kul.has(id) && +o.x.tutar > 0.004) ekle(o, null, o.x.tutar);
+  return O;
+}
+/* Kesintilerin hesaplara dağılımı. Her avans bir hesaptan verilir; kesinti de o hesaptan ödenecek tutardan yapılır (örn. bankadan verilen avans
+   bordro tutarından, kasadan verilen elden ödenen kısımdan). Ödenmiş her ayın kesintisi için dağılım AV.kh["<pid>|<ay>"] = { "<hesap anahtarı>": tutar }
+   olarak saklanır (kalem işaretiyle girilir). Saklanmamışsa öneri: o ay kendisinden ödeme yapılmamış avans hesabından başlanır, sonra en eski avansın
+   hesabı; her hesap için o güne kadar verilen − kesilen kadar. Hesap anahtarı: hesap numarası, hesabı seçilmemiş devreden bakiye için "devir". */
+const avHesapK = a => (a.hesap_id ? String(a.hesap_id) : "devir");
+const avHesapKAd = k => (k === "devir" ? T("devreden bakiye (hesap seçilmedi)") : hesap(+k)?.ad || "—");
+function avHesapDag(AV, o) {
+  const pid = o.p.id, H = new Map(), al = k => { if (!H.has(k)) H.set(k, { k, ver: 0, kes: 0, ilk: "9999" }); return H.get(k); };
+  for (const a of o.pl.L) { const r = al(avHesapK(a)); r.ver += +a.tutar || 0; if (a.tarih < r.ilk) r.ilk = a.tarih; }
+  const aylar = []; let dagitilmamis = 0, oneri = false;
+  for (const x of o.pl.aylar) { if (!x.odendi || !(x.kesilen > 0.004)) continue;
+    const key = pid + "|" + x.ay, kayit = AV.kh?.[key], dag = {};
+    // o aya kadar verilmiş avansların hesaplarında kalan
+    const acik = new Map(); for (const a of o.pl.L) if ((a.bas || avIlkAy(a.tarih)) <= x.ay) { const k = avHesapK(a); acik.set(k, (acik.get(k) || 0) + (+a.tutar || 0)); }
+    for (const [k, v] of acik) acik.set(k, r2k(v - H.get(k).kes));
+    if (kayit && typeof kayit === "object") { for (const [k, v] of Object.entries(kayit)) if (+v > 0.004) dag[k] = r2k(+v); }
+    else { oneri = true; const od = new Map(); for (const y of AVOD.get(key) || []) if (y.hesap_id) od.set(String(y.hesap_id), (od.get(String(y.hesap_id)) || 0) + y.tutar);
+      const sira = [...acik.keys()].filter(k => acik.get(k) > 0.004).sort((a, b) => ((od.get(a) || 0) > 0.004) - ((od.get(b) || 0) > 0.004) || H.get(a).ilk.localeCompare(H.get(b).ilk) || a.localeCompare(b));
+      let kal = x.kesilen; for (const k of sira) { if (kal <= 0.004) break; const v = r2k(Math.min(kal, acik.get(k))); dag[k] = v; kal = r2k(kal - v); } }
+    const top = r2k(Object.values(dag).reduce((t, v) => t + v, 0)); for (const [k, v] of Object.entries(dag)) al(k).kes += v;
+    dagitilmamis = r2k(dagitilmamis + x.kesilen - top); aylar.push({ ay: x.ay, kes: x.kesilen, dag, oneri: !kayit, acik });
+  }
+  return { H, aylar, dagitilmamis, oneri };
+}
+// personelin hesap bazında özeti: o hesaptan verilen avans, o hesaptan ödenecek tutarlardan kesilen ve ileride kesilecek kalan
+function avHesapTablo(o) {
+  const D = avHesapDag(AVG, o), R = [...D.H.values()].sort((a, b) => (a.k === "devir") - (b.k === "devir") || avHesapKAd(a.k).localeCompare(avHesapKAd(b.k), "tr")), top = f => R.reduce((t, r) => t + r[f], 0);
+  if (!R.length) return "";
+  return `<div class="bl-bas">${T("Hesap bazında · verilen, kesilen, kalan")}</div>
+    <div class="tw"><table class="t" data-nosort><thead><tr><th>${T("Hesap")}</th><th class="r">${T("Verilen avans")}</th><th class="r" title="${esc(T("Ödenmiş aylarda bu hesaptan ödenecek tutardan kesilen"))}">${T("Kesilen")}</th><th class="r" title="${esc(T("Bu hesaptan ileride ödenecek tutarlardan kesilecek"))}">${T("Kalan")}</th></tr></thead>
+    <tbody>${R.map(r => `<tr><td class="${r.k === "devir" ? "muted" : ""}">${esc(avHesapKAd(r.k))}</td><td class="r num">${r.ver ? money(r.ver) : `<span class="faint">·</span>`}</td><td class="r num">${r.kes ? money(r.kes) : `<span class="faint">·</span>`}</td><td class="r num"><b class="${r.ver - r.kes < -0.004 ? "neg" : ""}">${money(r2k(r.ver - r.kes))}</b></td></tr>`).join("")}
+      ${Math.abs(D.dagitilmamis) > 0.004 ? `<tr><td class="neg">${T("hesaba dağıtılmamış kesinti")}</td><td></td><td class="r num neg">${money(D.dagitilmamis)}</td><td class="r num neg">${money(-D.dagitilmamis)}</td></tr>` : ""}</tbody>
+    <tfoot><tr class="tot"><td>${T("Toplam")}</td><td class="r num">${money(top("ver"))}</td><td class="r num">${money(r2k(top("kes") + D.dagitilmamis))}</td><td class="r num">${money(r2k(top("ver") - top("kes") - D.dagitilmamis))}</td></tr></tfoot></table></div>
+    <div class="hint yrd" style="margin-bottom:12px">${D.oneri ? `<span class="badge warn">${T("öneri")}</span> ${T("Bazı ayların kesintisi hesaplara programın önerisiyle dağıtıldı. Aşağıdaki tabloda ödenmiş ayın yanındaki hesap işaretine tıklayıp doğrusunu kaydedin.")}` : T("Kesintinin hangi hesaptan yapıldığını aşağıdaki tabloda ödenmiş ayın yanındaki hesap işaretinden değiştirebilirsiniz.")}</div>`;
+}
+// ödenmiş ayın kesintisi hangi hesaptan yapıldı (tutar değişmez; yalnız hesaplara dağılımı)
+function avKesintiHesapFormu(pid, ay, AV, A) {
+  const o = { p: avPersonel(pid) || { id: pid, ad: "#" + pid }, pl: avPlan(AV, A, pid) }; if (!o.pl) return;
+  const D = avHesapDag(AV, o), x = D.aylar.find(y => y.ay === ay); if (!x) return toast(T("Bu ayda kesinti yok."), true);
+  const key = pid + "|" + ay, K = [...new Set([...x.acik.keys(), ...Object.keys(x.dag)])].sort((a, b) => (a === "devir") - (b === "devir") || avHesapKAd(a).localeCompare(avHesapKAd(b), "tr"));
+  const d = openDrawer(T("{ay} kesintisi hangi hesaptan", { ay: ucAyAd(ay) }), `<dl class="kv"><dt>${T("Personel")}</dt><dd>${esc(o.p.ad)}</dd><dt>${T("Kesinti")}</dt><dd><b>${money(x.kes)}</b></dd></dl>
+    <div class="hint yrd" style="margin:10px 0">${T("Bu kesintiyi hangi hesaptan ödenecek tutardan yaptınız? Örneğin bankadan verilen avansı bordro tutarından, kasadan verileni elden ödenen kısımdan. Kesinti tutarı değişmez; yalnız hesaplara dağılımı kaydedilir.")}</div>
+    <table class="t" data-nosort><thead><tr><th>${T("Hesap")}</th><th class="r">${T("O gün kalan avans")}</th><th class="r">${T("Bu aydan kesilen")}</th></tr></thead><tbody>
+    ${K.map(k => `<tr><td>${esc(avHesapKAd(k))}</td><td class="r num muted">${money(x.acik.get(k) || 0)}</td><td class="r"><input class="i amount" data-akh="${esc(k)}" inputmode="decimal" style="width:140px;height:32px;font-size:14px" value="${esc(fmtInput(x.dag[k] || 0))}"></td></tr>`).join("")}</tbody></table>
+    <div class="sumrow" id="akhOz" style="margin-top:8px"></div>${x.oneri ? `<div class="hint" style="margin-top:6px"><span class="badge warn">${T("öneri")}</span> ${T("Kutulardaki dağılım programın önerisi; doğruysa Kaydet deyin.")}</div>` : ""}`,
+    `${AV.kh && key in AV.kh ? `<button class="btn left" id="akhO">${T("Öneriye dön")}</button>` : ""}<button class="btn" id="akhV">${T("Vazgeç")}</button><button class="btn primary" id="akhK">${T("Kaydet")}</button>`);
+  const oku = () => Object.fromEntries($$("[data-akh]", d).map(i => [i.dataset.akh, r2k(Math.max(0, evalAmount(i.value) || 0))])), ozet = () => { const t = r2k(Object.values(oku()).reduce((a, b) => a + b, 0)), f = r2k(x.kes - t);
+    $("#akhOz", d).innerHTML = `<span>${T("Dağıtılan")} <b class="num">${money(t)}</b></span>${Math.abs(f) > 0.004 ? `<span class="neg">${f > 0 ? T("eksik {t}", { t: money(f) }) : T("fazla {t}", { t: money(-f) })}</span>` : `<span class="pos">${T("tamam")}</span>`}`; return f; };
+  $$("[data-akh]", d).forEach(i => { binCanli(i); selectOnFocus(i); i.addEventListener("input", ozet); }); ozet();
+  $("#akhV", d).onclick = closeDrawer;
+  $("#akhO", d)?.addEventListener("click", () => { delete AV.kh[key]; avYaz(AV, T("Dağılım programın önerisine döndü")); });
+  $("#akhK", d).onclick = () => { if (Math.abs(ozet()) > 0.004) return toast(T("Dağıtılan toplam kesintiye eşit olmalı."), true); const v = oku(); AV.kh = { ...(AV.kh || {}), [key]: Object.fromEntries(Object.entries(v).filter(([, t]) => t > 0.004)) }; avYaz(AV, T("Kesintinin hesabı kaydedildi")); };
+}
 let AVG = { nb: {} };   // avCiz'in son okuduğu ayar (detay tablosundaki nöbet ücretleri için)
 function avDetay(o, A) {
   const sira = ucSiradakiAy(), sk = (a) => a.sekil === "aylik" ? T("her ay {t}", { t: money(+a.aylik) }) : a.sekil === "taksit" ? T("{n} taksit", { n: a.taksit }) : T("sonraki maaştan tamamı");
   return `<div class="av-det">
     <div><div class="bl-bas">${T("{ad} · avanslar", { ad: esc(o.p.ad) })}</div>
       <table class="t"><thead><tr><th>${T("Tarih")}</th><th class="r">${T("Tutar")}</th><th>${T("Hesap")}</th><th>${T("Geri alma")}</th><th></th></tr></thead><tbody>
-      ${o.pl.L.map(a => `<tr><td class="num">${fdate(a.tarih)}</td><td class="r num">${money(+a.tutar)}</td><td class="muted">${a.devir ? T("devreden bakiye") : esc(hesap(a.hesap_id)?.ad || "—")}</td><td class="muted">${esc(sk(a))} · ${T("{ay} maaşından", { ay: esc(ucAyAd(a.bas || avIlkAy(a.tarih))) })}${a.not ? `<div class="iz-alt">${esc(a.not)}</div>` : ""}</td>
+      ${o.pl.L.map(a => `<tr><td class="num">${fdate(a.tarih)}</td><td class="r num">${money(+a.tutar)}</td><td class="muted">${a.devir ? T("devreden bakiye") + (a.hesap_id && hesap(a.hesap_id) ? " · " + esc(hesap(a.hesap_id).ad) : "") : esc(hesap(a.hesap_id)?.ad || "—")}</td><td class="muted">${esc(sk(a))} · ${T("{ay} maaşından", { ay: esc(ucAyAd(a.bas || avIlkAy(a.tarih))) })}${a.not ? `<div class="iz-alt">${esc(a.not)}</div>` : ""}</td>
         <td><button class="btn sm ghost" data-aved="${esc(a.id)}">${icon("kalem")}</button></td></tr>`).join("")}</tbody></table></div>
-    <div><div class="bl-bas">${T("Maaşlardan kesinti")}</div>
+    <div>${avHesapTablo(o)}<div class="bl-bas">${T("Maaşlardan kesinti")}</div>
       <div class="tw"><table class="t"><thead><tr><th>${T("Maaş ödemesi")}</th><th class="r">${T("Maaş")}</th>${o.pl.aylar.some(x => avNobet(AVG, o.p.id, x.ay)) ? `<th class="r">${T("Nöbet")}</th>` : ""}<th class="r">${T("Kesinti")}</th><th class="r">${T("Ödenecek")}</th><th class="r">${T("Kalan avans")}</th><th></th></tr></thead><tbody>
       ${o.pl.aylar.map(x => { const nbVar = o.pl.aylar.some(y => avNobet(AVG, o.p.id, y.ay)), n = avNobet(AVG, o.p.id, x.ay), m = ucMaas(A, o.p.id, x.ay) + n, gec = x.odendi;
         return `<tr class="${gec ? "av-gec" : ""}"><td class="num">${esc(ucAyAd(x.ay))} <span class="muted">${fdate(ucOdemeGunu(x.ay))}</span></td><td class="r num muted">${m - n ? money(m - n) : "—"}</td>${nbVar ? `<td class="r num muted">${n ? money(n) : "·"}</td>` : ""}
           <td class="r num"><b>${money(x.kes)}</b>${x.gercek && !gec ? ` <span class="badge">${T("elle")}</span>` : ""}</td><td class="r num">${m ? money(m - x.kes) : ""}</td><td class="r num">${money(x.kalan)}</td>
-          <td>${gec ? `<span class="badge">${T("ödendi")}</span>` : x.km != null ? `<span class="badge" title="${esc(T("Maaştan {k} kesildi; kalanı nöbet ücreti ödenince kesinleşir", { k: money(x.km) }))}">${T("nöbet bekliyor")}</span> <button class="btn sm ghost" data-avkes="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Nöbet ücretinden kesilecek tutarı değiştir"))}">${icon("kalem")}</button>` : `<button class="btn sm ghost" data-avkes="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Bu ayın kesintisini değiştir"))}">${icon("kalem")}</button>`}</td></tr>`; }).join("")
+          <td>${gec ? `<span class="badge">${T("ödendi")}</span>${x.kesilen > 0.004 ? ` <button class="btn sm ghost" data-avkh="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Bu kesinti hangi hesaptan yapıldı"))}">${icon("kalem")}</button>` : ""}` : x.km != null ? `<span class="badge" title="${esc(T("Maaştan {k} kesildi; kalanı nöbet ücreti ödenince kesinleşir", { k: money(x.km) }))}">${T("nöbet bekliyor")}</span> <button class="btn sm ghost" data-avkes="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Nöbet ücretinden kesilecek tutarı değiştir"))}">${icon("kalem")}</button>` : `<button class="btn sm ghost" data-avkes="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Bu ayın kesintisini değiştir"))}">${icon("kalem")}</button>`}</td></tr>`; }).join("")
         || `<tr><td colspan="6"><div class="empty">${T("Kesinti yok.")}</div></td></tr>`}</tbody></table></div>
       <div class="hint yrd">${T("Kesinti önce maaştan, maaş yetmezse aynı gün ödenen nöbet ücretinden yapılır; o da yetmezse kalan sonraki maaşa kalır. Maaş (ve nöbet ücreti) ödenince kesinti, ödenen tutarlar düşülerek bulunur: nakit akışta ödediğiniz gerçek tutarla kapatın. Gelecek bir ayın kesintisini kalem işaretiyle değiştirebilirsiniz; sonraki aylar kendiliğinden yeniden planlanır.")}</div></div>
   </div>`;
@@ -23729,7 +23848,7 @@ function avFormu(a0, AV, A, pid0, hrk) {
       <label class="f">${T("Personel")}<select class="i" id="avP" ${a0 ? "disabled" : ""}>${P.map(p => `<option value="${p.id}" ${+p.id === +a.pid ? "selected" : ""}>${esc(p.ad)}</option>`).join("")}</select></label>
       <label class="f">${T("Tarih")}<input class="i" type="date" id="avT" value="${esc(a.tarih)}"></label>
       <label class="f">${T("Tutar")} (TRY)<input class="i amount" id="avTu" inputmode="decimal" value="${a.tutar ? esc(fmtInput(+a.tutar)) : ""}"></label>
-      <label class="f" id="avHW">${T("Verildiği hesap")}<select class="i" id="avH">${hesapOptions(a.hesap_id, { filterTur: ["Banka", "Kasa"] })}</select></label>
+      <label class="f" id="avHW"><span id="avHL">${T("Verildiği hesap")}</span><select class="i" id="avH">${hesapOptions(a.hesap_id, { filterTur: ["Banka", "Kasa"] })}</select></label>
       <label class="switch" style="grid-column:1/-1"><input type="checkbox" id="avD" ${a.devir ? "checked" : ""}> ${T("Daha önce verilmiş avansın bugünkü kalanı (devreden bakiye): hesap hareketi oluşturulmaz")}</label>
     </div>
     <div class="inv-box" style="margin-top:12px"><span class="ttl">${T("Geri alma")}</span>
@@ -23747,7 +23866,7 @@ function avFormu(a0, AV, A, pid0, hrk) {
   const ilkAylar = () => { const t = $("#avT", d).value || todayISO(), i0 = avIlkAy(t); return Array.from({ length: 13 }, (_, i) => kartAyEkle(i0, i)); };
   const basCiz = () => { const L = ilkAylar(), cur = a.bas && L.includes(a.bas) ? a.bas : L[0]; $("#avB", d).innerHTML = L.map(x => `<option value="${x}" ${x === cur ? "selected" : ""}>${esc(T("{ay} maaşı", { ay: ucAyAd(x) }))} · ${fdate(ucOdemeGunu(x))}</option>`).join(""); };
   const goster = () => {
-    $("#avAW", d).hidden = a.sekil !== "aylik"; $("#avNW", d).hidden = a.sekil !== "taksit"; $("#avHW", d).hidden = $("#avD", d).checked;
+    $("#avAW", d).hidden = a.sekil !== "aylik"; $("#avNW", d).hidden = a.sekil !== "taksit"; { const dv = $("#avD", d).checked, e0 = $("#avH option[value='']", d); $("#avHL", d).textContent = dv ? T("Hangi hesaptan verilmişti (kesinti hesabı için)") : T("Verildiği hesap"); if (e0) e0.textContent = dv ? T("Seçilmedi") : T("Hesap seçin…"); }
     $$("[data-avs]", d).forEach(b => b.setAttribute("aria-pressed", b.dataset.avs === a.sekil));
     const tu = evalAmount($("#avTu", d).value), pid = +$("#avP", d).value, bas = $("#avB", d).value, m = ucMaas(A, pid, bas);
     let oz = "";
@@ -23777,7 +23896,7 @@ function avFormu(a0, AV, A, pid0, hrk) {
     const pid = +$("#avP", d).value, tarih = $("#avT", d).value, tutar = evalAmount($("#avTu", d).value), devir = $("#avD", d).checked, hesap_id = +$("#avH", d).value || null;
     if (!pid || !tarih || !(tutar > 0)) return toast(T("Personel, tarih ve tutarı girin."), true);
     if (!devir && !hesap_id) return toast(T("Avansın verildiği hesabı seçin."), true);
-    const y = { ...a, pid, tarih, tutar: r2k(tutar), devir, hesap_id: devir ? null : hesap_id, bas: $("#avB", d).value, not: $("#avNo", d).value.trim() };
+    const y = { ...a, pid, tarih, tutar: r2k(tutar), devir, hesap_id, bas: $("#avB", d).value, not: $("#avNo", d).value.trim() };
     if (a.sekil === "aylik") { const v = evalAmount($("#avA", d).value); if (!(v > 0)) return toast(T("Aylık kesinti tutarını yazın."), true); y.aylik = r2k(v); }
     if (a.sekil === "taksit") { const n = parseInt($("#avN", d).value, 10); if (!(n > 0 && n <= 60)) return toast(T("Taksit sayısı 1 ile 60 arasında olmalı."), true); y.taksit = n; }
     const p = avPersonel(pid) || {}, row = { tarih, hesap_id, isletme_id: p.isletme_id ?? null, kategori_id: kat?.id ?? null, yon: "Çıkan", tutar: y.tutar, para_birimi: "TRY", aciklama1: T("Avans"), aciklama2: y.not || null, personel: p.ad || null, odeme_turu: "Avans" };

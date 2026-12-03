@@ -197,6 +197,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .drawer-f .left{margin-right:auto}
 .frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .frow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.frow.e-yon{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 108px}
+@media (max-width:520px){.frow.e-yon{grid-template-columns:minmax(0,1fr)}}
 .hint{font-size:12px;color:var(--faint)}
 .arrow-box{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
 .arrow-box .arr{padding-bottom:8px;color:var(--muted)}
@@ -2336,6 +2338,23 @@ table.ck-tl.ck-tl-ur{margin-top:6px;width:auto;align-self:flex-start}
 .pn-fabp{margin-bottom:16px}.pn-fabg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start}
 @media (max-width:900px){.pn-fabg{grid-template-columns:minmax(0,1fr)}}
 .pn-sat.pn-alt-sec{padding-left:26px}
+/* Yaklaşanlar: "Bugün" sütununun başlığı renkli zeminle ayrılır */
+.nk-col-bug>.nk-col-h{background:var(--accent-soft);box-shadow:inset 0 3px 0 var(--accent)}
+.nk-col-bug>.nk-col-h>b{color:var(--accent)}
+.nk-col-bug>.nk-col-h>.badge{background:var(--surface,#fff);color:var(--accent)}
+/* Ortalama vade penceresi (Kart çekim planı) */
+.ar-pencere-scrim{position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:48}
+.ar-pencere{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100% - 32px));max-height:calc(100vh - 48px);overflow:auto;background:var(--bg,var(--surface));border:1px solid var(--line);border-radius:10px;z-index:49;box-shadow:var(--shadow);padding:16px}
+.ar-pencere-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ar-pencere-h h2{margin:0;font-size:16px;flex:1}
+.kc-secoz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 14px;background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13.5px}
+.kc-secoz[hidden]{display:none}
+.kc-secoz .btn{margin-left:auto}
+input.kc-sec{width:16px;height:16px;accent-color:var(--accent);vertical-align:-3px;margin:0 4px 0 0;cursor:pointer}
+.kc-t col.kc-c-sec{width:30px}
+.kc-t td>input.kc-sec,.kc-t th>input.kc-sec{margin:0}
+.kc-kart .kc-ilk{font-size:12px;color:var(--faint,var(--muted));font-family:var(--mono,inherit);white-space:nowrap}
+@container kckart (max-width:539px){.kc-kart .kc-ilk{display:block;line-height:1.2}}
 
 </style>
 </head>
@@ -8341,6 +8360,96 @@ const EN = {
   "Dağıtılan toplam kesintiye eşit olmalı.": "The allocated total must equal the deduction.",
   "Kesintinin hesabı kaydedildi": "Deduction account saved",
   "Bu kesinti hangi hesaptan yapıldı": "Which account this deduction was made from",
+  "Kurum reçetelerinde reçete adedi, perakendede satış adedi": "Prescription count for institutions, sale count for retail",
+  "Kurum reçeteleri (SGK, cezaevi)": "Institution prescriptions (SGK, prison)",
+  "İskonto ve iadeler": "Discounts and returns",
+  "Reçete adedi": "Prescription count",
+  "Perakende (satışlar ve iadeler)": "Retail (sales and returns)",
+  "İskontolar": "Discounts",
+  "Satış adedi": "Sale count",
+  "Değer": "Value",
+  "Toplamın %'si": "% of total",
+  "Bölümün %'si": "% of section",
+  "Geçen yıla göre %": "% vs last year",
+  "Adetler.": "Counts.",
+  "Tutarlar TL. Net tutar = tutar − eczacı iskontosu + eczane hizmet bedeli.": "Amounts in TL. Net amount = amount − pharmacist discount + pharmacy service fee.",
+  "Her hücre, o sütunda eczanenin toplamına oranıdır.": "Each cell is its share of the pharmacy's total in that column.",
+  "Grup satırları kendi bölümünün (SGK, Perakende…) toplamına, bölüm satırları eczane toplamına oranlanır.": "Group rows are shares of their own section (SGK, Retail…); section rows are shares of the pharmacy total.",
+  "Her ay bir önceki aya göre değişim. Yıl toplamı, geçen yılın aynı aylarına göre değişimdir.": "Each month is the change vs the previous month. The year total is the change vs the same months of last year.",
+  "Her ay geçen yılın aynı ayına, yıl toplamı geçen yılın aynı aylarına göre değişimdir (yıl bitmemişse yalnız kayıt olan aylar karşılaştırılır).": "Each month is the change vs the same month last year; the year total vs the same months last year (if the year is not over, only months with records are compared).",
+  "Her yıl bir sütunda.": "One column per year.",
+  "Seçilen yılın ayları ayrı sütunlarda, diğer yıllar toplam olarak gösterilir.": "Months of the selected year in separate columns; other years as totals.",
+  "Reçeteli satışlar": "Prescription sales",
+  "Aylık ort. {y}": "Monthly avg. {y}",
+  "Her yılın toplamı, o eczanede kayıt girilmiş ay sayısına bölünmüştür.": "Each year's total is divided by the number of months with records for that pharmacy.",
+  "Aylık ort. = yıl toplamı ÷ kayıt girilmiş ay sayısı.": "Monthly avg. = year total ÷ number of months with records.",
+  "Banka limiti değiştirdi": "The bank changed the limit",
+  "borç aynı kalır, fark kullanılabilir limite yansır": "debt stays the same, the difference goes to the available limit",
+  "Limit yanlış yazılmıştı": "The limit was entered wrongly",
+  "kullanılabilir limit aynı kalır, borç fark kadar değişir": "available limit stays the same, debt changes by the difference",
+  "Limit <b>{e}</b> → <b>{y}</b> ({f}). Hangisi oldu?": "Limit <b>{e}</b> → <b>{y}</b> ({f}). Which happened?",
+  "Kart limiti değişikliği: {e} → {y}": "Card limit change: {e} → {y}",
+  "Hesap kaydedildi · limit farkı kullanılabilir limite yansıtıldı, borç değişmedi": "Account saved · limit difference applied to the available limit, debt unchanged",
+  "Maaş ödeme günü (ayın kaçı)": "Salary payment day (day of month)",
+  "Yıllık izin takibi yapılmaz": "No annual leave tracking",
+  "Maaş günü boşsa ayın 1'i. Maaş (ve varsa nöbet ücreti) nakit akışa bu güne yazılır; hafta sonu ya da tatile denk gelirse sonraki ilk iş gününe. İzin takibi kapalı personel yıllık izin tablosunda görünmez.": "If empty, the 1st of the month. Salary (and duty pay, if any) is written to cash flow on this day; if it falls on a weekend or holiday, on the next business day. Staff without leave tracking do not appear in the annual leave table.",
+  "Maaş günü 1 ile 31 arasında olmalı.": "Salary day must be between 1 and 31.",
+  "maaş günü: ayın {g}'i": "salary day: {g} of the month",
+  "izin takibi yok": "no leave tracking",
+  "Bu personel için yıllık izin takibi yapılmıyor. Açmak için Ücretler tablosunda adına tıklayıp \"Yıllık izin takibi yapılmaz\" işaretini kaldırın.": "Annual leave is not tracked for this employee. To enable it, click their name in the Wages table and untick \"No annual leave tracking\".",
+  "yazın ya da Personel sayfasındaki adlardan seçin": "type or pick from the names on the Staff page",
+  "Bu personelin bütün ödeme kayıtlarında Personel kutusundaki ad değişir. Yeni ad listede varsa iki döküm birleşir. Tutarlar, tarihler ve hesaplar değişmez.": "The name in the Staff box changes in all of this employee's payment records. If the new name already exists, the two statements merge. Amounts, dates and accounts do not change.",
+  "Bu personelin bütün kayıtlarında adı toplu değiştir": "Rename this employee in all records at once",
+  "Yeni adı yazın.": "Enter the new name.",
+  "Ad aynı.": "The name is the same.",
+  "<b>{n} kayıtta</b> personel adı <b>{e}</b> → <b>{y}</b> olarak değişsin mi?": "Change the staff name <b>{e}</b> → <b>{y}</b> in <b>{n} records</b>?",
+  "<b>{y}</b> adıyla zaten {n} kayıt var; iki döküm birleşecek.": "There are already {n} records under <b>{y}</b>; the two statements will merge.",
+  "{n} kayıtta ad değişti": "Name changed in {n} records",
+  "{n} kayıt değişti, sonra hata oluştu: {e}": "{n} records changed, then an error occurred: {e}",
+  "{a} – {b} dönemi maaşı": "Salary for {a} – {b}",
+  "Maaş dönemi maaş gününden başlar (takvim ayı değil)": "Pay period starts on the salary day (not the calendar month)",
+  "İşaretliyse her maaş günü, bir önceki maaş gününden o güne kadarki dönemin tam maaşı ödenir. Örnek: 16 Kasım'da işe giren ve maaş günü 16 olan kişiye 16 Aralık'ta tam maaş yazılır, kıst hesaplanmaz. Maaş gününü işe giriş gününe eşit yazın (işe giriş: {t}).": "If ticked, each salary day pays the full salary for the period from the previous salary day up to that day. Example: someone who started on 16 November with salary day 16 gets a full salary on 16 December, with no pro-rating. Set the salary day equal to the start day (start: {t}).",
+  "dönem maaş gününden": "period from salary day",
+  "Hak ediş takibi başlangıcı": "Accrual tracking start",
+  "O günkü bakiye (alacağı +, borcu −)": "Balance that day (owed to them +, owed by them −)",
+  "İsteğe bağlı; SGK'sız, maaşı biriken işçiler için. Boşsa hak ediş işe girişten hesaplanır (geçmiş maaşları geçerlilik ayıyla girmeniz gerekir). Bir tarih yazarsanız yalnız o günden sonra biten dönemler ve o günden sonraki ödemeler sayılır; o gün personele borcunuz varsa artı, fazla ödemişseniz eksi yazın. Sonuç Hesaplar › Personel ödemeleri dökümünde görünür.": "Optional; for workers without social security whose wages accrue. If empty, accrual is computed from the start date (you need to enter past salaries with their validity month). If you enter a date, only periods ending after that day and payments after that day are counted; enter plus if you owed the worker that day, minus if you had overpaid. The result appears in Accounts › Staff payments statement.",
+  "Hak ediş ve ödeme durumu": "Accrual and payment status",
+  "Takip başlangıcı {t}": "Tracking start {t}",
+  "Devreden ({t})": "Carried over ({t})",
+  "{n} tamamlanan dönem · ilki {t}": "{n} completed periods · first {t}",
+  "Hak edilen": "Accrued",
+  "Personelin alacağı": "Owed to the employee",
+  "Fazla ödenen (personelin borcu)": "Overpaid (owed by the employee)",
+  "İşleyen dönem {a} – {b}: bugüne kadar {g} gün, yaklaşık {t} (dönem bitince hak edilene eklenir; yukarıdaki bakiyede yok).": "Current period {a} – {b}: {g} days so far, about {t} (added to accrued when the period ends; not in the balance above).",
+  "{n} dönem için maaş tanımlı değil; bu dönemler hak edişe girmedi. Personel › Ücretler'de adına tıklayıp geçmiş maaşları geçerlilik ayıyla ekleyin ya da bir takip başlangıcı yazın.": "No salary is defined for {n} periods; they were not included in the accrual. In Staff › Wages click the name and add past salaries with their validity month, or enter a tracking start.",
+  "Dönem dönem hak ediş ({n})": "Accrual by period ({n})",
+  "Gizlenenler": "Hidden",
+  "İşaretliyse listede gizlediğiniz personel de gösterilir": "If ticked, staff you have hidden are also shown",
+  "gizli": "hidden",
+  "Kayıtlar silinmez; yalnız Personel ödemeleri listesinde görünmez. Listedeki \"Gizlenenler\" kutusuyla yine görürsünüz.": "Records are not deleted; they just do not appear in the Staff payments list. Use the \"Hidden\" box in the list to see them again.",
+  "Listede göster": "Show in list",
+  "Listede gizle": "Hide from list",
+  "{p} listede gizlendi": "{p} hidden from the list",
+  "{p} listede yeniden gösteriliyor": "{p} is shown in the list again",
+  "İşten ayrılan birini listeden kaldırmak için dökümünü açıp \"Listede gizle\" deyin.": "To remove someone who has left, open their statement and choose \"Hide from list\".",
+  "işe başlama: {t}": "started: {t}",
+  "işten çıkış: {t}": "left: {t}",
+  "Dahil edildiğinde {d}: <b class=\"num\">{t}</b>": "Including it, {d}: <b class=\"num\">{t}</b>",
+  "personelin alacağı": "owed to the employee",
+  "personelin borcu": "owed by the employee",
+  "Yön seçilmedi: Çıkan ya da Giren seçin.": "Direction not selected: choose Out or In.",
+  "yön (çıkan ya da giren)": "direction (out or in)",
+  "İki kayıt birlikte oluşur: çıkan hesapta \"Çıkan\", giren hesapta \"Giren\". Kredi kartına ödeme için işlem olarak \"Kredi Kartı Ödemesi\" seçin. Aracı kuruma para gönderirken \"Yatırım\" kategorisini seçin, yatırım takibine de işlensin.": "Two entries are created together: \"Out\" on the sending account and \"In\" on the receiving one. For a credit card payment choose \"Kredi Kartı Ödemesi\". When sending money to a broker, choose the \"Yatırım\" category so it is posted to the Portfolio Tracker as well.",
+  "Hareket seçilmedi: Çıkan ya da Giren seçin.": "Movement not selected: choose Out or In.",
+  "İki kayıt birlikte oluşur: çıkan hesapta \"Çıkan\", giren hesapta \"Giren\". Para transfer ücreti yazarsanız çıkan hesaptan ayrı bir gider olarak, seçtiğiniz işletmeye yazılır.": "Two entries are created together: \"Out\" on the sending account and \"In\" on the receiving one. If you enter a transfer fee, it is posted as a separate expense from the sending account to the selected business.",
+  "Tarih ve tutarları girin; toplam tutarı ve ortalama vadeyi verir": "Enter dates and amounts; it gives the total and the average due date",
+  "Hepsini seç: seçilenlerin toplamı ve ortalama vadesi hesaplanır": "Select all: the total and average due date of the selected rows are calculated",
+  "Hepsini seç": "Select all",
+  "çekim": "charges",
+  "Seçili {n} {ad}": "{n} {ad} selected",
+  "Ortalama çekim tarihi": "Average charge date",
+  "tarihi olmayan {n} satır ortalamaya girmedi": "{n} rows without a date were left out of the average",
+  "Nakit akıştaki ilk ödenmemiş kart ödemesi: {t} · {v} ({d})": "First unpaid card payment in cash flow: {t} · {v} ({d})",
 };
 
 /* =====================================================================
@@ -10015,7 +10124,7 @@ const S = {
   preset: "son30", page: 0, pageSize: 100,
   ozetTab: "nakit", ozetPb: "TRY", hideZero: true,
   rapor: { yil: new Date().getFullYear(), pb: "TRY", isletme_id: "", tur: "Tümü", acik: {}, devir: store.get("raporDevir", false) },
-  depo: { tab: store.get("depoTab", "cari"), isletme_id: "", f: { from: "", to: "", isletme_id: "", depo_id: "", islem_id: "", onay: "false", q: "" }, preset: "buay", page: 0, hideZero: true, kapali: false, cariTarih: "", sira: (s => (Array.isArray(s) && s.length === 2 ? s : null))(store.get("depoSira", null)) }
+  depo: { tab: store.get("depoTab", "cari"), isletme_id: "", f: { from: "", to: "", isletme_id: "", depo_id: "", islem_id: "", onay: "false", q: "" }, preset: "buay", page: 0, hideZero: true, kapali: false, cariTarih: "", sira: null }
 };
 // kimlikle arama: listeler her yüklenişte bir kez Map'e çevrilir (her çağrıda listeyi baştan taramamak için)
 const LK_IDX = new WeakMap();
@@ -12469,7 +12578,8 @@ async function ozHatirlatmalar() {
   }
   // izin hak edişi
   if (izV?.P?.length && typeof izinDurum === "function") {
-    for (const p of izV.P) { let d; try { d = izinDurum(izV, p); } catch { continue; } if (d.ayrildi || !d.sonraki || d.sonraki.tarih > son30 || d.sonraki.tarih < today) continue;
+    if (typeof ucAyar === "function") await ucAyar().catch(() => null);   // izin takibi kapalı personel (ücret ayarı) hak ediş hatırlatmasına girmez
+    for (const p of izV.P) { let d; try { d = izinDurum(izV, p); } catch { continue; } if (typeof ucIzinYok === "function" && ucIzinYok(p.id)) continue; if (d.ayrildi || !d.sonraki || d.sonraki.tarih > son30 || d.sonraki.tarih < today) continue;
       L.push({ tarih: d.sonraki.tarih, metin: T("İzin hak edişi: {a} · +{n} gün", { a: p.ad, n: d.sonraki.gun }), git: "personel", ikon: "personel" }); }
   }
   // eksik kasa sayımı: son 60 günde kasa kaydı olan eczanelerde son kayıt dünden eskiyse
@@ -12833,24 +12943,41 @@ function depoIslemAdi(borc, hesapTur, tahsilat) {
 }
 
 function openEntry(preset = {}) {
-  const mode = preset.mode || store.get("lastMode", "cikis");
-  const last = store.get("last", {});
-  const st = { mode, edit: preset.edit || null };
+  // yeni kayıtta sekme yok: yön (Çıkan / Giren / Transfer) kategoriden gelir, "Yön" kutusundan değiştirilir
+  const katMod = k => { const rol = katRol(k); return !k ? "" : rol === "transfer" || rol === "kk_odeme" ? "transfer" : k.tur === "Gelir" ? "giris" : k.tur === "Gider" || k.tur === "Ödeme" || ["yatirim", "alim_satim", "doviz"].includes(rol) ? "cikis" : ""; };
+  const mod0 = preset.mode || (preset.edit ? "cikis" : katMod(kategori(preset.values?.kategori_id)));
+  const mode = mod0 || "cikis";
+  const st = { mode, edit: preset.edit || null, yonBos: !mod0, yonEl: false };
   const d = openDrawer(st.edit ? T("Kaydı düzenle") : preset.baslik || T("Yeni kayıt"), `
-    ${st.edit ? "" : `<div class="seg" role="group" aria-label="${esc(T("Kayıt türü"))}" id="eMode">${[["cikis", "Çıkış / Gider"], ["giris", "Giriş / Gelir"], ["transfer", "Transfer"]].map(([k, t]) => `<button type="button" data-mode="${k}" aria-pressed="${mode === k}">${T(t)}</button>`).join("")}</div>`}
     <div id="eRecent"></div>
     <div id="eFields"></div>`,
     `${st.edit ? `<button class="btn danger left" id="eDel">${T("Sil")}</button>` : ""}<button class="btn" id="eCancel" type="button">${T("Vazgeç")}</button>${st.edit || preset.tek ? "" : `<button class="btn" id="eSaveNew" type="button">${T("Kaydet ve yeni")}</button>`}<button class="btn primary" id="eSave" type="button">${T("Kaydet")}</button>`);
-  const v = { tarih: last.tarih && store.get("lastDay") === todayISO() ? last.tarih : todayISO(), hesap_id: last.hesap_id || "", isletme_id: last.isletme_id || "", para_birimi: "TRY", ...preset.values };
+  const v = { tarih: todayISO(), hesap_id: "", isletme_id: "", para_birimi: "TRY", ...preset.values };   // yeni kayıt: yalnız tarih (bugün) dolu gelir
   const g = id => $("#" + id, d)?.value ?? "";
   if (st.edit?.id && !st.edit.transfer_id) belgeAlani($("#dForm", d), "hareketler", st.edit.id);
 
   function fields() {
     const F = $("#eFields", d), R = $("#eRecent", d);
-    const rc = st.edit ? [] : recent.get().filter(r => (st.mode === "transfer") === !!r.transfer && (st.mode === "transfer" || r.yon === (st.mode === "giris" ? "Giren" : "Çıkan"))).slice(0, 6);
+    const rc = st.edit ? [] : recent.get().slice(0, 6);
+    const yonKutu = () => st.edit ? "" : `<label class="f">${T("Hareket")}<select class="i" id="eYonN">${st.yonBos ? `<option value="">${esc(T("Seçin…"))}</option>` : ""}${[["cikis", "Çıkan"], ["giris", "Giren"], ["transfer", "Transfer"]].map(([k, t]) => `<option value="${k}" ${!st.yonBos && st.mode === k ? "selected" : ""}>${T(t)}</option>`).join("")}</select></label>`;
+    // kutulara yazılmış olanlar forma yeniden çizilirken korunur
+    const tut = () => { const al = (id, k, f = x => x) => { const e = $("#" + id, d); if (e) v[k] = f(e.value); }, say = x => { const n = evalAmount(x); return isNaN(n) ? null : n; }, yaz = x => x.trim() || null;
+      al("eTarih", "tarih"); al("eHesap", "hesap_id"); al("eKat", "kategori_id"); al("eIsl", "isletme_id"); al("ePb", "para_birimi"); al("eTutar", "tutar", say); al("eA1", "aciklama1", yaz); al("eA2", "aciklama2", yaz);
+      al("ePer", "personel", yaz); al("eOt", "odeme_turu", x => x || null); al("eCari", "cari", yaz); al("eKarsi", "karsi_hesap_id"); al("eTutar2", "tutar2", say); al("ePb2", "para_birimi2");
+      al("eDepo", "depo_id"); al("eBorc", "depo_borc"); al("eVade", "depo_vade", x => x || null); al("eTaksit", "taksit", x => +x || 1); al("eTl", "tutar_tl", say); al("ePtf", "ptf", say);
+      if ($("#iAmt", d)) { const a = say(g("iAmt")); v.ek = a == null ? null : { YatirimTutar: Math.abs(a), YatirimPB: g("iPb") }; } };
+    const modGec = (m, odak) => { tut(); st.yonBos = !m; if (m) st.mode = m; else if (st.mode === "transfer") st.mode = "cikis"; fields(); setTimeout(() => $("#" + odak, d)?.focus(), 0); };
+    // kategori değişti: yön kategoriden gelir (Gelir → Giren, Gider / Ödeme → Çıkan, transfer ve kart ödemesi → Transfer); belli değilse boş kalır, elle seçilir
+    const katDegisti = () => { if (st.edit) return false; const k = kategori(g("eKat")), m = katMod(k);
+      const elKal = st.yonEl && !st.yonBos && !m && !(st.mode === "transfer" && k && !["Diğer", "Ödeme"].includes(k.tur));   // elle seçilmiş yön, yönü belli olmayan kategoride korunur
+      const yeni = k ? (elKal ? st.mode : m) : (st.yonBos ? "" : st.mode);
+      if (m) st.yonEl = false;
+      if (yeni === (st.yonBos ? "" : st.mode)) return false;
+      modGec(yeni, st.tus === "Tab" && Date.now() - st.tusT < 400 ? (yeni === "transfer" ? "eTutar" : "eYonN") : "eKat"); return true; };
+    const yonBagla = () => { const y = $("#eYonN", d); if (y) y.onchange = () => { if (!y.value) return; st.yonEl = true; modGec(y.value, "eYonN"); }; };
     R.innerHTML = rc.length ? `<div class="eyebrow" style="margin-bottom:6px">${T("Son kullanılanlar")}</div><div class="chips">${rc.map((r, i) => `<button type="button" class="chip" data-rc="${i}">${esc(r.transfer ? hesapAd(r.hesap_id) + " → " + hesapAd(r.karsi_hesap_id) : (kategori(r.kategori_id)?.ad || "?") + " · " + hesapAd(r.hesap_id))}</button>`).join("")}</div>` : "";
-    $$("[data-rc]", R).forEach(b => b.onclick = () => { const r = rc[+b.dataset.rc]; Object.assign(v, { hesap_id: r.hesap_id, kategori_id: r.kategori_id, isletme_id: r.isletme_id ?? "", karsi_hesap_id: r.karsi_hesap_id, para_birimi: r.para_birimi || "TRY", depo_id: r.depo_id || "" }); fields(); $("#eTutar", d).focus(); });
-    if (st.mode === "transfer") {
+    $$("[data-rc]", R).forEach(b => b.onclick = () => { const r = rc[+b.dataset.rc]; tut(); Object.assign(v, { hesap_id: r.hesap_id, kategori_id: r.kategori_id, isletme_id: r.isletme_id ?? "", karsi_hesap_id: r.karsi_hesap_id, para_birimi: r.para_birimi || "TRY", depo_id: r.depo_id || "" }); st.mode = r.transfer ? "transfer" : r.yon === "Giren" ? "giris" : "cikis"; st.yonBos = false; st.yonEl = true; fields(); $("#eTutar", d).focus(); });
+    if (st.mode === "transfer" && st.edit) {
       F.innerHTML = `
         <div class="frow"><label class="f">${T("Tarih")}<input class="i" type="date" id="eTarih" value="${v.tarih}"></label>
           <label class="f">${T("İşlem")}<select class="i" id="eKat">${kategoriOptions(v.kategori_id || rolKategori("transfer")?.id, ["Diğer", "Ödeme"])}</select></label></div>
@@ -12862,22 +12989,29 @@ function openEntry(preset = {}) {
           <div class="frow" style="margin-top:10px"><label class="f">${T("Giren tutar")}<input class="i amount" id="eTutar2" inputmode="decimal" placeholder="${esc(T("Aynı"))}" value="${fmtInput(v.tutar2)}"></label>
           <label class="f">${T("Giren para birimi")}<select class="i" id="ePb2">${simpleOptions(S.lk.pbs, v.para_birimi2 || v.para_birimi, null, x => x, x => x)}</select></label></div></details>
         <div class="frow"><label class="f">${T("Açıklama 1")}<input class="i" id="eA1" value="${esc(v.aciklama1 || "")}"></label><label class="f">${T("Açıklama 2")}<input class="i" id="eA2" value="${esc(v.aciklama2 || "")}"></label></div>
-        <div class="hint yrd">${T("İki kayıt birlikte oluşur: çıkan hesapta \"Çıkan\", giren hesapta \"Giren\". Kredi kartına ödeme için işlem olarak \"Kredi Kartı Ödemesi\" seçin. Aracı kuruma para gönderirken \"Çıkış / Gider\" sekmesinde \"Yatırım\" kategorisini kullanın, yatırım takibine de işlensin.")}</div>`;
+        <div class="hint yrd">${T("İki kayıt birlikte oluşur: çıkan hesapta \"Çıkan\", giren hesapta \"Giren\". Kredi kartına ödeme için işlem olarak \"Kredi Kartı Ödemesi\" seçin. Aracı kuruma para gönderirken \"Yatırım\" kategorisini seçin, yatırım takibine de işlensin.")}</div>`;
       $("#eKarsi", d).onchange = () => { const k = hesap($("#eKarsi", d).value), kk = rolKategori("kk_odeme"); if (k?.tur === "Kredi Kartı" && kk && !st.edit) $("#eKat", d).value = kk.id; };
       tumBakiye($("#eTutar", d), () => g("eHesap"), () => g("ePb"), x => { $("#eTutar", d).value = fmtInput(x); });   // "Tümü": çıkan hesabın bakiyesi
     } else {
-      const giris = st.mode === "giris";
-      const turler = giris ? ["Gelir", "Kredi", "Ödeme", "Diğer"] : ["Gider", "Ödeme", "Kredi", "Diğer"];
+      const giris = st.mode === "giris", tr = st.mode === "transfer";
+      if (tr && !v.kategori_id) v.kategori_id = rolKategori("transfer")?.id || "";
+      const trM = () => T("İki kayıt birlikte oluşur: çıkan hesapta \"Çıkan\", giren hesapta \"Giren\". Para transfer ücreti yazarsanız çıkan hesaptan ayrı bir gider olarak, seçtiğiniz işletmeye yazılır.");
+      const yonM = () => st.yonBos ? T("Hareket seçilmedi: Çıkan ya da Giren seçin.") : giris ? T("Giriş kaydı hesaba para ekler.") : T("Çıkış kaydı hesaptan para düşer.");
       F.innerHTML = `
         <div class="frow"><label class="f">${T("Tarih")}<input class="i" type="date" id="eTarih" value="${v.tarih}"></label>
-          <label class="f">${T("Hesap")}<select class="i" id="eHesap">${hesapOptions(v.hesap_id)}</select></label></div>
-        <div class="frow"><label class="f">${T("İşletme")}<select class="i" id="eIsl">${simpleOptions(S.lk.isletmeler.filter(i => i.aktif !== false || i.id == v.isletme_id), v.isletme_id, "—")}</select></label>
-          <label class="f">${T("Kategori (işlem açıklaması)")}<select class="i" id="eKat">${kategoriOptions(v.kategori_id, st.edit ? null : turler)}</select></label></div>
+          <label class="f">${tr ? T("Çıkan hesap") : T("Hesap")}<select class="i" id="eHesap">${hesapOptions(v.hesap_id)}</select></label></div>
+        <div class="frow${st.edit ? "" : " e-yon"}"><label class="f">${T("İşletme")}<select class="i" id="eIsl">${simpleOptions(S.lk.isletmeler.filter(i => i.aktif !== false || i.id == v.isletme_id), v.isletme_id, "—").replace('<option value="">', '<option value="" data-ara="isletme">')}</select></label>
+          <label class="f">${T("Kategori (işlem açıklaması)")}<select class="i" id="eKat">${kategoriOptions(v.kategori_id, null)}</select></label>${yonKutu()}</div>
         <div id="eSpecial" style="display:flex;flex-direction:column;gap:12px"></div>
         ${st.edit ? `<label class="f">${T("Hareket")}<select class="i" id="eYon"><option value="Çıkan" ${v.yon === "Çıkan" ? "selected" : ""}>${T("Çıkan")}</option><option value="Giren" ${v.yon === "Giren" ? "selected" : ""}>${T("Giren")}</option></select></label>` : ""}
         <div class="frow" id="eTutRow"><label class="f">${T("Tutar")}<input class="i amount" id="eTutar" inputmode="decimal" placeholder="0,00" value="${fmtInput(v.tutar)}"></label>
-          <label class="f">${T("Para birimi")}<select class="i" id="ePb">${simpleOptions(S.lk.pbs, v.para_birimi, null, x => x, x => x)}</select></label>
-          <label class="f" id="wTaksit" hidden>${T("Taksit")}<select class="i" id="eTaksit">${taksitOptions(v.taksit)}</select></label></div>
+          <label class="f" id="wTaksit" hidden>${T("Taksit")}<select class="i" id="eTaksit">${taksitOptions(v.taksit)}</select></label>
+          ${st.edit ? "" : `<label class="f" id="wPtf" hidden title="${esc(T("Para transfer ücreti: yazarsanız aynı hesaptan ayrı bir \"Para Transfer Ücreti\" gideri olarak düşülür"))}">${T("Para transfer ücreti")}<input class="i amount" id="ePtf" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${fmtInput(v.ptf || null)}"></label>`}
+          <label class="f">${T("Para birimi")}<select class="i" id="ePb">${simpleOptions(S.lk.pbs, v.para_birimi, null, x => x, x => x)}</select></label></div>
+        ${tr ? `<label class="f"><span id="eKarsiL">${katRol(kategori(v.kategori_id)) === "kk_odeme" ? T("Ödenen kart") : T("Giren hesap")}</span><select class="i" id="eKarsi">${hesapOptions(v.karsi_hesap_id)}</select></label>
+        <details id="eConv" ${v.tutar2 != null ? "open" : ""}><summary class="muted" style="cursor:pointer;font-size:13px">${T("Giren tarafta farklı tutar / para birimi (döviz alımı)")}</summary>
+          <div class="frow" style="margin-top:10px"><label class="f">${T("Giren tutar")}<input class="i amount" id="eTutar2" inputmode="decimal" placeholder="${esc(T("Aynı"))}" value="${fmtInput(v.tutar2)}"></label>
+          <label class="f">${T("Giren para birimi")}<select class="i" id="ePb2">${simpleOptions(S.lk.pbs, v.para_birimi2 || v.para_birimi, null, x => x, x => x)}</select></label></div></details>` : ""}
         <div class="hint" id="eTkHint" hidden></div>
         <div id="eTlRow" hidden><div class="frow"><label class="f">${T("TL karşılığı")}<input class="i amount" id="eTl" inputmode="decimal" value="${v.tutar_tl != null ? fmtInput(+v.tutar_tl) : ""}"></label><div class="hint" id="eTlH" style="align-self:end"></div></div></div>
         <div class="frow"><label class="f">${T("Açıklama 1")}<input class="i" id="eA1" value="${esc(v.aciklama1 || "")}" placeholder="${esc(T("örn. Bursa Ecza Koop."))}"></label><label class="f">${T("Açıklama 2")}<input class="i" id="eA2" value="${esc(v.aciklama2 || "")}"></label></div>
@@ -12885,14 +13019,17 @@ function openEntry(preset = {}) {
         <div class="frow" id="wTkU" hidden><label class="f">${T("Tarım ürünü")}<select class="i" id="eTkU"><option value="">${T("Ortak (dekarla)")}</option>${Array.isArray(v.ek?.urun) ? `<option value="${esc(v.ek.urun.join("|"))}" selected>${esc(v.ek.urun.join(" + "))}</option>` : ""}${[...new Set([...CK_URUN, ...(CK.V?.ta || []).map(r => r.ekilen_urun).filter(Boolean), Array.isArray(v.ek?.urun) ? null : v.ek?.urun].filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr")).map(u => `<option ${v.ek?.urun === u ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></label>
           <label class="f">${T("Sezon (ÇKS yılı)")}<input class="i" id="eTkS" inputmode="numeric" value="${v.ek?.sezon || ""}" placeholder="${esc(T("tarihten"))}"></label></div>
         <label class="switch" id="wKasadan" hidden title="${esc(T("Ay sonunda bu eczanenin kasadan ödenen masraflarının toplamı \"Eczane Kasasından Ödenen Masraflar\" olarak gelire yazılır"))}"><input type="checkbox" id="eKasadan" ${v.ek?.kasadan ? "checked" : ""}> ${T("Eczane kasasından ödendi")} <span class="faint" style="font-size:12px">· ${T("ay sonu karşılık kaydına eklenir")}</span></label>
-        <div class="hint" id="eHint">${giris ? T("Giriş kaydı hesaba para ekler.") : T("Çıkış kaydı hesaptan para düşer.")} ${T("İade için tutarı eksi yazın (örn. -250).")}</div>`;
+        <div class="hint" id="eHint">${tr ? trM() : yonM() + " " + T("İade için tutarı eksi yazın (örn. -250).")}</div>`;
+      if (tr) $("#eKarsi", d).onchange = () => { const k = hesap($("#eKarsi", d).value), kk = rolKategori("kk_odeme"); if (k?.tur === "Kredi Kartı" && kk) { $("#eKat", d).value = kk.id; karsiL(); } };
+      const karsiL = () => { const L = $("#eKarsiL", d); if (L) L.textContent = katRol(kategori(g("eKat"))) === "kk_odeme" ? T("Ödenen kart") : T("Giren hesap"); };
       tumBakiye($("#eTutar", d), () => g("eHesap"), () => g("ePb"), x => { $("#eTutar", d).value = fmtInput(x); });   // "Tümü": hesabın bakiyesi
       // hesap seçilmeyen cari kaydı: uyarı metni
-      const cariHint = () => { const c = ($("#eCari", d)?.value || "").trim(), H = $("#eHint", d); if (!H) return;
+      const cariHint = () => { const c = ($("#eCari", d)?.value || "").trim(), H = $("#eHint", d); if (!H) return; if (tr) { H.textContent = trM(); return; }
         const memo = !c && !g("eHesap") && g("eKat") && g("eIsl");
-        H.textContent = (c && !g("eHesap") ? T("Hesap seçilmedi: yalnız cari kaydı olur, hesap bakiyesini değiştirmez.") + " " : memo ? T("Hesap seçilmedi: işletmenin hesaba işlenmeyen gelir / gider kaydı olur.") + " " : "") + (giris ? T("Giriş kaydı hesaba para ekler.") : T("Çıkış kaydı hesaptan para düşer.")) + " " + T("İade için tutarı eksi yazın (örn. -250).") + (c ? " " + (giris ? T("Cari: cariden alınan tutar; alacak bakiyesi (ödenecek) artar.") : T("Cari: cariye verilen tutar; borç bakiyesi (tahsil edilecek) artar.")) : ""); };
+        H.textContent = (c && !g("eHesap") ? T("Hesap seçilmedi: yalnız cari kaydı olur, hesap bakiyesini değiştirmez.") + " " : memo ? T("Hesap seçilmedi: işletmenin hesaba işlenmeyen gelir / gider kaydı olur.") + " " : "") + yonM() + " " + T("İade için tutarı eksi yazın (örn. -250).") + (c ? " " + (giris ? T("Cari: cariden alınan tutar; alacak bakiyesi (ödenecek) artar.") : T("Cari: cariye verilen tutar; borç bakiyesi (tahsil edilecek) artar.")) : ""); };
       const special = () => {
         const kk = kategori(g("eKat")), rol = katRol(kk), E = $("#eExtra", d), Sp = $("#eSpecial", d);
+        if (tr) { E.innerHTML = ""; E.hidden = true; Sp.innerHTML = ""; Sp.hidden = true; return; }   // transfer: personel / cari ve kategoriye özel kutular yok
         const per = /personel/i.test(kk?.ad || "") || v.personel, cariV = $("#eCari", d)?.value ?? v.cari ?? "";
         E.innerHTML = (per ? `<label class="f">${T("Personel")}<input class="i" id="ePer" data-yazi="isim" value="${esc(v.personel || "")}"></label><label class="f">${T("Ödeme türü")}<select class="i" id="eOt">${enumOptions(["Maaş", "Avans", "Nöbet", "İkramiye", "Yıllık İzin", "Günlük"], v.odeme_turu, "—")}</select></label>` : "")
           + `<label class="f">${T("Cari (alacak / borç)")}<input class="i" id="eCari" data-yazi="isim" list="cariAdL" autocomplete="off" value="${esc(cariV)}" placeholder="${esc(T("isteğe bağlı · kime verdiniz, kimden aldınız"))}"></label>`;
@@ -12920,6 +13057,7 @@ function openEntry(preset = {}) {
           if (!st.bel) S.api.depoBelgeler().then(b => { st.bel = b; if (d.isConnected) acikCiz(); }).catch(() => {});
           $("#eIsl", d)?.addEventListener("change", acikCiz);
           const upd = () => {
+            if (!$("#eBorc", d)) return;   // kategori değişmiş, depo kutuları artık yok
             $("#wVade", d).hidden = $("#eBorc", d).value === "Açık Hesap";
             const n = parseAmount(g("eTutar")), sign = st.edit ? (g("eYon") === "Giren" ? 1 : -1) : (st.mode === "giris" ? 1 : -1);
             const ad = depoIslemAdi($("#eBorc", d).value, hesap(g("eHesap"))?.tur, (isNaN(n) ? -1 : n * sign) > 0);
@@ -12938,6 +13076,7 @@ function openEntry(preset = {}) {
               <label class="f">${T("Komisyon / vergi")}<input class="i" id="iF" inputmode="decimal" value="${fmtQty(ek.Komisyon)}"></label></div>
             <div class="hint" id="iHint">${link}</div></div>`;
           const upd = () => {
+            if (!$("#iTy", d)) return;
             const ty = $("#iTy", d).value, cashOnly = PF_CASH.has(ty);
             $("#wQp", d).hidden = cashOnly; $("#wSym", d).hidden = cashOnly; $("#wTyp", d).hidden = cashOnly || ty === "Dividend";
             if (!cashOnly) { const q = parseAmount(g("iQ")) || 0, p = parseAmount(g("iP")) || 0, f = parseAmount(g("iF")) || 0; if (q && g("iP") !== "") $("#eTutar", d).value = fmtInput(Math.abs(pfCashOf(ty, q, p, f))); }
@@ -12985,21 +13124,25 @@ function openEntry(preset = {}) {
       // düzenlemede tutar ya da para birimi değişirse eski TL karşılığı (değiştirilmemişse) silinir; yeni tutar kurdan yeniden hesaplanır
       { const tl0 = $("#eTl", d)?.value || ""; if (tl0) for (const id of ["eTutar", "ePb"]) $("#" + id, d)?.addEventListener("change", () => { const e = $("#eTl", d); if (e && e.value === tl0) { e.value = ""; tlUpd(); } }); }
       // hesapsız eczane gideri: "eczane kasasından ödendi" (ay sonu karşılık kaydı)
-      const kmGor = () => { const W = $("#wKasadan", d); if (!W) return; const on = !!kmKat() && kmUygun({ kategori_id: g("eKat"), hesap_id: g("eHesap"), isletme_id: g("eIsl"), yon: st.edit ? g("eYon") : giris ? "Giren" : "Çıkan" });
+      const kmGor = () => { const W = $("#wKasadan", d); if (!W) return; const on = !tr && !!kmKat() && kmUygun({ kategori_id: g("eKat"), hesap_id: g("eHesap"), isletme_id: g("eIsl"), yon: st.edit ? g("eYon") : giris ? "Giren" : "Çıkan" });
         W.hidden = !on; if (!on) $("#eKasadan", d).checked = false; };
       // tarım gider / gelir kategorisi: ürün (kârlılık için; boşsa ekili alana göre dağıtılır)
       const tkGor = () => { const W = $("#wTkU", d); if (!W) return; const a = TKA_ON, k = +g("eKat"); const iOk = !a?.isletme_id || +g("eIsl") === +a.isletme_id;   // yalnız tarım işletmesinde (başka işletmedeki hareket kârlılığa girmez)
         W.hidden = !(a && ((iOk && (a.gider?.includes(k) || a.gelir?.[k])) || (st.edit && (a.ekle || []).includes(st.edit.id)) || st.edit?.ek?.urun)); };
       if (!TKA_ON) ayarG("tarim_kar").then(a => { TKA_ON = a ? a : (typeof tkAyarVarsayilan === "function" ? tkAyarVarsayilan(null) : null); tkGor(); }).catch(() => {});
-      $("#eKat", d).onchange = () => { special(); tlUpd(); cariHint(); kmGor(); tkGor(); }; $("#eIsl", d)?.addEventListener("change", tkGor); special(); tlUpd(); kmGor(); tkGor(); $("#eHesap", d).addEventListener("change", () => { cariHint(); tlUpd(); kmGor(); });
+      yonBagla();
+      $("#eKat", d).onchange = () => { if (katDegisti()) return; karsiL(); special(); tlUpd(); cariHint(); kmGor(); tkGor(); tkUpd(); }; $("#eIsl", d)?.addEventListener("change", tkGor); special(); tlUpd(); kmGor(); tkGor(); $("#eHesap", d).addEventListener("change", () => { cariHint(); tlUpd(); kmGor(); });
       $("#eIsl", d).addEventListener("change", kmGor); $("#eYon", d)?.addEventListener("change", kmGor);
       // hayvancılık masrafı Hareketler'e girilmek üzereyse not (yeni gider kaydında)
       if (!st.edit && typeof hyoUyariBagla === "function") hyoUyariBagla(d, $("#eTkHint", d), () => ({ yon: giris ? "Giren" : "Çıkan", kategori_id: g("eKat"), isletme_id: g("eIsl"), tarih: g("eTarih"), tutar: pnSayi($("#eTutar", d).value), hesap_id: g("eHesap"), aciklama1: $("#eA1", d)?.value.trim(), aciklama2: $("#eA2", d)?.value.trim() }), [$("#eKat", d), $("#eIsl", d), $("#eTutar", d)]);
       $("#ePb", d).addEventListener("change", tlUpd); $("#eTutar", d).addEventListener("input", tlUpd); $("#eTarih", d).addEventListener("change", tlUpd); $("#eIsl", d).addEventListener("change", cariHint);
       // kredi kartından çıkan harcamada taksit sayısı
       const tkUpd = () => {
-        const yon = st.edit ? g("eYon") : (giris ? "Giren" : "Çıkan"), on = hesap(g("eHesap"))?.tur === "Kredi Kartı" && (yon === "Çıkan" || +g("eTaksit") > 1);
-        $("#wTaksit", d).hidden = !on; $("#eTutRow", d).classList.toggle("three", on);
+        const yon = st.edit ? g("eYon") : (giris ? "Giren" : "Çıkan"), on = !tr && hesap(g("eHesap"))?.tur === "Kredi Kartı" && (yon === "Çıkan" || +g("eTaksit") > 1);
+        // banka hesabından çıkışta (transfer dahil) para transfer ücreti kutusu: hızlı girişteki kuralla aynı
+        const rolP = katRol(kategori(g("eKat"))), pf = !st.edit && !on && hesap(g("eHesap"))?.tur === "Banka" && (tr || (yon === "Çıkan" && !st.yonBos)) && rolP !== "doviz" && rolP !== "alim_satim", WP = $("#wPtf", d);
+        if (WP) { WP.hidden = !pf; if (!pf) $("#ePtf", d).value = ""; }
+        $("#wTaksit", d).hidden = !on; $("#eTutRow", d).classList.toggle("three", on || pf);
         // faizsiz dönemli kartta (tarım kartı) kutu vade ayı sayısıdır
         const vad = kartVadeli(g("eHesap")), sel = $("#eTaksit", d);
         if (sel.dataset.vade !== String(vad)) { const s = +sel.value || 1; sel.innerHTML = vad ? vadeOptions(s) : taksitOptions(s); sel.dataset.vade = String(vad); }
@@ -13016,10 +13159,12 @@ function openEntry(preset = {}) {
     Object.assign(v, { tarih: g("eTarih"), hesap_id: g("eHesap"), kategori_id: g("eKat"), para_birimi: g("ePb") || "TRY", aciklama1: g("eA1").trim() || null, aciklama2: g("eA2").trim() || null });
     v.tutar = evalAmount(g("eTutar"));
     const errs = [];
-    if (st.mode === "transfer") { v.karsi_hesap_id = g("eKarsi"); const t2s = g("eTutar2").trim(), t2 = t2s ? evalAmount(t2s) : NaN; v.tutar2 = isNaN(t2) ? null : t2; v.para_birimi2 = g("ePb2") || v.para_birimi; v.tutar2Hata = (t2s && isNaN(t2)) || (v.para_birimi2 !== v.para_birimi && v.tutar2 == null); }
+    v.ptf = 0; if ($("#wPtf", d)?.hidden === false && g("ePtf").trim()) { v.ptf = evalAmount(g("ePtf")); if (isNaN(v.ptf) || v.ptf < 0) errs.push(T("para transfer ücreti")); }
+    if (st.mode === "transfer") { if ($("#eIsl", d)) v.isletme_id = g("eIsl"); v.karsi_hesap_id = g("eKarsi"); const t2s = g("eTutar2").trim(), t2 = t2s ? evalAmount(t2s) : NaN; v.tutar2 = isNaN(t2) ? null : t2; v.para_birimi2 = g("ePb2") || v.para_birimi; v.tutar2Hata = (t2s && isNaN(t2)) || (v.para_birimi2 !== v.para_birimi && v.tutar2 == null); }
     else {
       const rol = katRol(kategori(v.kategori_id));
       v.isletme_id = g("eIsl"); v.yon = st.edit ? g("eYon") : (st.mode === "giris" ? "Giren" : "Çıkan");
+      if (!st.edit && st.yonBos && rol !== "alim_satim") errs.push(T("hareket (giren / çıkan)"));
       v.personel = g("ePer").trim() || null; v.odeme_turu = g("eOt") || null; v.cari = g("eCari").trim() || null;
       v.taksit = $("#wTaksit", d)?.hidden === false ? +g("eTaksit") || 1 : 1;
       v.depo_id = rol === "depo_odeme" ? g("eDepo") : ""; v.depo_borc = v.depo_id ? g("eBorc") : null; v.depo_vade = v.depo_id && v.depo_borc !== "Açık Hesap" ? g("eVade") || null : null;
@@ -13103,6 +13248,8 @@ function openEntry(preset = {}) {
         rows = [r0, { tarih: r0.tarih, kategori_id: r0.kategori_id, aciklama1: r0.aciklama1, aciklama2: r0.aciklama2, transfer_id: tid, hesap_id: +val.karsi_hesap_id, karsi_hesap_id: r0.hesap_id, yon: "Giren", tutar: r0.tutar, para_birimi: r0.para_birimi }];
         kartaCevir = true;
       }
+      // para transfer ücreti: aynı hesaptan ayrı gider satırı (seçilen işletmeye yazılır)
+      if (!st.edit && val.ptf > 0) { const pk = await ptfKategori(), n = x => (x === "" || x == null ? null : +x); rows.push({ tarih: val.tarih, hesap_id: n(val.hesap_id), isletme_id: n(val.isletme_id), kategori_id: pk.id, yon: "Çıkan", tutar: val.ptf, para_birimi: val.para_birimi, aciklama1: val.aciklama1, aciklama2: val.aciklama2 }); }
       if (st.edit) {
         if (st.mode === "transfer") {
           // iki ayak yerinde güncellenir (kimlikler ve bağlantılar korunur)
@@ -13138,7 +13285,7 @@ function openEntry(preset = {}) {
       { const kmY = val.ek?.kasadan ? kmAnahtar(val.isletme_id, val.tarih) : null, kmE = kmIsaretli(st.edit) ? kmAnahtar(st.edit.isletme_id, st.edit.tarih) : null; if (kmY || kmE) kasaMasrafSoon(kmY, kmE); }
       if (val.dv) store.set("dvPb", val.dv.pb);
       if (val.depo_id) st.bel = null;   // açık belge listesi bir sonraki formda yeniden okunur
-      if (andNew) { drawerTemiz(); Object.assign(v, { tutar: null, tutar2: null, aciklama1: null, aciklama2: null, personel: null, cari: null, ek: null, depo_vade: null, taksit: 1, tutar_tl: null, dv: null }); fields(); $("#eTutar", d)?.focus(); }
+      if (andNew) { drawerTemiz(); for (const k of Object.keys(v)) delete v[k]; Object.assign(v, { tarih: todayISO(), hesap_id: "", isletme_id: "", para_birimi: "TRY" }); st.mode = "cikis"; st.yonBos = true; st.yonEl = false; fields(); $("#eTarih", d)?.focus(); }
       else closeDrawer();
       refreshView();
     } catch (e) { toast(errMsg(e), true); }
@@ -13157,7 +13304,8 @@ function openEntry(preset = {}) {
   fields();
   if (st.edit?.depo_hareket_id) $("#eFields", d).insertAdjacentHTML("afterbegin", `<div class="note">${icon("link")}<span>${T("Bu kayıt depo carisine bağlı. Değişiklikler depo tarafına da yansır.")}</span></div>`);
   if (st.edit?.nakit_id) $("#eFields", d).insertAdjacentHTML("afterbegin", `<div class="note">${icon("link")}<span>${T("Bu hareket nakit akıştaki bir plan kaydına bağlı. Tarih ve tutar değişiklikleri plana da yansır.")}</span></div>`);
-  setTimeout(() => (v.hesap_id ? (st.mode === "transfer" ? $("#eTutar", d) : $("#eIsl", d)) : $("#eHesap", d))?.focus(), 30);
+  d.addEventListener("keydown", e => { st.tus = e.key; st.tusT = Date.now(); }, true);   // kategori Tab ile seçildiyse imleç sonraki kutuya geçer
+  setTimeout(() => (!st.edit && !preset.values ? $("#eTarih", d) : v.hesap_id ? (st.mode === "transfer" ? $("#eTutar", d) : $("#eIsl", d)) : $("#eHesap", d))?.focus(), 30);
 }
 async function openEdit(id, row, o = {}) {
   if (!row) row = await S.api.hareket(id);
@@ -13457,7 +13605,7 @@ async function loadDepo() {
     ${pages > 1 ? `<span class="pager" style="margin-left:auto"><button class="btn sm" id="dPrev" ${S.depo.page ? "" : "disabled"}>←</button><span class="muted">${S.depo.page + 1} / ${pages}</span><button class="btn sm" id="dNext" ${S.depo.page + 1 < pages ? "" : "disabled"}>→</button></span>` : ""}`;
   $$("[data-dsir]", Tb).forEach(th => { const tik = () => {
       const k = th.dataset.dsir, ilk = ["tutar", "tarih", "vade"].includes(k) ? -1 : 1, o = S.depo.sira;   // tutar ve tarihte önce büyükten / yeniden
-      S.depo.sira = !o || o[0] !== k ? [k, ilk] : o[1] === ilk ? [k, -ilk] : null; store.set("depoSira", S.depo.sira); S.depo.page = 0; loadDepo(); };
+      S.depo.sira = !o || o[0] !== k ? [k, ilk] : o[1] === ilk ? [k, -ilk] : null; S.depo.page = 0; loadDepo(); };   // sütuna göre sıralama geçicidir: saklanmaz, program yeniden açılınca varsayılan sıra (tarih, eczane, depo, işlem, tutar) gelir
     th.onclick = tik; th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tik(); } }; });
   const bul = k => rows.find(x => String(x.id) === k);
   secimBagla(Tb, "depo", { ac: k => openDepoEntry({ edit: bul(k) }), bar: $("#dSec"), ozet: keys => depoSecToplam(keys.map(bul)), sil: depoTopluSil(bul, refreshView) });
@@ -13489,7 +13637,7 @@ function depoBelgeler(B, bel, yenile, gecmis, dur) {
   const fIsl = tekil(tumu, "isletme_id", r => kcEcz(r.isletme_id));
   if (bf.isl && !fIsl.some(x => x[0] === bf.isl)) bf.isl = "";
   const fDepo = tekil(tumu.filter(r => !bf.isl || String(r.isletme_id) === bf.isl), "depo_id", r => r.depo);
-  if (bf.depo && !fDepo.some(x => x[0] === bf.depo)) bf.depo = "";
+  if (bf.depo && !fDepo.some(x => x[0] === bf.depo)) { const ad = tumu.find(r => String(r.depo_id) === bf.depo)?.depo; bf.depo = (ad && fDepo.find(x => x[1] === ad)?.[0]) || ""; }   // aynı adlı depo başka kayıtla tanımlıysa ona geçer
   const fBelge = tekil(tumu, "belge", r => T(r.belge));
   if (bf.belge && !fBelge.some(x => x[0] === bf.belge)) bf.belge = "";
   /* çek / senet no araması: girilen rakamları içeren numaralar; arama varken kapananlar da listelenir (eski bir çeki bulmak için) */
@@ -13519,7 +13667,7 @@ function depoBelgeler(B, bel, yenile, gecmis, dur) {
   const ciz = () => depoBelgeler(B, bel, yenile, gecmis, dur);
   $("#dkap", B).onchange = e => { S.depo.kapali = e.target.checked; S.depo.evb = false; ciz(); };
   $("#dpEvb", B)?.addEventListener("click", () => { S.depo.evb = !evb; S.depo.kapali = false; ciz(); });
-  $$("[data-bf]", B).forEach(el => el.onchange = () => { bf[el.dataset.bf] = el.value; if (el.dataset.bf === "isl") bf.depo = ""; ciz(); });
+  $$("[data-bf]", B).forEach(el => el.onchange = () => { bf[el.dataset.bf] = el.value; ciz(); });   // eczane değişince seçili depo korunur; o eczanede o depoya ait belge yoksa aşağıdaki denetim "Tüm depolar"a döndürür
   $("#dpSuzX", B)?.addEventListener("click", () => { bf.isl = bf.depo = bf.belge = bf.no = ""; ciz(); });
   $("[data-bfno]", B)?.addEventListener("input", e => { bf.no = e.target.value; const k = e.target.selectionStart; ciz(); const y = $("[data-bfno]", B); if (y) { y.focus(); y.setSelectionRange(k, k); } });
   // belge bilgisini kaydeder (yoksa ekler); her alan boşsa kaydı siler. dur yerinde güncellenir
@@ -13737,7 +13885,7 @@ function kcOneri(b) {
 const kcOneriTarih = b => { const o = kcOneri(b), t = todayISO(); return !o || o < t ? t : o; };
 const kcDonemAd = iso => T("{ay} sonu", { ay: `${ayAdi(+iso.slice(5, 7) - 1)} ${iso.slice(0, 4)}` });
 const kcVadeMetin = b => (!b.vade ? "" : b.tur === "Açık hesap" ? kcDonemAd(b.vade) : fdate(b.vade));
-S.kc = { tamam: store.get("kcTamam", false), tumKart: store.get("kcTumKart", false), ozEcz: store.get("kcOzEcz", null), taslak: [] };
+S.kc = { tamam: store.get("kcTamam", false), tumKart: store.get("kcTumKart", false), ozEcz: store.get("kcOzEcz", null), taslak: [], sec: { b: new Set(), c: new Set() } };   // sec: ortalama vade için işaretlenen borç / çekim satırları (oturum boyunca)
 const kcDepoAd = id => S.lk.depolar.find(x => x.id == id)?.ad ?? "";
 // kampanya notu dar sütunda: "3 taksit 500.000" → "3 tk 500.000"
 const kcKampanyaKisa = k => String(k).replace(/(\d)\s*taksit\b/gi, "$1 tk");
@@ -13751,13 +13899,16 @@ const kcIslem = tur => S.lk.depoIslemleri.find(x => x.aktif !== false && x.odeme
 const kcTaksitOku = s => { const m = String(s || "").match(/(\d{1,2})\s*taksit/i); return m && +m[1] >= 2 && +m[1] <= 36 ? +m[1] : null; };
 
 async function depoKartCekim(B) {
-  let veri, bak, bel;
-  try { [veri, bak, bel] = await Promise.all([S.api.kartCekim(), S.api.bakiyeler(), S.api.depoBelgeler().catch(() => []), kartTatilYukle()]); }
+  let veri, bak, bel, kkOd;
+  const kkKat = rolKategori("kk_odeme");
+  try { [veri, bak, bel, , kkOd] = await Promise.all([S.api.kartCekim(), S.api.bakiyeler(), S.api.depoBelgeler().catch(() => []), kartTatilYukle(), kkKat ? S.api.nakitListe({ kategori_id: kkKat.id, durum: "bekleyen" }, 0, 5000).catch(() => []) : []]); }
   catch (e) {
     if (kasaTabloYok(e) || /kart_cekim/.test(e?.message || "")) { B.innerHTML = `<div class="panel"><div class="empty">${T("Kart çekim planı tabloları veritabanında yok. Güncel <span class='mono'>kurulum.sql</span> dosyasını Supabase'te (SQL Editor) bir kez çalıştırıp sayfayı yenileyin.")}</div></div>`; return; }
     throw e;
   }
   const st = S.kc, { borclar } = veri;
+  // kartın nakit akıştaki ilk ödenmemiş kart ödemesi (kesin ya da tahmini)
+  const ilkOd = new Map(); for (const n of kkOd || []) { if (n.odendi || n.yon !== "Çıkan" || !(+n.tutar > 0) || (n.para_birimi || "TRY") !== "TRY") continue; const e = ilkOd.get(+n.hesap_id); if (!e || n.tarih < e.tarih) ilkOd.set(+n.hesap_id, n); }
   // kaydedilmemiş (kartı seçilmemiş) satırlar ekranda kalır
   st.taslak = st.taslak.filter(c => !c.id && borclar.some(b => b.id == c.borc_id));
   const cekimler = veri.cekimler.concat(st.taslak);
@@ -13794,6 +13945,7 @@ async function depoKartCekim(B) {
   const satirHtml = (c, i) => {
     const h = hesap(c.hesap_id), kilit = c.cekildi ? "disabled" : "", lim = h && !c.cekildi ? kalanLimit(h, c) : null, asim = lim != null && +c.tutar > lim + 0.005;
     return `<tr class="kc-row ${c.cekildi ? "cekildi" : ""} ${c.id ? "" : "taslak"}" data-c="${i}" data-id="${c.id || ""}">
+      <td class="c">${c.id ? `<input type="checkbox" class="kc-sec" data-secc="${c.id}" ${st.sec.c.has(c.id) ? "checked" : ""} aria-label="${esc(T("Seç"))}">` : ""}</td>
       <td><input class="i" type="date" data-k="tarih" value="${c.tarih || ""}" ${kilit}></td>
       <td><select class="i" data-k="borc_id" ${kilit}>${borcSecenek(c)}</select></td>
       <td><select class="i ${c.hesap_id ? "" : "bad"}" data-k="hesap_id" ${kilit}>${kartSecenek(c)}</select></td>
@@ -13843,7 +13995,7 @@ async function depoKartCekim(B) {
         const tip = [T("Kullanılabilir: {v}", { v: money(k) }), pl ? T("Planlanan: {v}", { v: money(pl) }) : "", h.kampanya ? T("Kampanya: {k}", { k: h.kampanya }) : "", h.kesim_gunu ? T("Kesim / son ödeme: {k} / {s}", { k: h.kesim_gunu, s: h.son_odeme_gunu }) : "", ana !== h ? T("Limiti {ad} ile ortak", { ad: hesapAd(ana.id) }) : ""].filter(Boolean).join(" · ");
         return `${i === bugunSira ? `<tr class="kc-bugun"><td colspan="4">${esc(T("bugün {t}", { t: fdateShort(bugun) }))}</td></tr>` : ""}<tr class="click ${kl <= 0.5 ? "kc-dolu" : ""}" data-h="${h.id}" title="${esc(tip)}">
           <td class="num kc-kes">${h.kesim_gunu ? `<b>${h.kesim_gunu}</b><span class="faint">/${h.son_odeme_gunu ?? "–"}</span>` : `<span class="faint">·</span>`}</td>
-          <td class="kc-esn"><span class="muted">${esc(kisiAd(h.kisi_id))} ·</span> ${esc(h.ad)}${h.kampanya ? " ★" : ""}${ana !== h ? ` <span class="badge">${T("ortak")}</span>` : ""}</td>
+          <td class="kc-esn"><span class="muted">${esc(kisiAd(h.kisi_id))} ·</span> ${esc(h.ad)}${h.kampanya ? " ★" : ""}${ana !== h ? ` <span class="badge">${T("ortak")}</span>` : ""}${(o => o ? ` <small class="kc-ilk" title="${esc(T("Nakit akıştaki ilk ödenmemiş kart ödemesi: {t} · {v} ({d})", { t: fdate(o.tarih), v: money(+o.tutar), d: o.kesin ? T("kesin") : T("tahmini") }))}">(${fdateShort(o.tarih)} · ${o.kesin ? "" : "≈ "}${nf2.format(+o.tutar)})</small>` : "")(ilkOd.get(+h.id))}</td>
           <td class="kc-esn kc-kc muted">${h.kampanya ? esc(kcKampanyaKisa(h.kampanya)) : `<span class="faint">${T("ekle")}</span>`}${+h.kampanya_taksit > 1 && kcTaksitOku(h.kampanya) !== +h.kampanya_taksit ? ` <span class="badge">${esc(T("{n} taksit", { n: h.kampanya_taksit }))}</span>` : ""}</td>
           <td class="r num"><b class="${kl < 0 ? "neg" : ""}">${nf2.format(kl)}</b>${pl ? `<small class="kc-pl">${esc(T("plan {v}", { v: nf2.format(pl) }))}</small>` : ""}</td></tr>`; }).join("")}${bugunSira === kartSirali.length ? `<tr class="kc-bugun"><td colspan="4">${esc(T("bugün {t}", { t: fdateShort(bugun) }))}</td></tr>` : ""}</tbody></table>`
       : `<div class="empty">${T("Kampanyalı kart yok. <b>Tüm kartlar</b>'ı açıp bir karta tıklayarak kampanyasını girin.")}</div>`}</div></section>
@@ -13858,10 +14010,11 @@ async function depoKartCekim(B) {
   <div class="kc-sag">
   <section class="panel kc-borcp"><div class="panel-h"><h2>${T("Kartla ödenecek borçlar")}</h2>
       <div class="kc-hb"><label class="switch"><input type="checkbox" id="kcTamam" ${st.tamam ? "checked" : ""}> ${T("Tamamlananlar")}</label>
+      <button class="btn sm" id="kcOrtVade" title="${esc(T("Tarih ve tutarları girin; toplam tutarı ve ortalama vadeyi verir"))}">${T("Ortalama vade")}</button>
       <button class="btn sm primary" id="kcBorcYeni">${icon("plus")} ${T("Borç ekle")}</button></div></div>
-    <div class="tw">${gorunen.length ? `<table class="t kc-borc"><thead><tr><th class="kc-esn">${T("Depo · eczane")}</th><th class="kc-esn">${T("Tür · vade")}</th><th class="c" title="${esc(T("Önerilen çekim günü: çek, senet ve vadeli faturada vadeden bir ay önce; açık hesapta dönemi izleyen ayın 15'i"))}">${T("Çekim günü")}</th><th class="r">${T("Borç")}</th><th class="r">${T("Planlanan")}</th><th class="r kc-cek">${T("Çekilen")}</th><th class="r">${T("Kalan")}</th><th class="c" title="${esc(T("Makbuzu alınan ya da muhasebeye gönderilen / çekilen"))}">${T("Makbuz")}</th><th></th></tr></thead><tbody>
+    <div class="tw">${gorunen.length ? `<div class="kc-secoz" id="kcSecB" hidden></div><table class="t kc-borc"><thead><tr><th class="kc-esn"><input type="checkbox" class="kc-sec" data-sectum="b" title="${esc(T("Hepsini seç: seçilenlerin toplamı ve ortalama vadesi hesaplanır"))}" aria-label="${esc(T("Hepsini seç"))}"> ${T("Depo · eczane")}</th><th class="kc-esn">${T("Tür · vade")}</th><th class="c" title="${esc(T("Önerilen çekim günü: çek, senet ve vadeli faturada vadeden bir ay önce; açık hesapta dönemi izleyen ayın 15'i"))}">${T("Çekim günü")}</th><th class="r">${T("Borç")}</th><th class="r">${T("Planlanan")}</th><th class="r kc-cek">${T("Çekilen")}</th><th class="r">${T("Kalan")}</th><th class="c" title="${esc(T("Makbuzu alınan ya da muhasebeye gönderilen / çekilen"))}">${T("Makbuz")}</th><th></th></tr></thead><tbody>
       ${gorunen.map(b => { const d = bd(b), o = kcOneri(b); return `<tr class="click ${d.tamam ? "kc-tamam" : ""}" data-b="${b.id}">
-        <td class="kc-esn" title="${esc(isletmeAd(b.isletme_id) + " · " + kcDepoAd(b.depo_id))}"><b>${esc(kcDepoAd(b.depo_id))}</b> <span class="muted">${esc(kcEcz(b.isletme_id))}</span></td>
+        <td class="kc-esn" title="${esc(isletmeAd(b.isletme_id) + " · " + kcDepoAd(b.depo_id))}"><input type="checkbox" class="kc-sec" data-secb="${b.id}" ${st.sec.b.has(b.id) ? "checked" : ""} aria-label="${esc(T("Seç"))}"> <b>${esc(kcDepoAd(b.depo_id))}</b> <span class="muted">${esc(kcEcz(b.isletme_id))}</span></td>
         <td class="kc-esn" title="${esc([T(b.tur), kcVadeMetin(b), b.aciklama].filter(Boolean).join(" · "))}"><span class="badge">${esc(T(b.tur))}</span> <span class="num muted">${esc(kcVadeMetin(b))}</span>${b.aciklama ? ` <span class="faint">${esc(b.aciklama)}</span>` : ""}</td>
         <td class="c num">${!o ? `<span class="faint">·</span>` : d.kalan > 0.005 && o < bugun ? `<span class="kc-gecti" title="${esc(T("Önerilen çekim günü geçti"))}">${fdate(o)}</span>` : fdate(o)}</td>
         <td class="r num">${sayi(b.tutar)}</td><td class="r num" ${d.cekilen ? `title="${esc(T("Çekilen: {v}", { v: money(d.cekilen) }))}"` : ""}>${d.plan ? sayi(d.plan) : "·"}</td><td class="r num kc-cek">${d.cekilen ? sayi(d.cekilen) : "·"}</td>
@@ -13873,9 +14026,10 @@ async function depoKartCekim(B) {
 
   <section class="panel kc-planp"><div class="panel-h"><h2>${T("Çekim planı")} ${bilgi(T("Kart listesinde ★ kampanyalı kartları, yanındaki tutar kalan limiti gösterir. Çekildi işaretlenince depo carisine ödeme ve karttan taksitli \"Depo Ödeme\" harcaması kendiliğinden işlenir; nakit akışta kart ödemelerine taksitlere bölünerek eklenir. İşareti kaldırınca bunlar silinir."))}</h2>
       <button class="btn sm" id="kcSatir" ${gorunen.length ? "" : "disabled"}>${icon("plus")} ${T("Çekim ekle")}</button></div>
-    <div class="tw"><table class="t qg kc-t"><colgroup><col class="kc-c-tar"><col class="kc-c-borc"><col class="kc-c-kart"><col class="kc-c-tut"><col class="kc-c-tk"><col class="kc-c-ck"><col class="kc-c-mk"><col class="kc-c-mk"><col class="kc-aci"><col class="kc-c-sil"></colgroup>
-      <thead><tr><th>${T("Tarih")}</th><th>${T("Borç")}</th><th>${T("Kart · kalan limit")}</th><th class="r">${T("Tutar")}</th><th>${T("Taksit")}</th><th class="c">${T("Çekildi")}</th><th class="c">${T("Makbuz")}</th><th class="c" title="${esc(T("Muhasebeciye gönderildi: makbuzu gelmese de çekim tamamlanmış sayılır"))}">${T("Muhasebe")}</th><th class="kc-aci">${T("Açıklama")}</th><th></th></tr></thead>
-      <tbody id="kcRows">${satirlar.length ? satirlar.map((c, i) => satirHtml(c, i)).join("") : `<tr><td colspan="10"><div class="empty">${T("Henüz çekim yok. Borç satırındaki <b>+</b> ile borcu kartlara bölün.")}</div></td></tr>`}</tbody></table></div></section>
+    <div class="kc-secoz" id="kcSecC" hidden></div>
+    <div class="tw"><table class="t qg kc-t"><colgroup><col class="kc-c-sec"><col class="kc-c-tar"><col class="kc-c-borc"><col class="kc-c-kart"><col class="kc-c-tut"><col class="kc-c-tk"><col class="kc-c-ck"><col class="kc-c-mk"><col class="kc-c-mk"><col class="kc-aci"><col class="kc-c-sil"></colgroup>
+      <thead><tr><th class="c"><input type="checkbox" class="kc-sec" data-sectum="c" title="${esc(T("Hepsini seç: seçilenlerin toplamı ve ortalama vadesi hesaplanır"))}" aria-label="${esc(T("Hepsini seç"))}"></th><th>${T("Tarih")}</th><th>${T("Borç")}</th><th>${T("Kart · kalan limit")}</th><th class="r">${T("Tutar")}</th><th>${T("Taksit")}</th><th class="c">${T("Çekildi")}</th><th class="c">${T("Makbuz")}</th><th class="c" title="${esc(T("Muhasebeciye gönderildi: makbuzu gelmese de çekim tamamlanmış sayılır"))}">${T("Muhasebe")}</th><th class="kc-aci">${T("Açıklama")}</th><th></th></tr></thead>
+      <tbody id="kcRows">${satirlar.length ? satirlar.map((c, i) => satirHtml(c, i)).join("") : `<tr><td colspan="11"><div class="empty">${T("Henüz çekim yok. Borç satırındaki <b>+</b> ile borcu kartlara bölün.")}</div></td></tr>`}</tbody></table></div></section>
 
   </div></div>`;
 
@@ -13898,7 +14052,22 @@ async function depoKartCekim(B) {
   $("#kcTamam", B).onchange = e => { st.tamam = e.target.checked; store.set("kcTamam", st.tamam); yenile(); };
   $("#kcTum", B).onchange = e => { st.tumKart = e.target.checked; store.set("kcTumKart", st.tumKart); yenile(); };
   $("#kcBorcYeni", B).onclick = () => kcBorcEkleFormu(borclar, bel, B);
-  $$("tr[data-b]", B).forEach(tr => tr.onclick = e => { if (e.target.closest("button")) return; kcBorcFormu(borclar.find(b => b.id == tr.dataset.b), bel, B, bc.get(+tr.dataset.b) || []); });
+  $("#kcOrtVade", B).onclick = arVadePencere;
+  // seçilen borçların / çekimlerin toplamı ve tutar ağırlıklı ortalama vadesi (Hesaplama araçları'ndaki formülle)
+  const secOz = () => {
+    for (const [k, el, L, ad] of [["b", $("#kcSecB", B), gorunen.filter(b => st.sec.b.has(b.id)).map(b => [b.vade, +b.tutar]), T("borç")], ["c", $("#kcSecC", B), satirlar.filter(c => c.id && st.sec.c.has(c.id)).map(c => [c.tarih, +c.tutar]), T("çekim")]]) {
+      if (!el) continue; el.hidden = !L.length;
+      const tum = $(`[data-sectum="${k}"]`, B), kutular = $$(k === "b" ? "[data-secb]" : "[data-secc]", B); if (tum) { tum.checked = kutular.length > 0 && kutular.every(x => x.checked); tum.indeterminate = !tum.checked && kutular.some(x => x.checked); }
+      if (!L.length) continue;
+      const H = arVadeHesap(L, todayISO()), top = L.reduce((t, r) => t + (r[1] || 0), 0), vsiz = L.filter(r => !r[0]).length;
+      el.innerHTML = `<span>${T("Seçili {n} {ad}", { n: L.length, ad })}</span><span>${T("Toplam")} <b class="num">${nf2.format(top)}</b></span><span>${k === "b" ? T("Ortalama vade") : T("Ortalama çekim tarihi")} <b class="num">${H.tarih ? fdate(H.tarih) : "—"}</b>${H.tarih ? ` <span class="muted">${esc(haftaGunu(H.tarih))} · ${esc(gunLabel(daysUntil(H.tarih)))}</span>` : ""}</span>${vsiz ? `<span class="muted">${T("tarihi olmayan {n} satır ortalamaya girmedi", { n: vsiz })}</span>` : ""}<button type="button" class="btn sm ghost" data-secx="${k}">${T("Seçimi kaldır")}</button>`;
+      $("[data-secx]", el).onclick = () => { st.sec[k].clear(); kutular.forEach(x => x.checked = false); secOz(); };
+    }
+  };
+  $$("[data-secb],[data-secc]", B).forEach(x => x.onchange = () => { const k = x.dataset.secb ? "b" : "c", id = +(x.dataset.secb || x.dataset.secc); x.checked ? st.sec[k].add(id) : st.sec[k].delete(id); secOz(); });
+  $$("[data-sectum]", B).forEach(x => x.onchange = () => { const k = x.dataset.sectum; $$(k === "b" ? "[data-secb]" : "[data-secc]", B).forEach(y => { y.checked = x.checked; const id = +(y.dataset.secb || y.dataset.secc); x.checked ? st.sec[k].add(id) : st.sec[k].delete(id); }); secOz(); });
+  secOz();
+  $$("tr[data-b]", B).forEach(tr => tr.onclick = e => { if (e.target.closest("button,input")) return; kcBorcFormu(borclar.find(b => b.id == tr.dataset.b), bel, B, bc.get(+tr.dataset.b) || []); });
   $$("tr[data-h]", B).forEach(tr => tr.onclick = () => kcKampanyaFormu(hesap(tr.dataset.h), B));
   const taslakEkle = b => {
     const d = bd(b), tutar = d.kalan > 0.005 ? d.kalan : null;
@@ -15578,6 +15747,9 @@ function editHesap(h) {
       <label class="f" id="wTasi" hidden>${T("Ana karttaki nakit akış kalemlerinden açıklamasında şu geçenleri bu karta taşı")}<input class="i" id="hTasi" placeholder="${esc(T("örn. Troy · boş bırakılırsa taşınmaz"))}"></label>
       <div class="frow"><label class="f">${T("Kart limiti (TL)")}<input class="i amount" id="hLim" inputmode="decimal" value="${h.tur === "Banka" ? "" : fmtInput(h.kart_limit)}"></label>
         <label class="f">${T("Kart türü")}<select class="i" id="hKt">${enumOptions(["Bireysel", "Ticari"], h.kart_turu, "—")}</select></label></div>
+      <div class="inv-box" id="hLimDeg" hidden style="padding:10px 12px;margin:-2px 0 6px"><div class="hint yrd" id="hLimDegM" style="margin-bottom:6px"></div>
+        <label class="radio" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:4px"><input type="radio" name="hLimMod" value="artis" checked> <span><b>${T("Banka limiti değiştirdi")}</b> · ${T("borç aynı kalır, fark kullanılabilir limite yansır")}</span></label>
+        <label class="radio" style="display:flex;gap:8px;align-items:flex-start"><input type="radio" name="hLimMod" value="duzelt"> <span><b>${T("Limit yanlış yazılmıştı")}</b> · ${T("kullanılabilir limit aynı kalır, borç fark kadar değişir")}</span></label></div>
       <label class="switch"><input type="checkbox" id="hVad" ${h.kart_vadeli ? "checked" : ""}> ${T("Faizsiz dönemli kart (ör. tarım kartı)")}</label>
       <div class="hint" id="hVadHint">${T("Aylık hesap kesimi yoktur: her harcamada Hareketler'deki taksit kutusuna faizsiz dönem (ay) sayısını yazın; ödeme, çekim tarihinden o kadar ay sonra (tatilse ilk iş günü) nakit akışa yazılır. Aynı güne düşen harcamalar tek kalemde toplanır.")}</div>
       <div id="hVadKay"><label class="switch"><input type="checkbox" id="hKaymaz" ${h.odeme_kaymaz ? "checked" : ""}> ${T("Ödeme günü tatile / hafta sonuna denk gelse de kaymaz")}</label>
@@ -15651,6 +15823,13 @@ function editHesap(h) {
   $("#hOrt", d).addEventListener("change", devirKur);
   $("#hOrt", d).onchange = ortUpd; $("#hKisi", d).addEventListener("change", ortUpd); $("#hAd", d).addEventListener("input", () => { if (!$("#wTasi", d).hidden && !tasiElle) $("#hTasi", d).value = /troy/i.test($("#hAd", d).value) ? "Troy" : ""; });
   ortUpd(); devirKur();
+  /* Kart limiti değişikliği. Programda kartın bakiyesi = kullanılabilir limit, borç = limit − kullanılabilir. Yalnız limit sayısı değişirse fark borca yazılırdı.
+     Banka limiti artırdıysa (ya da düşürdüyse) borç aynı kalmalı: fark kadar bir "Devir" kaydı karta işlenir (kaynak "ortak_devir": harcama, ödeme ya da iade
+     sayılmaz; ekstre ve nakit akış hesabına girmez). Limit baştan yanlış yazılmışsa kayıt atılmaz, borç değişir. Limiti ortak (ek) kartta limit ana karttadır. */
+  const limEski = h.id && h.tur === "Kredi Kartı" && !h.ortak_limit_id && +h.kart_limit > 0 ? +h.kart_limit : null;
+  const limFark = () => { const y = parseAmount($("#hLim", d).value); return limEski != null && $("#hTur", d).value === "Kredi Kartı" && !$("#hOrt", d).value && y > 0 && Math.abs(y - limEski) > 0.004 ? r2k(y - limEski) : 0; };
+  const limGoster = () => { const f = limFark(); $("#hLimDeg", d).hidden = !f; if (f) $("#hLimDegM", d).innerHTML = T("Limit <b>{e}</b> → <b>{y}</b> ({f}). Hangisi oldu?", { e: money(limEski), y: money(limEski + f), f: (f > 0 ? "+" : "−") + money(Math.abs(f)) }); };
+  $("#hLim", d).addEventListener("input", limGoster); $("#hOrt", d).addEventListener("change", limGoster); $("#hTur", d).addEventListener("change", limGoster);
   $("#hCancel", d).onclick = closeDrawer;
   $("#hSave", d).onclick = async () => {
     const ad = $("#hAd", d).value.trim(); if (!ad) return toast(T("Hesap adı gerekli"), true);
@@ -15667,8 +15846,15 @@ function editHesap(h) {
     const pasifOldu = !!h.id && h.aktif !== false && !row.aktif;
     const takvim = kart && row.aktif && !!h.id && (h.kesim_gunu !== row.kesim_gunu || h.son_odeme_gunu !== row.son_odeme_gunu || !!h.kesim_kayar !== !!row.kesim_kayar || !!h.kart_vadeli !== !!row.kart_vadeli || !!h.odeme_kaymaz !== !!row.odeme_kaymaz), odemeGunu = takvim && h.son_odeme_gunu !== row.son_odeme_gunu;
     const tasi = ort && ort != h.ortak_limit_id ? $("#hTasi", d).value.trim() : "";
+    const lFark = limFark(), lArtis = lFark && $("input[name=hLimMod]:checked", d)?.value === "artis";
     try {
-      await S.api.kaydet("hesaplar", row); await reloadLookups(); toast(T("Hesap kaydedildi")); closeDrawer(); go("hesaplar");
+      await S.api.kaydet("hesaplar", row);
+      if (lArtis) {   // limit değişikliği: fark kullanılabilir limite yansır, borç aynı kalır
+        let kat = S.lk.kategoriler.find(k => trFold(k.ad) === trFold("Devir")); if (!kat) { await S.api.kaydet("kategoriler", { ad: "Devir", tur: "Diğer", aktif: true }); await reloadLookups(); kat = S.lk.kategoriler.find(k => trFold(k.ad) === trFold("Devir")); }
+        await S.api.ekle([{ tarih: todayISO(), hesap_id: h.id, kategori_id: kat?.id ?? null, yon: lFark > 0 ? "Giren" : "Çıkan", tutar: Math.abs(lFark), para_birimi: "TRY",
+          aciklama1: T("Kart limiti değişikliği: {e} → {y}", { e: nf2.format(limEski), y: nf2.format(limEski + lFark) }), kaynak: "ortak_devir", kaynak_id: "limit:" + h.id }]);
+      }
+      await reloadLookups(); toast(lArtis ? T("Hesap kaydedildi · limit farkı kullanılabilir limite yansıtıldı, borç değişmedi") : T("Hesap kaydedildi")); closeDrawer(); go("hesaplar");
       if (pasifOldu) { const n = await nakitIsSirala(() => pasifNakitTemizle(h.id), true); if (n) toast(T("Nakit akıştan bu hesabın ileri tarihli, tutarı 0 olan {n} kaydı silindi", { n })); }
       const k = h.id ? hesap(h.id) : S.lk.hesaplar.find(x => x.ad === row.ad && x.kisi_id == row.kisi_id && x.tur === row.tur);
       if (kart && row.aktif && k && (!h.id || takvim || tasi || ort != (h.ortak_limit_id ?? null))) {
@@ -15922,7 +16108,10 @@ function cariEkstre(ad, sonra) {
    kişi başına toplanır (bu yıl, toplam, son ödeme); satıra tıklayınca o kişinin ödeme dökümü açılır.
    Ödenen = −Σ net (Çıkan ödeme, Giren geri alınan tutar).
    ===================================================================== */
-const PERS = { eski: store.get("persEski", false), rows: [] };
+// gizli: listede gizlenen personel adları (ayar "pers_gizli", sadeleştirilmiş adlar; hesaba kayıtlı, her bilgisayarda aynı). Kayıtlar silinmez, yalnız bu listede görünmez
+const PERS = { eski: store.get("persEski", false), rows: [], gizli: new Set(), gizliGoster: false };
+const persGizliMi = ad => PERS.gizli.has(trFold((ad || "").trim()));
+async function persGizle(ad, gizle) { const k = trFold((ad || "").trim()), L = new Set((await S.api.ayar("pers_gizli").catch(() => null)) || []); if (gizle) L.add(k); else L.delete(k); await S.api.ayarKaydet("pers_gizli", [...L].sort()); PERS.gizli = L; }
 const persKat = h => /personel/i.test(h.kategori || kategori(h.kategori_id)?.ad || "");
 function persOzet(rows) {
   const M = new Map(), yil = todayISO().slice(0, 4);
@@ -15943,9 +16132,10 @@ const persTutar = (o, bos = true) => { const L = Object.entries(o).filter(([, v]
 async function personelGoster(B) {
   if (!B) return;
   let rows; try { rows = await S.api.personelHareketleri(); } catch { B.innerHTML = ""; return; }
+  try { const g = await S.api.ayar("pers_gizli"); PERS.gizli = new Set(Array.isArray(g) ? g : []); } catch { /* ayar okunamadıysa kimse gizlenmez */ }
   if (!B.isConnected) return;
   PERS.rows = rows.filter(persKat);
-  const O = persOzet(PERS.rows), sinir = isoOf(new Date(Date.now() - 365 * 864e5)), UP = hsU("pers"), DP = hsDurum(UP, "e", !!PERS.eski), L0 = O.filter(p => DP.ok(!(p.son >= sinir))), eskiN = O.length - O.filter(p => p.son >= sinir).length;
+  const O = persOzet(PERS.rows), sinir = isoOf(new Date(Date.now() - 365 * 864e5)), UP = hsU("pers"), DP = hsDurum(UP, "e", !!PERS.eski), gizN = O.filter(p => persGizliMi(p.ad)).length, L0 = O.filter(p => DP.ok(!(p.son >= sinir)) && (PERS.gizliGoster || !persGizliMi(p.ad))), eskiN = O.length - O.filter(p => p.son >= sinir).length;
   if (!O.length) { B.innerHTML = ""; return; }
   // işletme seçimi (personel birden çok işletmeden ödeme almış olabilir)
   const U = hsU("pers"), islOps = [...new Set(L0.flatMap(p => [...p.isler]))].map(id => ({ v: String(id), ad: isletmeAd(id) || "—", n: L0.filter(p => p.isler.has(id)).length })).sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
@@ -15954,11 +16144,12 @@ async function personelGoster(B) {
   B.innerHTML = `<section class="panel hs-bolum cr-bolum"><div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("Personel ödemeleri")}</h2><span class="badge">${L.length}</span><span class="sp"></span>
       <div class="hs-arac">${islOps.length > 1 || fI.length ? hsDD("pers|isl", { etiket: T("İşletme"), ops: islOps, sec: fI, degis: v => { U.f.isl = v; hsUKaydet(); personelGoster(B); } }) : ""}
       ${eskiN || DP.fD.length ? hsDD("pers|durum", { etiket: T("Durum"), ops: [{ v: "a", ad: T("Son bir yılda ödeme yapılan"), n: O.length - eskiN }, { v: "e", ad: T("Son bir yılda ödeme yapılmayan"), n: eskiN }], sec: DP.fD, degis: v => { UP.f.durum = v; hsUKaydet(); personelGoster(B); } }) : ""}
-      ${eskiN ? hsTik("pers|eski", { ad: T("Bir yıldır ödenmeyenler"), n: eskiN, sec: DP.tikli, ipucu: T("İşaretliyse son bir yılda ödeme yapılmayan personel de listelenir"), degis: c => { PERS.eski = c; store.set("persEski", c); hsDurumTik(UP, "e", c); hsUKaydet(); personelGoster(B); } }) : ""}</div></div>
+      ${eskiN ? hsTik("pers|eski", { ad: T("Bir yıldır ödenmeyenler"), n: eskiN, sec: DP.tikli, ipucu: T("İşaretliyse son bir yılda ödeme yapılmayan personel de listelenir"), degis: c => { PERS.eski = c; store.set("persEski", c); hsDurumTik(UP, "e", c); hsUKaydet(); personelGoster(B); } }) : ""}
+      ${gizN ? hsTik("pers|gizli", { ad: T("Gizlenenler"), n: gizN, sec: PERS.gizliGoster, ipucu: T("İşaretliyse listede gizlediğiniz personel de gösterilir"), degis: c => { PERS.gizliGoster = c; personelGoster(B); } }) : ""}</div></div>
     <div class="tw"><table class="t cr-t pr-t"><thead><tr><th>${T("Personel")}</th><th>${T("İşletme")}</th><th class="r">${T("{y} yılı", { y: todayISO().slice(0, 4) })}</th><th class="r">${T("Toplam")}</th></tr></thead>
-      <tbody>${L.map(p => `<tr class="click" data-pers="${esc(p.ad)}" tabindex="0" title="${esc(T("{n} kayıt · döküm için tıklayın", { n: p.n }) + " · " + T("son ödeme {t}", { t: fdate(p.son) }))}"><td><b style="font-weight:500">${esc(p.ad)}</b></td><td class="muted" title="${esc([...p.isler].map(isletmeAd).join(", "))}">${p.isl ? esc(kcEcz(p.isl)) : ""}${p.isler.size > 1 ? ` <small class="faint">+${p.isler.size - 1}</small>` : ""}</td><td class="r num">${persTutar(p.yil)}</td><td class="r num">${persTutar(p.top)}</td></tr>`).join("")}</tbody>
+      <tbody>${L.map(p => `<tr class="click" data-pers="${esc(p.ad)}" tabindex="0" title="${esc(T("{n} kayıt · döküm için tıklayın", { n: p.n }) + " · " + T("son ödeme {t}", { t: fdate(p.son) }))}"><td><b style="font-weight:500">${esc(p.ad)}</b>${persGizliMi(p.ad) ? ` <span class="badge">${T("gizli")}</span>` : ""}</td><td class="muted" title="${esc([...p.isler].map(isletmeAd).join(", "))}">${p.isl ? esc(kcEcz(p.isl)) : ""}${p.isler.size > 1 ? ` <small class="faint">+${p.isler.size - 1}</small>` : ""}</td><td class="r num">${persTutar(p.yil)}</td><td class="r num">${persTutar(p.top)}</td></tr>`).join("")}</tbody>
       <tfoot><tr class="cr-top"><td colspan="2">${T("Toplam")}</td><td class="r num">${persTutar(top("yil"))}</td><td class="r num">${persTutar(top("top"))}</td></tr></tfoot></table></div>
-    <div class="sumrow"><span class="muted">${T("Kategorisi personel olan ve Personel kutusuna ad yazılan hareketler kişi başına toplanır. Son bir yılda ödeme yapılmayanlar gizlenir. Satıra tıklayınca döküm açılır.")}</span></div></section>`;
+    <div class="sumrow"><span class="muted">${T("Kategorisi personel olan ve Personel kutusuna ad yazılan hareketler kişi başına toplanır. Son bir yılda ödeme yapılmayanlar gizlenir. Satıra tıklayınca döküm açılır.")} ${T("İşten ayrılan birini listeden kaldırmak için dökümünü açıp \"Listede gizle\" deyin.")}</span></div></section>`;
   hsSiralaBagla($(".pr-t", B), "pers");
   const ac = e => { const tr = e.target.closest("tr[data-pers]"); if (tr) personelEkstre(tr.dataset.pers, () => personelGoster(B)); };
   const tb = $(".pr-t tbody", B); tb?.addEventListener("click", ac); tb?.addEventListener("keydown", e => { if (e.key === "Enter") ac(e); });
@@ -15970,20 +16161,53 @@ function personelEkstre(ad, sonra) {
   const satir = h => `<tr class="click" data-hid="${h.id}"><td class="num">${fdate(h.tarih)}</td><td class="muted">${h.hesap ? esc([h.kisi, h.hesap].filter(Boolean).join(" · ")) : `<span class="faint">${T("hesapsız")}</span>`}</td>
     <td>${h.isletme_id ? esc(kcEcz(h.isletme_id)) : ""}</td><td>${esc(T(h.kategori || ""))}</td><td>${h.odeme_turu ? esc(T(h.odeme_turu)) : ""}</td><td>${esc([h.aciklama1, h.aciklama2].filter(Boolean).join(" · "))}</td>
     <td class="r num ${+h.net > 0 ? "pos" : ""}">${money(-(+h.net || 0), h.para_birimi || "TRY")}</td></tr>`;
-  const d = openDrawer(T("Personel · {p}", { p: ad }), `<div class="ck-bas">${T("Toplam ödenen")} · ${persTutar(toplam(R))}</div>
+  const d = openDrawer(T("Personel · {p}", { p: ad }), `<div class="inv-box" id="prAdK" hidden style="padding:10px 12px;margin-bottom:10px"><div class="frow" style="align-items:end"><label class="f" style="flex:1">${T("Yeni ad")}<input class="i" id="prAdY" autocomplete="off" spellcheck="false" placeholder="${esc(T("yazın ya da Personel sayfasındaki adlardan seçin"))}"></label><button class="btn primary" id="prAdU" style="margin-bottom:2px">${T("Uygula")}</button></div>
+      <div class="hint yrd">${T("Bu personelin bütün ödeme kayıtlarında Personel kutusundaki ad değişir. Yeni ad listede varsa iki döküm birleşir. Tutarlar, tarihler ve hesaplar değişmez.")}</div></div>
+    <div id="prHak" style="width:0;min-width:100%"></div>
+    <div class="ck-bas">${T("Toplam ödenen")} · ${persTutar(toplam(R))}</div>
     <div class="tw"><table class="t cr-e pr-e"><thead><tr><th>${T("Tarih")}</th><th>${T("Hesap")}</th><th>${T("İşletme")}</th><th>${T("Kategori")}</th><th>${T("Ödeme türü")}</th><th>${T("Açıklama")}</th><th class="r">${T("Ödenen")}</th></tr></thead>
     <tbody>${yillar.map(y => { const L = R.filter(h => h.tarih.startsWith(y)); return `<tr class="pr-yil"><td colspan="6">${y} <span class="muted">· ${T("{n} kayıt", { n: L.length })}</span></td><td class="r num">${persTutar(toplam(L))}</td></tr>${L.map(satir).join("")}`; }).join("")}</tbody></table></div>
     <div class="hint yrd" style="margin-top:10px">${T("Eksi tutar personelden geri alınan paradır. Kaydı düzenlemek için satıra tıklayın.")}</div>`,
-    `<button class="btn left" id="prYaz">${icon("print")} ${T("Yazdır")}</button><button class="btn" id="prKapat">${T("Kapat")}</button><button class="btn primary" id="prYeni">${icon("plus")} ${T("Bu personele ödeme")}</button>`);
+    `<button class="btn left" id="prYaz">${icon("print")} ${T("Yazdır")}</button><button class="btn left" id="prGiz" title="${esc(T("Kayıtlar silinmez; yalnız Personel ödemeleri listesinde görünmez. Listedeki \"Gizlenenler\" kutusuyla yine görürsünüz."))}">${persGizliMi(ad) ? T("Listede göster") : T("Listede gizle")}</button><button class="btn left" id="prAd" title="${esc(T("Bu personelin bütün kayıtlarında adı toplu değiştir"))}">${icon("kalem")} ${T("Adını değiştir")}</button><button class="btn" id="prKapat">${T("Kapat")}</button><button class="btn primary" id="prYeni">${icon("plus")} ${T("Bu personele ödeme")}</button>`);
   d.classList.add("cr-drawer");
   $("#prKapat", d).onclick = closeDrawer;
   $("#prYaz", d).onclick = () => yazdirSayfa(`<h1>${esc(ad)}</h1><div class="alt">${T("Personel ödeme dökümü")} · ${fdate(todayISO())}</div>
-    <table><thead><tr><th>${T("Tarih")}</th><th>${T("Hesap")}</th><th>${T("İşletme")}</th><th>${T("Ödeme türü")}</th><th>${T("Açıklama")}</th><th class="r">${T("Ödenen")}</th></tr></thead>
-    <tbody>${yillar.map(y => { const L = R.filter(h => h.tarih.startsWith(y)); return `<tr class="tot"><td colspan="5">${y} · ${T("{n} kayıt", { n: L.length })}</td><td class="r">${persTutar(toplam(L), false)}</td></tr>`
-      + L.map(h => `<tr><td>${fdate(h.tarih)}</td><td>${esc(h.hesap ? [h.kisi, h.hesap].filter(Boolean).join(" · ") : T("hesapsız"))}</td><td>${h.isletme_id ? esc(isletmeAd(h.isletme_id)) : ""}</td><td>${h.odeme_turu ? esc(T(h.odeme_turu)) : ""}</td>
+    <table><thead><tr><th>${T("Tarih")}</th><th>${T("İşletme")}</th><th>${T("Açıklama")}</th><th class="r">${T("Ödenen")}</th></tr></thead>
+    <tbody>${yillar.slice().reverse().map(y => { const L = R.filter(h => h.tarih.startsWith(y)).reverse(); /* çıktıda eskiden yeniye: genel toplam en altta, son ödemelerin hemen ardında */ return `<tr class="tot"><td colspan="3">${y} · ${T("{n} kayıt", { n: L.length })}</td><td class="r">${persTutar(toplam(L), false)}</td></tr>`
+      + L.map(h => `<tr><td>${fdate(h.tarih)}</td><td>${h.isletme_id ? esc(isletmeAd(h.isletme_id)) : ""}</td>
         <td class="ac">${esc([h.aciklama1, h.aciklama2].filter(Boolean).join(" · "))}</td><td class="r">${money(-(+h.net || 0), h.para_birimi || "TRY")}</td></tr>`).join(""); }).join("")}
-      <tr class="tot"><td colspan="5">${T("Toplam ödenen")}</td><td class="r">${persTutar(toplam(R), false)}</td></tr></tbody></table>`, { kenar: "10mm", sinif: "dokum-yaz" });
+      </tbody><tbody style="break-inside:avoid;page-break-inside:avoid"><tr class="tot"><td colspan="3">${T("Toplam ödenen")}</td><td class="r">${persTutar(toplam(R), false)}</td></tr></tbody></table>`, { kenar: "10mm", sinif: "dokum-yaz" });
+  // hak ediş ↔ ödenen: Personel sayfasında aynı adla kayıtlı, maaşı tanımlı ve SGK primi yazılmamış kişide (maaşı biriken işçi) bugünkü borç-alacak durumu
+  (async () => { try {
+    if (typeof ucHakedis !== "function") return; const [P, A] = await Promise.all([S.api.personeller(), ucAyar()]); const p = P.find(x => trFold((x.ad || "").trim()) === trFold(ad));
+    if (!p || !d.isConnected) return; UC.P = P; const ML = A.maas?.[p.id] || []; if (!ML.length || ML.some(x => +x.sgk > 0)) return;
+    const H = ucHakedis(A, p), od = R.filter(h => (h.para_birimi || "TRY") === "TRY" && (!H.bas || h.tarih > H.bas)).reduce((t, h) => t - (+h.net || 0), 0), bak = r2k(H.devir + H.tamam - od), kutu = $("#prHak", d); if (!kutu) return;
+    kutu.innerHTML = `<div class="inv-box" style="padding:12px 14px;margin-bottom:12px"><div class="ck-bas" style="margin-top:0">${T("Hak ediş ve ödeme durumu")} · ${fdate(todayISO())} · ${T("işe başlama: {t}", { t: fdate(p.giris) })}${p.ayrilis ? " · " + T("işten çıkış: {t}", { t: fdate(p.ayrilis) }) : ""}</div>
+      <div class="iz-ozet" style="margin:6px 0 4px">${H.bas ? `<div title="${esc(T("Takip başlangıcı {t}", { t: fdate(H.bas) }))}"><span>${T("Devreden ({t})", { t: fdate(H.bas) })}</span><b class="num">${money(H.devir)}</b></div>` : ""}
+        <div title="${esc(H.n ? T("{n} tamamlanan dönem · ilki {t}", { n: H.n, t: fdate(H.ilk) }) : "")}"><span>${T("Hak edilen")}</span><b class="num">${money(H.tamam)}</b></div>
+        <div><span>${T("Ödenen")}</span><b class="num">${money(r2k(od))}</b></div>
+        <div class="tot"><span>${bak > 0.004 ? T("Personelin alacağı") : bak < -0.004 ? T("Fazla ödenen (personelin borcu)") : T("Bakiye")}</span><b class="num ${bak > 0.004 ? "neg" : bak < -0.004 ? "pos" : ""}">${money(Math.abs(bak))}</b></div></div>
+      ${H.isleyen ? `<div class="hint yrd">${T("İşleyen dönem {a} – {b}: bugüne kadar {g} gün, yaklaşık {t} (dönem bitince hak edilene eklenir; yukarıdaki bakiyede yok).", { a: fdateShort(H.isleyen.bas), b: fdateShort(H.isleyen.son), g: H.isleyen.gun, t: money(H.isleyen.tutar) })}</div><div class="hint yrd">${(() => { const b2 = r2k(bak + H.isleyen.tutar); return T("Dahil edildiğinde {d}: <b class=\"num\">{t}</b>", { d: b2 > 0.004 ? T("personelin alacağı") : b2 < -0.004 ? T("personelin borcu") : T("bakiye"), t: money(Math.abs(b2)) }); })()}</div>` : ""}
+      ${H.tanimsiz ? `<div class="note warn" style="margin-top:6px"><span>${T("{n} dönem için maaş tanımlı değil; bu dönemler hak edişe girmedi. Personel › Ücretler'de adına tıklayıp geçmiş maaşları geçerlilik ayıyla ekleyin ya da bir takip başlangıcı yazın.", { n: H.tanimsiz })}</span></div>` : ""}
+      <details style="margin-top:6px"><summary class="muted" style="cursor:pointer;font-size:12.5px">${T("Dönem dönem hak ediş ({n})", { n: H.n })}</summary><div class="tw" style="margin-top:6px"><table class="t" data-nosort><thead><tr><th>${T("Dönem")}</th><th class="r">${T("Gün")}</th><th class="r">${T("Hak edilen")}</th></tr></thead>
+        <tbody>${H.L.slice().reverse().map(x => `<tr><td class="num">${fdate(x.bas)} – ${fdate(x.son)}</td><td class="r num muted">${x.kist ? x.gun : 30}</td><td class="r num">${money(x.tutar)}</td></tr>`).join("")}</tbody></table></div></details></div>`;
+  } catch (e) { console.warn(e); } })();
   const son = R[0];
+  // adı toplu değiştir: bu dökümdeki bütün hareketlerde Personel kutusu yeni adla yazılır (ör. yalnız adıyla yazılmış kayıtlar Personel sayfasındaki tam ada çevrilir)
+  $("#prGiz", d).onclick = async e => { const b = e.currentTarget, giz = !persGizliMi(ad); b.disabled = true; try { await persGizle(ad, giz); toast(giz ? T("{p} listede gizlendi", { p: ad }) : T("{p} listede yeniden gösteriliyor", { p: ad })); closeDrawer(); sonra?.(); } catch (er) { b.disabled = false; toast(errMsg(er), true); } };
+  $("#prAd", d).onclick = () => { const k = $("#prAdK", d); k.hidden = !k.hidden; if (!k.hidden) setTimeout(() => $("#prAdY", d).focus(), 30); };
+  { let PL = []; S.api.personeller().then(A => { PL = A.filter(x => trFold(x.ad) !== trFold(ad)).sort((a, b) => a.ad.localeCompare(b.ad, "tr")).map(x => ({ l: x.ad, h: (isletmeAd(x.isletme_id) || "") + (x.ayrilis ? " · " + T("ayrıldı") : "") })); }).catch(() => null);
+    oneriAlani($("#prAdY", d), { liste: () => PL, min: 0 }); }
+  $("#prAdU", d).onclick = async e => {
+    const b = e.currentTarget, yeni = $("#prAdY", d).value.trim().replace(/\s+/g, " "); if (!yeni) return toast(T("Yeni adı yazın."), true); if (yeni === ad) return toast(T("Ad aynı."), true);
+    const varN = PERS.rows.filter(h => trFold((h.personel || "").trim()) === trFold(yeni) && trFold(yeni) !== trFold(ad)).length;
+    if (!(await confirmBox(T("<b>{n} kayıtta</b> personel adı <b>{e}</b> → <b>{y}</b> olarak değişsin mi?", { n: R.length, e: esc(ad), y: esc(yeni) }) + (varN ? "<br><br>" + T("<b>{y}</b> adıyla zaten {n} kayıt var; iki döküm birleşecek.", { y: esc(yeni), n: varN }) : ""), T("Değiştir")))) return;
+    b.disabled = true; let n = 0;
+    try { for (const h of R) { b.textContent = `${n + 1} / ${R.length}`; await S.api.guncelle(h.id, { personel: yeni }); n++; }
+      if (persGizliMi(ad)) { await persGizle(ad, false).catch(() => null); }
+      toast(T("{n} kayıtta ad değişti", { n })); closeDrawer(); sonra?.(); }
+    catch (er) { toast(T("{n} kayıt değişti, sonra hata oluştu: {e}", { n, e: errMsg(er) }), true); closeDrawer(); sonra?.(); }
+  };
   $("#prYeni", d).onclick = () => { closeDrawer(); openEntry({ mode: "cikis", values: { personel: ad, kategori_id: son?.kategori_id, isletme_id: son?.isletme_id ?? "", hesap_id: son?.hesap_id || "", odeme_turu: son?.odeme_turu || null }, onSaved: () => sonra?.() }); };
   $$("tr[data-hid]", d).forEach(tr => tr.onclick = () => { closeDrawer(); openEdit(+tr.dataset.hid); });
 }
@@ -17382,7 +17606,7 @@ async function renderNakitPanel(pre) {
         const ileri = k === "h7" || k === "h30", gizli = r => (ileri ? NK_GUNLUK_KAT.has(kategori(r.kategori_id)?.ad) || nkFaturaMi(r) : gunluk(r));
         const L0 = B[k], tah = ileri ? [] : L0.filter(gizli), list = NK_PANEL.gunluk && !ileri ? L0 : L0.filter(r => !gizli(r)), H = HT.filter(h => h.k === k);   // 7 / 30 günde bu kalemler tahmin düğmesiyle de açılmaz
         const g = list.reduce((s, r) => s + Math.max(0, +r.net), 0), c = list.reduce((s, r) => s + Math.max(0, -r.net), 0), n = list.length + H.length;
-        return `<div class="nk-col"><div class="nk-col-h"><b>${baslik}</b><span class="badge ${n ? cls : ""}">${n}</span>${list.length ? `<span class="num"><span class="pos">+${money(g)}</span> · <span class="neg">−${money(c)}</span></span>` : ""}</div>
+        return `<div class="nk-col${k === "bug" ? " nk-col-bug" : ""}"><div class="nk-col-h"><b>${baslik}</b><span class="badge ${n ? cls : ""}">${n}</span>${list.length ? `<span class="num"><span class="pos">+${money(g)}</span> · <span class="neg">−${money(c)}</span></span>` : ""}</div>
           ${H.length ? `<div class="nk-hats">${H.map(hSatir).join("")}</div>` : ""}
           ${list.length ? `<div class="tw nk-scroll"><table class="t"><tbody>${list.map(satir).join("")}</tbody></table></div>` : H.length ? "" : `<div class="empty">${bos}</div>`}
           ${tah.length && !NK_PANEL.gunluk ? `<button class="btn sm ghost nk-tah" data-nktah>${ileri ? T("+{n} POS, kasadan alınan ve fatura", { n: tah.length }) : T("+{n} günlük tahmin (POS, kasadan alınan)", { n: tah.length })}</button>` : ""}</div>`;
@@ -20749,19 +20973,27 @@ async function satisGiris(B) {
         <button class="btn sm primary" id="sgKaydet" disabled>${T("Kaydet")}</button></div></div>
     <div class="tw sg-yap"><table class="t qg sg-t">
       <colgroup><col style="width:130px"><col style="width:228px">${[98, 74, 126, 108, 126, 106, 106, 106, 108, 100].map(w => `<col style="width:${w}px">`).join("")}<col style="width:138px"><col style="width:138px"><col style="width:132px"><col style="width:34px"></colgroup>
-      <thead><tr><th>${T("Fatura tarihi")}</th><th>${T("Reçete grubu")}</th>${SATIS_ALAN.map(([k, t]) => `<th class="${k === "dokum_no" ? "" : "r"}">${T(t)}</th>`).join("")}<th class="r">${T("Net tutar")}</th><th class="r">${T("SGK ödenecek")}</th><th>${T("Ödeme tarihi")}</th><th></th></tr></thead>
+      <thead><tr><th>${T("Fatura tarihi")}</th><th>${T("Grup")}</th>${SATIS_ALAN.map(([k, t]) => `<th class="${k === "dokum_no" ? "" : "r"}" ${k === "recete_sayisi" ? `title="${esc(T("Kurum reçetelerinde reçete adedi, perakendede satış adedi"))}"` : ""}>${k === "recete_sayisi" ? T("Adet") : T(t)}</th>`).join("")}<th class="r">${T("Net tutar")}</th><th class="r">${T("SGK ödenecek")}</th><th>${T("Ödeme tarihi")}</th><th></th></tr></thead>
       <tbody id="sgRows"></tbody><tfoot id="sgTop"></tfoot></table></div>
     <div class="sumrow" id="sgOzet"></div>
     <div class="hint yrd" style="padding:0 16px 14px">${T("Perakende ve iskonto gruplarında yalnız reçete (fiş) sayısı ve tutar girilir. Tutarlarda <i>1250+340</i> gibi işlem yazılabilir. Kaydedince gelecekteki SGK ödemeleri nakit akışa kendiliğinden yazılır.")} ${T("İskonto ve iadeleri artı yazın, satıştan kendiliğinden düşülür (kırmızı görünür). İadeler için perakendedeki <b>Satış İadeleri</b> grubunu seçin.")} ${T("SGK dökümlerini <b>PDF'den al</b> ile Medula döküm listesi PDF'lerinden aktarabilirsiniz; dosyaları bu tablonun üzerine sürükleyip bırakmak da olur.")}</div></section>`;
   const T0 = $("#sgRows", B);
   const ciz = () => {
-    T0.innerHTML = R.length ? R.map(satirHtml).join("") : `<tr><td colspan="17"><div class="empty">${T("Bu ay için kayıt yok. <b>Önceki aydaki grupları ekle</b> ile başlayabilirsiniz.")}</div></td></tr>`;
+    // bölüm başlıkları: kurum reçeteleri (SGK, cezaevi) · perakende · iskonto ve iadeler; grubu seçilmemiş satırlar en altta başlıksız
+    let onc = null; const bas = (r, i) => { const b = bolum(r); const h = b && b !== onc ? `<tr class="sg-bol"><td colspan="17"><div class="ck-bas" style="margin:${i ? 12 : 2}px 6px 2px">${esc(T(SG_BOLUM[b]))}</div></td></tr>` : ""; onc = b; return h; };
+    T0.innerHTML = R.length ? R.map((r, i) => bas(r, i) + satirHtml(r, i)).join("") : `<tr><td colspan="17"><div class="empty">${T("Bu ay için kayıt yok. <b>Önceki aydaki grupları ekle</b> ile başlayabilirsiniz.")}</div></td></tr>`;
     toplam();
   };
+  const SG_BOLUM = { k: "Kurum reçeteleri (SGK, cezaevi)", p: "Perakende (satışlar ve iadeler)", i: "İskontolar" };
+  const bolum = r => { const sk = r.grup_id ? satisGrup(r.grup_id)?.sekil : null; return !sk ? null : SATIS_SGK(sk) ? "k" : sk === "İskonto" ? "i" : "p"; };
   const toplam = () => {
     const A = R.filter(r => !r._sil && r.grup_id), top = k => A.reduce((s, r) => s + (+r[k] || 0), 0);
     const hs = A.map(r => satisHesap(r)), net = hs.reduce((s, h) => s + h.net, 0), sgk = hs.reduce((s, h) => s + h.sgk, 0);
-    $("#sgTop", B).innerHTML = A.length ? `<tr class="tot"><td colspan="2">${T("Toplam")}</td><td></td><td class="r num">${nf0.format(top("recete_sayisi"))}</td>${["tutar", "iskonto", "odenecek", "hizmet_bedeli", "elden_muayene", "elden_recete", "maastan_kesilen", "kesinti"].map(k => `<td class="r num">${money(top(k))}</td>`).join("")}<td class="r num">${money(net)}</td><td class="r num">${money(sgk)}</td><td colspan="2"></td></tr>` : "";
+    // bölüm ara toplamları: adet yalnız kurum reçetelerinde toplanır (perakende ve iskonto satırlarının adetleri aynı satışları yeniden sayar)
+    const PK = ["tutar", "iskonto", "odenecek", "hizmet_bedeli", "elden_muayene", "elden_recete", "maastan_kesilen", "kesinti"], bos = `<span class="faint">·</span>`;
+    const ara = b => { const L = A.map((r, i) => ({ r, h: hs[i] })).filter(x => bolum(x.r) === b); if (!L.length) return ""; const t = k => L.reduce((s, x) => s + (+x.r[k] || 0), 0), kur = b === "k";
+      return `<tr class="sg-ara"><td colspan="2" style="color:var(--muted)">${esc(T(SG_BOLUM[b]))}</td><td></td><td class="r num" ${kur ? `title="${esc(T("Reçete adedi"))}"` : ""}>${kur ? nf0.format(t("recete_sayisi")) : bos}</td>${PK.map(k => `<td class="r num">${k === "tutar" || kur ? money(t(k)) : ""}</td>`).join("")}<td class="r num">${money(L.reduce((s, x) => s + x.h.net, 0))}</td><td class="r num">${kur ? money(L.reduce((s, x) => s + x.h.sgk, 0)) : ""}</td><td colspan="2"></td></tr>`; };
+    $("#sgTop", B).innerHTML = A.length ? `${new Set(A.map(bolum)).size > 1 ? ["k", "p", "i"].map(ara).join("") : ""}<tr class="tot"><td colspan="2">${T("Toplam")}</td><td></td><td class="r num"></td>${["tutar", "iskonto", "odenecek", "hizmet_bedeli", "elden_muayene", "elden_recete", "maastan_kesilen", "kesinti"].map(k => `<td class="r num">${money(top(k))}</td>`).join("")}<td class="r num">${money(net)}</td><td class="r num">${money(sgk)}</td><td colspan="2"></td></tr>` : "";
     // ödemelere göre özet
     const od = new Map(); A.forEach((r, i) => { const h = hs[i]; if (SATIS_SGK(h.sekil) && Math.abs(h.sgk) > 0.005) { const k = (h.sekil === "Cezaevi" ? "c" : "s") + h.odeme; od.set(k, (od.get(k) || 0) + h.sgk); } });
     const kat = A.reduce((s, r) => s + (+r.maastan_kesilen || 0), 0), kt = A.length ? ayinSonu(st.ay + "-01", 2) : null;
@@ -20781,7 +21013,10 @@ async function satisGiris(B) {
   T0.addEventListener("input", e => {
     const el = e.target, tr = el.closest("tr[data-i]"); if (!tr || !el.dataset.k) return;
     const r = R[+tr.dataset.i], k = el.dataset.k;
-    if (k === "grup_id") { r.grup_id = el.value ? +el.value : null; isaretle(r); r._deg = true; const i = +tr.dataset.i; tr.outerHTML = satirHtml(r, i); toplam(); T0.querySelector(`tr[data-i="${i}"] select`)?.focus(); return; }
+    if (k === "grup_id") { r.grup_id = el.value ? +el.value : null; isaretle(r); r._deg = true;
+      // grubu seçilen satır kendi bölümüne (grup sırasındaki yerine) taşınır; grubu seçilmemiş satırlar en altta kalır
+      if (r.grup_id) { R.splice(R.indexOf(r), 1); let j = R.findIndex(x => !x.grup_id || satisCmp(r, x) < 0); if (j < 0) j = R.length; R.splice(j, 0, r); }
+      const i = R.indexOf(r); ciz(); T0.querySelector(`tr[data-i="${i}"] select`)?.focus(); return; }
     if (k === "odeme_tarihi") { const kural = r.grup_id ? satisHesap({ ...r, odeme_tarihi: null }).odemeKural : null; r.odeme_tarihi = !el.value || el.value === kural ? null : el.value; el.classList.toggle("ovr", !!r.odeme_tarihi); }
     else if (k === "tarih" || k === "dokum_no") r[k] = el.value.trim() || null;
     else if (k === "recete_sayisi") { const v = parseInt(el.value.replace(/\D/g, ""), 10); r[k] = isNaN(v) ? null : (/^\s*-/.test(el.value) ? -v : v); if (r[k] != null && eksi(r)) r[k] = -Math.abs(r[k]); }
@@ -20935,39 +21170,80 @@ async function satisOzet(B) {
   if (!rows.length) { B.innerHTML = `<div class="panel"><div class="empty">${T("Henüz satış kaydı yok.")}</div></div>`; return; }
   const yillar = [...new Set(rows.map(r => +r.tarih.slice(0, 4)))].sort();
   if (!o.yil || !yillar.includes(o.yil)) o.yil = yillar[yillar.length - 1];
-  const OLCU = { net: "Net tutar", sgk: "SGK ödenecek", tutar: "Tutar", recete: "Reçete sayısı" };
+  // "Tutar" (iskonto düşülmemiş brüt) ölçüsü kaldırıldı: Net tutar aynı bilgiyi iskontolar düşülmüş olarak verir.
+  // Reçete sayısı yalnız kurum reçete gruplarını (SGK, cezaevi) sayar: perakende ve iskonto satırlarındaki adetler satış adedidir ve aynı satışları yeniden sayar
+  // Satış adedi: reçeteli satışlar (kurum reçete sayısı, tek satır) + perakende satış satırlarının adedi (iadeler düşülür); fiyat farkı satırı reçete sayısını yinelediği için sayılmaz
+  const OLCU = { net: "Net tutar", sgk: "SGK ödenecek", recete: "Reçete sayısı", adet: "Satış adedi" }; if (!OLCU[o.olcu]) o.olcu = "net";
   const deger = (r, h) => (o.olcu === "net" ? h.net : o.olcu === "sgk" ? h.sgk : o.olcu === "tutar" ? +r.tutar || 0 : +r.recete_sayisi || 0);
+  /* GÖSTERİM (o.gor): deger = tutar / adet · pay = eczane toplamının yüzdesi · bolum = kendi bölümünün (SGK, Perakende…) yüzdesi ·
+     oncekiAy = bir önceki aya göre % değişim · gecenYil = geçen yılın aynı ayına (yıl sütununda: geçen yılın aynı aylarına) göre % değişim.
+     DÖNEM (o.don): ay = seçilen yılın ayları + toplamlar · yil = her yıl bir sütun. Düşülen kalemlerde (iskonto, iade) yüzdeler büyüklük üzerinden hesaplanır. */
+  const GOR = { deger: "Değer", pay: "Toplamın %'si", bolum: "Bölümün %'si", oncekiAy: "Önceki aya göre %", gecenYil: "Geçen yıla göre %", ort: "Aylık ortalama" }; if (!GOR[o.gor]) o.gor = "deger"; if (o.don !== "yil") o.don = "ay";
+  // aylık ortalama = dönemin toplamı ÷ o eczanede kayıt girilmiş ay sayısı. Aylık dönemde ayrı sütun ("Aylık ort."), yıllık dönemde ayrı gösterim (her yılın aylık ortalaması)
+  const yillik = o.don === "yil", gor = yillik && o.gor === "oncekiAy" ? "gecenYil" : !yillik && o.gor === "ort" ? "deger" : o.gor;
   const aylar = [...new Set(rows.filter(r => +r.tarih.slice(0, 4) === o.yil).map(r => +r.tarih.slice(5, 7)))].sort((a, b) => a - b);
   // önceki yıllar: daraltılınca tek "Önceki yıllar" sütunu (toplam), açılınca her yıl ayrı
-  const once = yillar.filter(y => y !== o.yil), yAc = !!o.yAcik;
-  const onceKol = !once.length ? [] : yAc ? once.map(y => ({ k: "y" + y, t: String(y), yb: true })) : [{ k: "yo", t: once.length > 1 ? T("Önceki yıllar") : String(once[0]), yb: true }];
-  const kol = [...onceKol, ...aylar.map(a => ({ k: "a" + a, t: ayAdi(a - 1).slice(0, 3) })), { k: "yt", t: T("Toplam {y}", { y: o.yil }) }, { k: "gt", t: T("Genel toplam") }];
-  const M = new Map(), ekle = (yol, r, v) => { const y = +r.tarih.slice(0, 4), a = +r.tarih.slice(5, 7); const m = M.get(yol) || {}; const k = y === o.yil ? ["a" + a, "yt"] : ["y" + y, "yo"]; for (const c of [...k, "gt"]) m[c] = (m[c] || 0) + v; M.set(yol, m); };
-  for (const r of rows) { const h = satisHesap(r), v = deger(r, h); if (o.olcu === "sgk" && !SATIS_SGK(h.sekil)) continue; ekle(r.isletme_id + "", r, v); ekle(r.isletme_id + "|" + h.sekil, r, v); ekle(r.isletme_id + "|" + h.sekil + "|" + r.grup_id, r, v); ekle("hepsi", r, v); }
-  const fmt = v => (v == null || Math.abs(v) < 0.005 ? `<span class="faint">·</span>` : o.olcu === "recete" ? nf0.format(v) : nf2.format(v));
+  const once = yillar.filter(y => y !== o.yil), yAc = !!o.yAcik, ym = (y, a) => `${y}-${String(a).padStart(2, "0")}`;
+  const yilAylar = y => [...new Set(rows.filter(r => +r.tarih.slice(0, 4) === y).map(r => r.tarih.slice(0, 7)))];   // o yıl kayıt olan aylar
+  // sütun: { k, t, L: içindeki aylar ("YYYY-AA"), tip: ay | yil | cok (birden çok yıl / genel toplam), y, a }
+  const yilKol = y => ({ k: "y" + y, t: String(y), L: yilAylar(y), tip: "yil", y });
+  const onceKol = !once.length ? [] : yAc || once.length < 2 ? once.map(y => ({ ...yilKol(y), yb: true })) : [{ k: "yo", t: T("Önceki yıllar"), L: once.flatMap(yilAylar), tip: "cok", yb: true }];
+  const gtKol = { k: "gt", t: T("Genel toplam"), L: yillar.flatMap(yilAylar), tip: "cok" };
+  const kol = yillik ? [...yillar.map(yilKol), gtKol]
+    : [...onceKol, ...aylar.map(a => ({ k: "a" + a, t: ayAdi(a - 1).slice(0, 3), L: [ym(o.yil, a)], tip: "ay", y: o.yil, a })), { k: "yt", t: T("Toplam {y}", { y: o.yil }), L: yilAylar(o.yil), tip: "yil", y: o.yil }, { k: "ort", t: T("Aylık ort. {y}", { y: o.yil }), L: yilAylar(o.yil), tip: "ort", y: o.yil }, gtKol];
+  const M = new Map(), ekle = (yol, r, v) => { const m = M.get(yol) || {}, k = r.tarih.slice(0, 7); m[k] = (m[k] || 0) + v; M.set(yol, m); };
+  for (const r of rows) { const h = satisHesap(r), v = deger(r, h); if ((o.olcu === "sgk" || o.olcu === "recete") && !SATIS_SGK(h.sekil)) continue; if (o.olcu === "adet") {   // satış adedi: kurum reçeteleri tek satırda ("Reçeteli satışlar"), perakende alt kırılımıyla; fiyat farkı ve iskonto satırları sayılmaz
+      if (SATIS_SGK(h.sekil)) { ekle(r.isletme_id + "", r, v); ekle(r.isletme_id + "|__rec", r, v); ekle("hepsi", r, v); continue; }
+      if (h.sekil !== "Perakende" || /fiyat fark/.test(trFold(h.grup))) continue; }
+    ekle(r.isletme_id + "", r, v); ekle(r.isletme_id + "|" + h.sekil, r, v); ekle(r.isletme_id + "|" + h.sekil + "|" + r.grup_id, r, v); ekle("hepsi", r, v); }
+  const top = (yol, L) => { const m = M.get(yol); if (!m) return null; let t = null; for (const k of L) if (m[k] != null) t = (t || 0) + m[k]; return t; };
+  const adetMi = o.olcu === "recete" || o.olcu === "adet", bos = `<span class="faint">·</span>`;
+  const fmt = v => (v == null || Math.abs(v) < 0.005 ? bos : adetMi ? nf0.format(v) : nf2.format(v));
+  const yz = (x, isaretli) => (x == null || !isFinite(x) ? bos : `<span class="${isaretli ? (x > 0.0005 ? "pos" : x < -0.0005 ? "neg" : "") : ""}">${isaretli && x > 0.0005 ? "+" : x < -0.0005 ? "−" : ""}%${pnN(Math.abs(x) * 100, Math.abs(x) >= 10 ? 0 : 1)}</span>`);
+  // karşılaştırılacak dönem: önceki ay / geçen yılın aynı ayı; yıl sütununda geçen yılın aynı ayları (yıl bitmemişse adil olsun diye)
+  // yıl sütununda yalnız o eczanenin kayıt girilmiş ayları karşılaştırılır (bir eczanenin son ayı henüz girilmediyse geçen yılın o ayı da sayılmaz)
+  const doluAy = (yol, L) => { const m = M.get(yol === "hepsi" ? "hepsi" : yol.split("|")[0]) || {}; return L.filter(k => m[k] != null); };
+  const karsi = (c, yol) => (c.tip === "ay" ? (gor === "oncekiAy" ? [ayEkle(c.L[0], -1)] : [ayEkle(c.L[0], -12)]) : c.tip === "yil" ? doluAy(yol, c.L).map(k => ayEkle(k, -12)) : null);
+  const taban = yol => { const p = yol.split("|"); return yol === "hepsi" ? "hepsi" : gor === "bolum" && p.length === 3 ? p[0] + "|" + p[1] : p[0]; };
+  const hucre = (yol, c, eksi) => { const v = top(yol, c.L), b = x => (eksi && x != null ? Math.abs(x) : x);
+    if (c.tip === "ort" || gor === "ort") { if (c.tip === "ort" && gor !== "deger" && gor !== "pay" && gor !== "bolum") return bos; if (c.tip !== "ort" || gor === "deger") { const n = doluAy(yol, c.L).length; return v == null || !n ? bos : fmt(b(v) / n); } }
+    if (gor === "deger") return fmt(b(v));
+    if (gor === "pay" || gor === "bolum") { const t = top(taban(yol), c.L); return v == null || !t ? bos : yz(Math.abs(v) / Math.abs(t), false); }
+    const K = karsi(c, yol); if (!K || v == null) return bos; const e = top(yol, K); if (e == null || Math.abs(e) < 0.005) return bos;
+    return yz(eksi ? (Math.abs(v) - Math.abs(e)) / Math.abs(e) : (v - e) / Math.abs(e), true); };
   // düşülen kalemler (iskonto, iade) artı ve kırmızı gösterilir; toplamlarda çıkarılmış olarak yer alır
   const esK = yol => (yol === "hepsi" ? "hepsi" : yol.includes("|") ? yol.slice(yol.indexOf("|") + 1) : "_isl");   // eczaneden bağımsız kalem anahtarı
-  const satir = (yol, ad, cls, girinti, eksi = false) => { const m = M.get(yol); return m ? `<tr class="${cls}${eksi ? " sg-oz-eksi" : ""}" data-es="${esc(esK(yol))}"><td style="padding-left:${12 + girinti * 16}px;white-space:nowrap">${ad}${eksi ? ` <span class="sg-dus" title="${esc(T("Satıştan düşülür"))}">−</span>` : ""}</td>${kol.map(c => `<td class="r num">${fmt(eksi && m[c.k] != null ? Math.abs(m[c.k]) : m[c.k])}</td>`).join("")}</tr>` : ""; };
+  const satir = (yol, ad, cls, girinti, eksi = false) => (M.get(yol) ? `<tr class="${cls}${eksi ? " sg-oz-eksi" : ""}" data-es="${esc(esK(yol))}"><td style="padding-left:${12 + girinti * 16}px;white-space:nowrap">${ad}${eksi ? ` <span class="sg-dus" title="${esc(T("Satıştan düşülür"))}">−</span>` : ""}</td>${kol.map(c => `<td class="r num">${hucre(yol, c, eksi)}</td>`).join("")}</tr>` : "");
   const isls = [...new Set(rows.map(r => r.isletme_id))].sort((a, b) => isletmeAd(a).localeCompare(isletmeAd(b), "tr"));
-  const govdeI = i => satir(i + "", `<b>${esc(isletmeAd(i))}</b>`, "tot", 0) + SATIS_SEKILLER.map(s => satir(i + "|" + s, esc(T(s)), "sg-sek", 1, s === "İskonto") +
+  const govdeI = i => satir(i + "", `<b>${esc(isletmeAd(i))}</b>`, "tot", 0) + satir(i + "|__rec", esc(T("Reçeteli satışlar")), "sg-sek", 1) + SATIS_SEKILLER.map(s => satir(i + "|" + s, esc(T(s)), "sg-sek", 1, s === "İskonto") +
     (S.lk.satisGruplari || []).filter(g => g.sekil === s).sort((a, b) => a.sira - b.sira).map(g => satir(i + "|" + s + "|" + g.id, esc(g.ad), "", 2, satisEksi(g))).join("")).join("");
   const bas = `<thead><tr><th>${T("Eczane / satış kalemi")}</th>${kol.map(c => `<th class="r">${c.yb && once.length > 1 ? `<button type="button" class="sg-yb" data-yac title="${esc(yAc ? T("Önceki yılları tek sütunda topla") : T("Önceki yılları ayrı ayrı göster"))}">${yAc ? "◂" : "▸"} ${esc(c.t)}</button>` : esc(c.t)}</th>`).join("")}</tr></thead>`;
-  const tablo = ic => `<div class="tw sg-yap sg-oz-k"><table class="t sg-oz">${bas}<tbody>${ic}</tbody></table></div>`;
+  const kolW = c => (!adetMi && (gor === "deger" || gor === "ort") ? (c.tip === "ay" ? 116 : 140) : c.tip === "ay" ? 92 : 122);   // tutar sütunları geniş (toplamlar daha da), adet ve yüzde sütunları dar
+  // sütun genişlikleri sabit ve bütün tablolarda aynı: eczane tabloları ile genel toplamın sütunları alt alta hizalı durur
+  const tablo = ic => `<div class="tw sg-yap sg-oz-k"><table class="t sg-oz" style="table-layout:fixed;width:100%;min-width:${260 + kol.reduce((t, c) => t + kolW(c), 0)}px"><colgroup><col style="width:260px">${kol.map(c => `<col style="width:${kolW(c)}px">`).join("")}</colgroup>${bas}<tbody>${ic}</tbody></table></div>`;
   const govde = isls.map(i => tablo(govdeI(i))).join("") + (isls.length > 1 ? tablo(satir("hepsi", `<b>${T("Genel toplam")}</b>`, "tot", 0)) : "");
+  const gorAd = k => (yillik && k === "gecenYil" ? T("Önceki yıla göre %") : T(GOR[k]));
+  const acik = gor === "deger" ? (adetMi ? T("Adetler.") : T("Tutarlar TL. Net tutar = tutar − eczacı iskontosu + eczane hizmet bedeli."))
+    : gor === "ort" ? T("Her yılın toplamı, o eczanede kayıt girilmiş ay sayısına bölünmüştür.") : gor === "pay" ? T("Her hücre, o sütunda eczanenin toplamına oranıdır.") : gor === "bolum" ? T("Grup satırları kendi bölümünün (SGK, Perakende…) toplamına, bölüm satırları eczane toplamına oranlanır.")
+    : gor === "oncekiAy" ? T("Her ay bir önceki aya göre değişim. Yıl toplamı, geçen yılın aynı aylarına göre değişimdir.") : T("Her ay geçen yılın aynı ayına, yıl toplamı geçen yılın aynı aylarına göre değişimdir (yıl bitmemişse yalnız kayıt olan aylar karşılaştırılır).");
   B.innerHTML = `<section class="panel"><div class="panel-h"><h2>${T("Satış özeti")}</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end">
         <div class="seg" role="group" aria-label="${esc(T("Ölçü"))}">${Object.entries(OLCU).map(([k, t]) => `<button data-olcu="${k}" aria-pressed="${o.olcu === k}">${T(t)}</button>`).join("")}</div>
-        <label class="f" style="flex-direction:row;align-items:center;gap:8px">${T("Aylar")}<select class="i" id="soYil" style="width:auto">${yillar.map(y => `<option ${y === o.yil ? "selected" : ""}>${y}</option>`).join("")}</select></label></div></div>
+        <div class="seg" role="group" aria-label="${esc(T("Gösterim"))}">${Object.keys(GOR).filter(k => !(yillik && k === "oncekiAy") && !(!yillik && k === "ort")).map(k => `<button data-gor="${k}" aria-pressed="${gor === k}">${gorAd(k)}</button>`).join("")}</div>
+        <div class="seg" role="group" aria-label="${esc(T("Dönem"))}"><button data-don="ay" aria-pressed="${!yillik}">${T("Aylık")}</button><button data-don="yil" aria-pressed="${yillik}">${T("Yıllık")}</button></div>
+        ${yillik ? "" : `<label class="f" style="flex-direction:row;align-items:center;gap:8px">${T("Aylar")}<select class="i" id="soYil" style="width:auto">${yillar.map(y => `<option ${y === o.yil ? "selected" : ""}>${y}</option>`).join("")}</select></label>`}</div></div>
     ${govde}
-    <div class="sumrow"><span class="muted">${T("Tutarlar TL. Net tutar = tutar − eczacı iskontosu + eczane hizmet bedeli. Seçilen yılın ayları ayrı sütunlarda, diğer yıllar toplam olarak gösterilir.")}</span></div></section>`;
+    <div class="sumrow"><span class="muted">${acik} ${yillik ? T("Her yıl bir sütunda.") : T("Seçilen yılın ayları ayrı sütunlarda, diğer yıllar toplam olarak gösterilir.") + " " + T("Aylık ort. = yıl toplamı ÷ kayıt girilmiş ay sayısı.")}</span></div></section>`;
   ayniSatirVurgu($(".panel", B));
   $$("[data-olcu]", B).forEach(b => b.onclick = () => { o.olcu = b.dataset.olcu; satisOzet(B); });
+  $$("[data-gor]", B).forEach(b => b.onclick = () => { o.gor = b.dataset.gor; satisOzet(B); });
+  $$("[data-don]", B).forEach(b => b.onclick = () => { o.don = b.dataset.don; satisOzet(B); });
   $$("[data-yac]", B).forEach(b => b.onclick = () => { o.yAcik = !o.yAcik; satisOzet(B); });
   // eczane tabloları birlikte yana kayar (birini kaydırınca hepsi aynı sütunu gösterir)
   const kutu = $$(".sg-oz-k", B); let kilit = false;
   kutu.forEach(k => k.addEventListener("scroll", () => { if (kilit) return; kilit = true; for (const x of kutu) if (x !== k) x.scrollLeft = k.scrollLeft; o.sx = k.scrollLeft; requestAnimationFrame(() => (kilit = false)); }));
   if (o.sx) kutu.forEach(k => (k.scrollLeft = o.sx));
-  $("#soYil", B).onchange = e => { o.yil = +e.target.value; satisOzet(B); };
+  if ($("#soYil", B)) $("#soYil", B).onchange = e => { o.yil = +e.target.value; satisOzet(B); };
 }
 window.addEventListener("beforeunload", e => { if (S.view === "satis" && S.satis.kirli) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -23015,7 +23291,7 @@ async function viewPersonel(m) {
     <button class="btn primary" id="izYeniP">${icon("plus")} ${T("Personel ekle")}</button></div>
   <div id="izBody"><div class="loading">${T("Yükleniyor…")}</div></div>`;
   $("#izYeniP", m).onclick = () => personelFormu({});
-  try { IZ.V = await izinVeri(); }
+  try { IZ.V = await izinVeri(); if (typeof ucAyar === "function") await ucAyar().catch(() => null); }   // kişiye özel ayarlar (izin takibi yok) ücret ayarında
   catch (e) { if (kasaTabloYok(e)) { $("#izBody", m).innerHTML = `<div class="panel"><div class="empty">${T("Personel tabloları veritabanında yok. Güncel <span class='mono'>kurulum.sql</span> dosyasını Supabase'te (SQL Editor) bir kez çalıştırıp sayfayı yenileyin.")}</div></div>`; return; } throw e; }
   izCiz();
 }
@@ -23028,12 +23304,12 @@ function izCiz() {
   const calisan = D.filter(d => !d.ayrildi), ayrilan = D.filter(d => d.ayrildi), liste = IZ.ayrilan ? D : calisan;
   if (!IZ.sec || !D.some(d => d.p.id === IZ.sec)) IZ.sec = (calisan[0] || D[0])?.p.id || 0;
   const S_ = D.find(d => d.p.id === IZ.sec) || null;
-  const izinde = calisan.filter(d => d.izinde), yakin = calisan.filter(d => d.sonraki).sort((a, b) => a.sonraki.tarih.localeCompare(b.sonraki.tarih));
+  const izinde = calisan.filter(d => d.izinde), izYok = d => typeof ucIzinYok === "function" && ucIzinYok(d.p.id), yakin = calisan.filter(d => d.sonraki && !izYok(d)).sort((a, b) => a.sonraki.tarih.localeCompare(b.sonraki.tarih));
   const islSay = new Map(); for (const d of calisan) { const k = isletmeAd(d.p.isletme_id) || T("işletmesiz"); islSay.set(k, (islSay.get(k) || 0) + 1); }
   const kalanTd = v => `<span class="${v < 0 ? "neg" : ""}">${izGun(v)}</span>`;
   const satir = d => `<tr data-p="${d.p.id}" class="${d.p.id === IZ.sec ? "sec" : ""} ${d.ayrildi ? "iz-ayr" : ""}" tabindex="0"><td><b>${esc(d.p.ad)}</b>${d.izinde ? ` <span class="badge acc">${T("izinde")}</span>` : ""}${d.ayrildi ? ` <span class="badge">${T("ayrıldı")}</span>` : ""}${d.p.gorev ? `<div class="muted iz-alt">${esc(d.p.gorev)}</div>` : ""}</td>
     <td class="muted">${esc(isletmeAd(d.p.isletme_id) || "—")}</td><td class="num">${fdate(d.p.giris)}${d.ayrildi ? `<div class="muted iz-alt">→ ${fdate(d.p.ayrilis)}</div>` : ""}</td><td class="r num">${T("{n} yıl", { n: d.K })}</td>
-    <td class="r num"><b>${kalanTd(d.kalan)}</b></td><td class="num muted">${d.sonraki ? `${fdate(d.sonraki.tarih)} <span class="faint">+${d.sonraki.gun}</span>` : ""}</td></tr>`;
+    ${izYok(d) ? `<td class="r num faint">—</td><td class="faint">${T("izin takibi yok")}</td>` : `<td class="r num"><b>${kalanTd(d.kalan)}</b></td><td class="num muted">${d.sonraki ? `${fdate(d.sonraki.tarih)} <span class="faint">+${d.sonraki.gun}</span>` : ""}</td>`}</tr>`;
   B.innerHTML = `
     <div class="grid nb-tiles">
       <div class="panel tile"><span class="eyebrow">${T("Çalışan personel")}</span><span class="v">${calisan.length}</span><span class="s">${esc([...islSay].map(([k, n]) => `${k} ${n}`).join(" · ") || "—")}</span></div>
@@ -23061,6 +23337,11 @@ function izCiz() {
 }
 function izDetay(D, V) {
   const p = D.p, today = todayISO();
+  // yıllık izin takibi kapalı personel (ör. izin hakkı işlemeyen çalışan): izin tablosu yerine kısa bilgi; kayıt Düzenle ile, ayar ücret penceresinden
+  if (typeof ucIzinYok === "function" && ucIzinYok(p.id)) return `<section class="panel" id="izDetay" style="margin-top:16px"><div class="panel-h" style="gap:10px">
+      <div><h2>${esc(p.ad)}</h2><div class="muted" style="font-size:12.5px">${esc([isletmeAd(p.isletme_id), p.gorev, T("işe giriş {t}", { t: fdate(p.giris) }), p.ayrilis ? T("ayrılış {t}", { t: fdate(p.ayrilis) }) : ""].filter(Boolean).join(" · "))}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="izDuz">${T("Düzenle")}</button></div></div>
+    <div class="sumrow"><span class="muted">${T("Bu personel için yıllık izin takibi yapılmıyor. Açmak için Ücretler tablosunda adına tıklayıp \"Yıllık izin takibi yapılmaz\" işaretini kaldırın.")}</span></div></section>`;
   const cip = x => `<button type="button" class="iz-cip ${x.baslangic > today ? "plan" : ""} ${x.baslangic <= today && x.bitis >= today ? "simdi" : ""}" data-iz="${x.id}" title="${esc([fdate(x.baslangic) + (x.bitis !== x.baslangic ? " – " + fdate(x.bitis) : "") + " · " + izGun(x.gun) + " " + T("gün"), x.aciklama, x.baslangic > today ? T("planlandı") : ""].filter(Boolean).join(" · "))}">${fdateShort(x.baslangic)}${x.bitis !== x.baslangic ? "–" + fdateShort(x.bitis) : ""} · ${izGun(x.gun)} ${T("gün")}</button>`;
   return `<section class="panel" id="izDetay" style="margin-top:16px"><div class="panel-h" style="gap:10px">
       <div><h2>${esc(p.ad)}</h2><div class="muted" style="font-size:12.5px">${esc([isletmeAd(p.isletme_id), p.gorev, T("işe giriş {t}", { t: fdate(p.giris) }), p.ayrilis ? T("ayrılış {t}", { t: fdate(p.ayrilis) }) : "", T("{n} yıl kıdem", { n: D.K })].filter(Boolean).join(" · "))}</div></div>
@@ -23078,6 +23359,7 @@ function izDetay(D, V) {
     <div class="sumrow"><span class="muted">${T("İzne tıklayarak düzeltebilir ya da silebilirsiniz; yıl satırına tıklayınca o yılın hakkını, ücreti ödenen günleri ve notunu düzenlersiniz. Hak kazanılmadan kullanılan izin \"avans\" olarak görünür ve kalandan düşer.")}</span></div></section>`;
 }
 function izDetayBagla(B, D, V) {
+  if (!$("#izEkle", B)) { $("#izDuz", B).onclick = () => personelFormu(D.p); return; }   // izin takibi kapalı: yalnız Düzenle
   $("#izEkle", B).onclick = () => izinFormu(D, {});
   $("#izUcret", B).onclick = () => izYilFormu(D, (D.Y.filter(y => y.kazanildi && y.kalan > 0).pop() || D.Y.filter(y => y.kazanildi).pop() || D.Y[0])?.k || 1);
   $("#izDuz", B).onclick = () => personelFormu(D.p);
@@ -23239,9 +23521,16 @@ const ucNobetU = (A, isl, ay) => ucGecerli(ucNobetL(A, isl), ay) || ucGecerli((A
    maaş, çalışılan takvim günü ÷ 30 oranında yazılır (ayın tamamı çalışıldıysa 1; en çok 1). SGK primi ve gelir vergisi stopajı da
    aynı oranla küçülür (stopaj yaklaşık: gerçek tutar kümülatif matraha bağlıdır). */
 const ucPersonel = pid => (UC.P || IZ.V?.P || []).find(p => +p.id === +pid) || null;
+// maaş dönemi: ödeme ayı M için çalışılan dönem. Varsayılan: bir önceki takvim ayı. Kişide "dönem maaş gününden başlar" seçiliyse (A.kisi[pid].donem):
+// bir önceki ayın maaş gününden bu ayın maaş gününden önceki güne (ör. maaş günü 16 → 16 Kasım – 15 Aralık, 16 Aralık'ta ödenir). İşe giriş günü maaş günüyse kıst oluşmaz.
+function ucDonem(p, odAy) {
+  if (p && ucKisi(p.id).donem) { const g = ucMaasGun(p.id), gunu = ay => { const son = +addDays(kartAyEkle(ay, 1) + "-01", -1).slice(8); return ay + "-" + String(Math.min(g, son)).padStart(2, "0"); };
+    return { isBas: gunu(kartAyEkle(odAy, -1)), isSon: addDays(gunu(odAy), -1), ozel: true }; }
+  return { isBas: kartAyEkle(odAy, -1) + "-01", isSon: addDays(odAy + "-01", -1), ozel: false };
+}
 function ucKist(p, odAy) {   // { oran, gun }
   if (!p?.giris) return { oran: 1, gun: 30 };
-  const isBas = kartAyEkle(odAy, -1) + "-01", isSon = addDays(odAy + "-01", -1), bas = p.giris > isBas ? p.giris : isBas, son = p.ayrilis && p.ayrilis < isSon ? p.ayrilis : isSon;
+  const { isBas, isSon } = ucDonem(p, odAy), bas = p.giris > isBas ? p.giris : isBas, son = p.ayrilis && p.ayrilis < isSon ? p.ayrilis : isSon;
   if (bas > son) return { oran: 0, gun: 0 };
   if (bas === isBas && son === isSon) return { oran: 1, gun: 30 };
   const gun = Math.round((new Date(son + "T00:00:00") - new Date(bas + "T00:00:00")) / 864e5) + 1;
@@ -23249,6 +23538,20 @@ function ucKist(p, odAy) {   // { oran, gun }
 }
 const ucMaasTam = (A, pid, ay) => +(ucGecerli(A.maas?.[pid], ay)?.tutar || 0);   // tanımdaki aylık maaş
 const ucMaas = (A, pid, ay) => r2k(ucMaasTam(A, pid, ay) * ucKist(ucPersonel(pid), ay).oran);   // o ay ödenecek (kıst uygulanmış) maaş
+/* HAK EDİŞ: personelin bugüne kadar hak ettiği maaş (SGK'sız, maaşı dönem dönem biriken işçiler için; Hesaplar › Personel ödemeleri dökümünde ödenenle karşılaştırılır).
+   Tamamlanan dönemler: bitiş günü bugünden önce olan her dönemin maaşı (geçerlilik tarihli maaş tanımından; giriş / ayrılış kıstı uygulanır).
+   İşleyen dönem: içinde bulunulan dönemin bugüne kadarki günleri ÷ 30 × maaş (bilgi; bakiyeye girmez).
+   Takip başlangıcı (A.kisi[pid].cari = { t: tarih, b: o günkü bakiye }): yazılmışsa yalnız bitişi o tarihten sonra olan dönemler sayılır, bakiye b ile başlar. */
+function ucHakedis(A, p, bugun) {
+  const today = bugun || todayISO(), cari = (A.kisi?.[p.id] || {}).cari || null, D = cari?.t || null, o = { tamam: 0, n: 0, ilk: null, isleyen: null, tanimsiz: 0, devir: +cari?.b || 0, bas: D, L: [] };
+  for (let ay = p.giris.slice(0, 7), i = 0; ay <= kartAyEkle(today.slice(0, 7), 1) && i < 600; ay = kartAyEkle(ay, 1), i++) {
+    const dn = ucDonem(p, ay), ks = ucKist(p, ay); if (!(ks.oran > 0)) continue; if (D && dn.isSon <= D) continue;
+    const tam = ucMaasTam(A, p.id, ay);
+    if (dn.isSon < today) { if (!(tam > 0)) { o.tanimsiz++; continue; } const t = r2k(tam * ks.oran); o.tamam = r2k(o.tamam + t); o.n++; if (!o.ilk) o.ilk = dn.isBas > p.giris ? dn.isBas : p.giris; o.L.push({ ay, bas: dn.isBas, son: dn.isSon, tutar: t, gun: ks.gun, kist: ks.oran < 1 }); }
+    else if (dn.isBas <= today && tam > 0) { const b0 = dn.isBas > p.giris ? dn.isBas : p.giris, s0 = p.ayrilis && p.ayrilis < today ? p.ayrilis : today, gun = Math.max(0, dayDiff(b0, s0) + 1); o.isleyen = { bas: b0, son: dn.isSon, gun, tutar: r2k(tam * Math.min(1, gun / 30)) }; }
+  }
+  return o;
+}
 const ucAyAd = ay => `${ayAdi(+ay.slice(5, 7) - 1)} ${ay.slice(0, 4)}`;
 const ucKat = A => kategori(A.kategori_id) || katBul("Personel Ücretleri") || null;
 // adında geçen kelimelere göre kalem (kullanıcının kategorileri farklı adlandırılmış olabilir)
@@ -23274,10 +23577,14 @@ const ucKiraNet = (SRA, isl, ay) => ucSrToplam(SRA, isl, ay, ad => /kira/.test(a
 const ucSmmOdenen = (SRA, isl, ay) => ucSrToplam(SRA, isl, ay, ad => /muhasebe|musavir/.test(ad));
 const ucKatSgk = A => kategori(A.sgk_kat) || katBul("SGK İşveren Prim") || katAra(/sgk/, /prim/) || null;
 const ucKatMuh = A => kategori(A.muh_kat) || katAra(/muhtasar/) || katBul("Gelir Vergisi") || null;
-// ayın ödeme günü: ayın 1'i, hafta sonu / tatilse sonraki ilk iş günü (arife iş günü sayılır)
-const ucOdemeGunu = ay => kartIsGunu(ay + "-01");
+// kişiye özel ayarlar (ücret ayarı A.kisi[<personel id>]): gun = maaş ödeme günü (ayın kaçı; boş = 1), izinYok = yıllık izin takibi yapılmaz
+const ucKisi = pid => (pid != null && UC.A?.kisi?.[pid]) || {};
+const ucMaasGun = pid => { const g = Math.trunc(+ucKisi(pid).gun || 0); return g >= 1 && g <= 31 ? g : 1; };
+const ucIzinYok = pid => !!ucKisi(pid).izinYok;
+// ayın ödeme günü: kişinin maaş günü (varsayılan ayın 1'i; ay o kadar gün çekmiyorsa ayın son günü), hafta sonu / tatilse sonraki ilk iş günü (arife iş günü sayılır)
+const ucOdemeGunu = (ay, pid) => { const g = ucMaasGun(pid); if (g === 1) return kartIsGunu(ay + "-01"); const son = +addDays(kartAyEkle(ay, 1) + "-01", -1).slice(8); return kartIsGunu(ay + "-" + String(Math.min(g, son)).padStart(2, "0")); };
 // bir sonraki maaş ödemesinin ayı (bu ayın ödeme günü geçtiyse sonraki ay)
-const ucSiradakiAy = () => { const t = todayISO(), ay = t.slice(0, 7); return ucOdemeGunu(ay) >= t ? ay : kartAyEkle(ay, 1); };
+const ucSiradakiAy = pid => { const t = todayISO(), ay = t.slice(0, 7); return ucOdemeGunu(ay, pid) >= t ? ay : kartAyEkle(ay, 1); };
 // nöbet günü türü: dini bayram ve resmi tatiller "tatil" (arife hariç), diğerleri haftanın gününe göre
 const ucNobetTur = g => (g.tatil && !/ar[ie]fe/i.test(g.tatil.ad || "") ? "tatil" : (() => { const d = new Date(g.tarih + "T00:00:00").getDay(); return d === 6 ? "cmt" : d === 0 ? "paz" : "hi"; })());
 const ucCalisiyor = (p, t) => p.giris <= t && (!p.ayrilis || p.ayrilis >= t);
@@ -23289,12 +23596,14 @@ async function ucHedefler(A, P, AV) {
   const temel = p => ({ kisi_id: hesap(A.hesap_id)?.kisi_id ?? null, hesap_id: A.hesap_id || null, isletme_id: p.isletme_id ?? null, kategori_id: kat.id, yon: "Çıkan", para_birimi: "TRY", aciklama1: p.ad });
   // maaş: ödeme ayı M, çalışılan ay M−1
   for (let i = -1; i <= 12; i++) {
-    const ay = kartAyEkle(ay0, i), tarih = ucOdemeGunu(ay); if (tarih < today || tarih > addDays(today, 366)) continue;
+    const ay = kartAyEkle(ay0, i);
     const isAy = kartAyEkle(ay, -1), isBas = isAy + "-01", isSon = addDays(ay + "-01", -1);
     for (const p of P) {
-      if (p.giris > isSon || (p.ayrilis && p.ayrilis < isBas)) continue;
+      const tarih = ucOdemeGunu(ay, p.id); if (tarih < today || tarih > addDays(today, 366)) continue;   // ödeme günü kişiye göre (maaş günü)
+      const dn = ucDonem(p, ay);   // çalışılan dönem: takvim ayı ya da kişinin maaş gününden maaş gününe
+      if (p.giris > dn.isSon || (p.ayrilis && p.ayrilis < dn.isBas)) continue;
       const ks = ucKist(p, ay), tu = r2k(ucMaasTam(A, p.id, ay) * ks.oran); if (!(tu > 0)) continue;
-      H.set(`maas:${p.id}:${ay}`, { ...temel(p), tarih, tutar: tu, kesin: true, aciklama2: T("{ay} maaşı", { ay: ucAyAd(isAy) }) + (ks.oran < 1 ? " · " + T("kıst {g} gün", { g: ks.gun }) : "") });
+      H.set(`maas:${p.id}:${ay}`, { ...temel(p), tarih, tutar: tu, kesin: true, aciklama2: (dn.ozel ? T("{a} – {b} dönemi maaşı", { a: fdateShort(dn.isBas), b: fdateShort(dn.isSon) }) : T("{ay} maaşı", { ay: ucAyAd(isAy) })) + (ks.oran < 1 ? " · " + T("kıst {g} gün", { g: ks.gun }) : "") });
     }
   }
   // SGK primi (çalışılan ayı izleyen ayın son günü) ve muhtasar (izleyen ayın 26'sı): işletme başına toplam
@@ -23337,9 +23646,10 @@ async function ucHedefler(A, P, AV) {
       for (const L of V.L) { const biz = nbBiz(V, L); if (!biz.size) continue; for (const g of nobetGunleri(L, V, from, to)) { const isl = biz.get(g.ecz); if (isl) { const a = gun.get(isl) || [], o = a.find(x => x.tarih === g.tarih); if (o) { o.Ls.push(L); continue; } g.L = L; g.Ls = [L]; a.push(g); gun.set(isl, a); } } }   // aynı işletme iki listede aynı gün: bir kez sayılır (kişi bilgisi her iki listeden okunur)
       const nobetsiz = new Set((A.nobetsiz || []).map(Number));
       for (let i = -1; i <= 12; i++) {
-        const ay = kartAyEkle(ay0, i), tarih = ucOdemeGunu(kartAyEkle(ay, 1)); if (tarih < today || tarih > addDays(today, 400)) continue;
+        const ay = kartAyEkle(ay0, i);
         for (const p of P) {
           if (nobetsiz.has(p.id) || !p.isletme_id) continue;
+          const tarih = ucOdemeGunu(kartAyEkle(ay, 1), p.id); if (tarih < today || tarih > addDays(today, 400)) continue;   // nöbet ücreti kişinin maaş gününde ödenir
           const G = (gun.get(p.isletme_id) || []).filter(g => g.tarih.slice(0, 7) === ay && ucCalisiyor(p, g.tarih)); if (!G.length) continue;
           const c = { hi: 0, cmt: 0, paz: 0, tatil: 0 }; let tu = 0, gece = 0, gelmedi = 0, ozel = 0, eksikSa = 0, fazlaSa = 0;
           for (const g of G) { const k = ucNobetTur(g), u = ucNobetU(A, p.isletme_id, g.tarih.slice(0, 7));
@@ -23429,7 +23739,7 @@ async function ucCiz() {
     const m = ucGecerli(A.maas?.[p.id], ay), ileri = (A.maas?.[p.id] || []).filter(x => x.bas > ay).sort((a, b) => a.bas.localeCompare(b.bas))[0];
     return `<tr data-uc="${p.id}" tabindex="0" title="${esc(T("Maaşı ve geçerlilik tarihlerini düzenle"))}"><td><b>${esc(p.ad)}</b>${p.ayrilis ? ` <span class="badge">${T("ayrıldı")}</span>` : ""}</td><td class="muted">${esc(isletmeAd(p.isletme_id) || "—")}</td>
       <td class="r num"><b>${m ? money(+m.tutar) : `<span class="faint">${T("girilmedi")}</span>`}</b>${m && (m.sgk || m.stopaj) ? `<div class="muted iz-alt">${[m.sgk ? T("SGK {t}", { t: money(+m.sgk) }) : "", m.stopaj ? T("stopaj {t}", { t: money(+m.stopaj) }) : ""].filter(Boolean).join(" · ")}</div>` : ""}${ileri ? `<div class="muted iz-alt">${T("{ay}: {t}", { ay: ucAyAd(ileri.bas), t: money(+ileri.tutar) })}</div>` : ""}</td>
-      <td class="muted">${m ? esc(ucAyAd(m.bas)) : ""}</td>
+      <td class="muted">${m ? esc(ucAyAd(m.bas)) : ""}${ucMaasGun(p.id) !== 1 ? `<div class="iz-alt">${T("maaş günü: ayın {g}'i", { g: ucMaasGun(p.id) })}${ucKisi(p.id).donem ? " · " + T("dönem maaş gününden") : ""}</div>` : ucKisi(p.id).donem ? `<div class="iz-alt">${T("dönem maaş gününden")}</div>` : ""}</td>
       <td class="c"><label class="switch" title="${esc(T("Nöbet ücreti alır"))}"><input type="checkbox" data-ucn="${p.id}" ${nobetsiz.has(p.id) ? "" : "checked"} ${p.isletme_id ? "" : "disabled"}></label></td></tr>`;
   };
   B.innerHTML = `<section class="panel" style="margin-top:16px" id="ucPanel"><div class="panel-h"><h2>${T("Ücretler")}</h2>
@@ -23511,19 +23821,38 @@ async function ucCiz() {
 }
 function ucMaasFormu(p, A) {
   if (!p) return;
-  const L = (A.maas?.[p.id] || []).slice().sort((a, b) => b.bas.localeCompare(a.bas)), ay = ucSiradakiAy(), g = ucGecerli(L, ay);
+  const L = (A.maas?.[p.id] || []).slice().sort((a, b) => b.bas.localeCompare(a.bas)), ay = ucSiradakiAy(p.id), g = ucGecerli(L, ay), ks = A.kisi?.[p.id] || {};
   const d = openDrawer(T("{ad} · maaş", { ad: p.ad }), `
     <div class="frow"><label class="f">${T("Aylık maaş (ödenen)")}<input class="i amount" id="umT" inputmode="decimal" value="${g ? esc(fmtInput(+g.tutar)) : ""}"></label>
       <label class="f">${T("Geçerlilik (ödeme ayı)")}<input class="i" type="month" id="umB" value="${esc(ay)}"></label></div>
     <div class="frow"><label class="f">${T("Aylık SGK primi (işçi + işveren)")}<input class="i amount" id="umS" inputmode="decimal" value="${g?.sgk ? esc(fmtInput(+g.sgk)) : ""}" placeholder="${esc(T("isteğe bağlı"))}"></label>
       <label class="f">${T("Aylık stopaj (gelir vergisi + damga)")}<input class="i amount" id="umV2" inputmode="decimal" value="${g?.stopaj ? esc(fmtInput(+g.stopaj)) : ""}" placeholder="${esc(T("isteğe bağlı"))}"></label></div>
-    <div class="hint yrd">${T("Bu aydan itibaren ödenecek maaşlar bu tutarla yazılır. Önceki aylar ve ödenmiş kalemler değişmez. {ay} ödemesi {t} tarihinde.", { ay: ucAyAd(ay), t: fdate(ucOdemeGunu(ay)) })}
+    <div class="hint yrd">${T("Bu aydan itibaren ödenecek maaşlar bu tutarla yazılır. Önceki aylar ve ödenmiş kalemler değişmez. {ay} ödemesi {t} tarihinde.", { ay: ucAyAd(ay), t: fdate(ucOdemeGunu(ay, p.id)) })}
       ${T("SGK primi çalışılan ayı izleyen ayın son günü, stopaj muhtasarla izleyen ayın 26'sında (tatilse sonraki iş günü) işletme toplamı olarak yazılır.")}</div>
+    <div class="frow" style="margin-top:10px;align-items:end"><label class="f">${T("Maaş ödeme günü (ayın kaçı)")}<input class="i" id="umG" inputmode="numeric" style="max-width:110px" value="${ks.gun ? esc(String(ks.gun)) : ""}" placeholder="1"></label>
+      <label class="switch" style="margin-bottom:8px"><input type="checkbox" id="umIz" ${ks.izinYok ? "checked" : ""}> ${T("Yıllık izin takibi yapılmaz")}</label></div>
+    <div class="frow" style="align-items:end"><label class="f">${T("Hak ediş takibi başlangıcı")}<input class="i" type="date" id="umCt" value="${esc(ks.cari?.t || "")}"></label>
+      <label class="f">${T("O günkü bakiye (alacağı +, borcu −)")}<input class="i amount" id="umCb" inputmode="decimal" value="${ks.cari?.b ? esc(fmtInput(+ks.cari.b)) : ""}" placeholder="0,00"></label></div>
+    <div class="hint yrd">${T("İsteğe bağlı; SGK'sız, maaşı biriken işçiler için. Boşsa hak ediş işe girişten hesaplanır (geçmiş maaşları geçerlilik ayıyla girmeniz gerekir). Bir tarih yazarsanız yalnız o günden sonra biten dönemler ve o günden sonraki ödemeler sayılır; o gün personele borcunuz varsa artı, fazla ödemişseniz eksi yazın. Sonuç Hesaplar › Personel ödemeleri dökümünde görünür.")}</div>
+    <label class="switch"><input type="checkbox" id="umDn" ${ks.donem ? "checked" : ""}> ${T("Maaş dönemi maaş gününden başlar (takvim ayı değil)")}</label>
+    <div class="hint yrd">${T("İşaretliyse her maaş günü, bir önceki maaş gününden o güne kadarki dönemin tam maaşı ödenir. Örnek: 16 Kasım'da işe giren ve maaş günü 16 olan kişiye 16 Aralık'ta tam maaş yazılır, kıst hesaplanmaz. Maaş gününü işe giriş gününe eşit yazın (işe giriş: {t}).", { t: fdate(p.giris) })}</div>
+    <div class="hint yrd">${T("Maaş günü boşsa ayın 1'i. Maaş (ve varsa nöbet ücreti) nakit akışa bu güne yazılır; hafta sonu ya da tatile denk gelirse sonraki ilk iş gününe. İzin takibi kapalı personel yıllık izin tablosunda görünmez.")}</div>
     ${L.length ? `<div class="tw" style="margin-top:12px"><table class="t"><thead><tr><th>${T("Geçerlilik")}</th><th class="r">${T("Maaş")}</th><th class="r">${T("SGK")}</th><th class="r">${T("Stopaj")}</th><th></th></tr></thead>
       <tbody>${L.map(x => `<tr><td>${esc(ucAyAd(x.bas))}${x === g ? ` <span class="badge pos">${T("geçerli")}</span>` : x.bas > ay ? ` <span class="badge acc">${T("ileride")}</span>` : ""}</td><td class="r num">${money(+x.tutar)}</td><td class="r num muted">${x.sgk ? money(+x.sgk) : "—"}</td><td class="r num muted">${x.stopaj ? money(+x.stopaj) : "—"}</td><td class="r"><button class="btn sm ghost" data-ums="${esc(x.bas)}" title="${esc(T("Sil"))}">×</button></td></tr>`).join("")}</tbody></table></div>` : ""}`,
     `<button class="btn" id="umV">${T("Vazgeç")}</button><button class="btn primary" id="umK">${T("Kaydet")}</button>`);
   const tI = $("#umT", d); for (const x of [tI, $("#umS", d), $("#umV2", d)]) { binCanli(x); selectOnFocus(x); }
-  const kaydet = async maasL => { try { await ucKaydet({ ...A, maas: { ...(A.maas || {}), [p.id]: maasL } }); toast(T("Kaydedildi")); closeDrawer(); await ucretSirala(false); ucCiz(); } catch (e) { toast(errMsg(e), true); } };
+  // maaş günü değişince "geçerlilik (ödeme ayı)" da yeni güne göre önerilir (kullanıcı ayı elle seçmediyse): örn. ayın 5'i henüz gelmediyse bu ayın ödemesi de bu maaşla yazılır
+  { const bI = $("#umB", d), gI = $("#umG", d); let elle = false; bI.addEventListener("input", () => { elle = true; });
+    gI.addEventListener("input", () => { gI.classList.remove("bad"); if (elle || g) return; const gn = Math.trunc(+gI.value.trim() || 1); if (!(gn >= 1 && gn <= 31)) return;
+      const t = todayISO(), buAy = t.slice(0, 7), son = +addDays(kartAyEkle(buAy, 1) + "-01", -1).slice(8), gun = gn === 1 ? kartIsGunu(buAy + "-01") : kartIsGunu(buAy + "-" + String(Math.min(gn, son)).padStart(2, "0"));
+      bI.value = gun >= t ? buAy : kartAyEkle(buAy, 1); });
+    // "dönem maaş gününden başlar" işaretlenince maaş günü boşsa işe giriş günü yazılır
+    $("#umDn", d).addEventListener("change", e => { if (e.target.checked && !gI.value.trim() && p.giris) { gI.value = String(+p.giris.slice(8)); gI.dispatchEvent(new Event("input", { bubbles: true })); } }); }
+  // kişiye özel ayarlar (maaş günü, izin takibi) her kayıtta birlikte yazılır; ikisi de boşsa kişi kaydı tutulmaz
+  const kisiOku = () => { const gv = $("#umG", d).value.trim(), gn = gv ? Math.trunc(+gv) : null; if (gv && !(gn >= 1 && gn <= 31)) { $("#umG", d).classList.add("bad"); return undefined; }
+    const o = { ...(gn && gn !== 1 ? { gun: gn } : {}), ...($("#umIz", d).checked ? { izinYok: true } : {}), ...($("#umDn", d).checked ? { donem: true } : {}), ...($("#umCt", d).value ? { cari: { t: $("#umCt", d).value, b: r2k(evalAmount($("#umCb", d).value) || 0) } } : {}) }, K = { ...(A.kisi || {}) }; if (Object.keys(o).length) K[p.id] = o; else delete K[p.id]; return K; };
+  const kaydet = async maasL => { const kisi = kisiOku(); if (kisi === undefined) return toast(T("Maaş günü 1 ile 31 arasında olmalı."), true);
+    try { await ucKaydet({ ...A, kisi, maas: { ...(A.maas || {}), [p.id]: maasL } }); toast(T("Kaydedildi")); closeDrawer(); await ucretSirala(false); if (typeof izCiz === "function") izCiz(); else ucCiz(); } catch (e) { toast(errMsg(e), true); } };
   $("#umV", d).onclick = closeDrawer;
   $("#umK", d).onclick = () => {
     const v = evalAmount(tI.value), bas = $("#umB", d).value;
@@ -23626,20 +23955,20 @@ const avKaydet = async AV => { const son = await ayarBirlesikYaz("avans", AV, { 
 const avOdendi = (AV, pid, ay) => !!AV.o?.[`${pid}|${ay}`];
 const avNobet = (AV, pid, ay) => +AV.nb?.[`${pid}|${ay}`] || 0;   // o ödeme günü ödenecek nöbet ücreti (brüt)
 // avansın ilk kesinti ayı: verildiği günden sonraki ilk maaş ödemesinin ayı
-const avIlkAy = tarih => { let ay = tarih.slice(0, 7); if (ucOdemeGunu(ay) <= tarih) ay = kartAyEkle(ay, 1); return ay; };
+const avIlkAy = (tarih, pid) => { let ay = tarih.slice(0, 7); if (ucOdemeGunu(ay, pid) <= tarih) ay = kartAyEkle(ay, 1); return ay; };   // ödeme günü kişinin maaş gününe göre
 /* Bir personelin avans planı. Kesinleşmiş aylar k; maaşı ödenip nöbeti bekleyen aylar km + nöbetten planlanan; sıradaki maaştan itibaren plan.
    Dönen: { aylar: [{ ay, kes, km, gercek, odendi, kesilen, kalan }], verilen, kesilen, kalan } */
 const avOncelik = a => (a.sekil === "aylik" ? 2 : a.sekil === "taksit" ? 1 : 0);
 function avPlan(AV, A, pid, ufukAy) {
   const L = AV.L.filter(a => +a.pid === +pid && +a.tutar > 0).sort((a, b) => a.tarih.localeCompare(b.tarih) || String(a.id).localeCompare(String(b.id)));
   if (!L.length) return null;
-  const rem = new Map(L.map(a => [a.id, +a.tutar])), sira = ucSiradakiAy(), kAy = Object.keys({ ...AV.k, ...(AV.km || {}) }).filter(k => k.startsWith(pid + "|")).map(k => k.split("|")[1]);
-  let ay = L.reduce((m, a) => (a.bas < m ? a.bas : m), L[0].bas || avIlkAy(L[0].tarih));
+  const rem = new Map(L.map(a => [a.id, +a.tutar])), sira = ucSiradakiAy(pid), kAy = Object.keys({ ...AV.k, ...(AV.km || {}) }).filter(k => k.startsWith(pid + "|")).map(k => k.split("|")[1]);
+  let ay = L.reduce((m, a) => (a.bas < m ? a.bas : m), L[0].bas || avIlkAy(L[0].tarih, pid));
   const sonK = kAy.sort().pop() || "", son = ufukAy || kartAyEkle(sira, 24), aylar = [];
   const kural = akt => akt.reduce((s, a) => { const r = rem.get(a.id); return s + (a.sekil === "aylik" ? Math.min(+a.aylik || r, r) : a.sekil === "taksit" ? Math.min(r2k(+a.tutar / Math.max(1, +a.taksit || 1)), r) : r); }, 0);
   for (let i = 0; i < 240 && ay <= son; i++, ay = kartAyEkle(ay, 1)) {
-    const akt = L.filter(a => (a.bas || avIlkAy(a.tarih)) <= ay && rem.get(a.id) > 0.004), acik = akt.reduce((s, a) => s + rem.get(a.id), 0);
-    if (!akt.length && ay > sonK) { if (L.every(a => rem.get(a.id) <= 0.004) && L.every(a => (a.bas || avIlkAy(a.tarih)) <= ay)) break; continue; }
+    const akt = L.filter(a => (a.bas || avIlkAy(a.tarih, pid)) <= ay && rem.get(a.id) > 0.004), acik = akt.reduce((s, a) => s + rem.get(a.id), 0);
+    if (!akt.length && ay > sonK) { if (L.every(a => rem.get(a.id) <= 0.004) && L.every(a => (a.bas || avIlkAy(a.tarih, pid)) <= ay)) break; continue; }
     const key = `${pid}|${ay}`; let kes = 0, gercek = false, km = null, odendi = false, kesilen = 0;
     if (key in AV.k) { kes = Math.min(Math.max(0, +AV.k[key] || 0), acik); gercek = true; odendi = ay < sira || avOdendi(AV, pid, ay); kesilen = odendi ? kes : 0; }
     else if (AV.km && key in AV.km) {
@@ -23678,7 +24007,7 @@ async function avGercekleri(AV, A, plan) {
   for (const r of plan) {
     const m = /^maas:(\d+):(\d{4}-\d{2})$/.exec(r.kaynak || ""); if (!m || !r.odendi) continue;
     const [, pid, ay] = m, key = `${pid}|${ay}`, isAy = kartAyEkle(ay, -1);
-    if (!AV.L.some(a => +a.pid === +pid && (a.bas || avIlkAy(a.tarih)) <= ay)) continue;
+    if (!AV.L.some(a => +a.pid === +pid && (a.bas || avIlkAy(a.tarih, +pid)) <= ay)) continue;
     const maas = ucMaas(A, +pid, ay); if (!(maas > 0)) continue;
     const rn = plan.find(y => y.kaynak === `nobetucret:${pid}:${isAy}`);
     // kesinleşmiş ay sonradan bekleyen bir nöbet kalemi bulursa (örn. silinip geri getirildi) yeniden açılır
@@ -23779,7 +24108,7 @@ function avHesapDag(AV, o) {
   for (const x of o.pl.aylar) { if (!x.odendi || !(x.kesilen > 0.004)) continue;
     const key = pid + "|" + x.ay, kayit = AV.kh?.[key], dag = {};
     // o aya kadar verilmiş avansların hesaplarında kalan
-    const acik = new Map(); for (const a of o.pl.L) if ((a.bas || avIlkAy(a.tarih)) <= x.ay) { const k = avHesapK(a); acik.set(k, (acik.get(k) || 0) + (+a.tutar || 0)); }
+    const acik = new Map(); for (const a of o.pl.L) if ((a.bas || avIlkAy(a.tarih, o.p.id)) <= x.ay) { const k = avHesapK(a); acik.set(k, (acik.get(k) || 0) + (+a.tutar || 0)); }
     for (const [k, v] of acik) acik.set(k, r2k(v - H.get(k).kes));
     if (kayit && typeof kayit === "object") { for (const [k, v] of Object.entries(kayit)) if (+v > 0.004) dag[k] = r2k(+v); }
     else { oneri = true; const od = new Map(); for (const y of AVOD.get(key) || []) if (y.hesap_id) od.set(String(y.hesap_id), (od.get(String(y.hesap_id)) || 0) + y.tutar);
@@ -23830,7 +24159,7 @@ function avDetay(o, A) {
     <div>${avHesapTablo(o)}<div class="bl-bas">${T("Maaşlardan kesinti")}</div>
       <div class="tw"><table class="t"><thead><tr><th>${T("Maaş ödemesi")}</th><th class="r">${T("Maaş")}</th>${o.pl.aylar.some(x => avNobet(AVG, o.p.id, x.ay)) ? `<th class="r">${T("Nöbet")}</th>` : ""}<th class="r">${T("Kesinti")}</th><th class="r">${T("Ödenecek")}</th><th class="r">${T("Kalan avans")}</th><th></th></tr></thead><tbody>
       ${o.pl.aylar.map(x => { const nbVar = o.pl.aylar.some(y => avNobet(AVG, o.p.id, y.ay)), n = avNobet(AVG, o.p.id, x.ay), m = ucMaas(A, o.p.id, x.ay) + n, gec = x.odendi;
-        return `<tr class="${gec ? "av-gec" : ""}"><td class="num">${esc(ucAyAd(x.ay))} <span class="muted">${fdate(ucOdemeGunu(x.ay))}</span></td><td class="r num muted">${m - n ? money(m - n) : "—"}</td>${nbVar ? `<td class="r num muted">${n ? money(n) : "·"}</td>` : ""}
+        return `<tr class="${gec ? "av-gec" : ""}"><td class="num">${esc(ucAyAd(x.ay))} <span class="muted">${fdate(ucOdemeGunu(x.ay, o.p.id))}</span></td><td class="r num muted">${m - n ? money(m - n) : "—"}</td>${nbVar ? `<td class="r num muted">${n ? money(n) : "·"}</td>` : ""}
           <td class="r num"><b>${money(x.kes)}</b>${x.gercek && !gec ? ` <span class="badge">${T("elle")}</span>` : ""}</td><td class="r num">${m ? money(m - x.kes) : ""}</td><td class="r num">${money(x.kalan)}</td>
           <td>${gec ? `<span class="badge">${T("ödendi")}</span>${x.kesilen > 0.004 ? ` <button class="btn sm ghost" data-avkh="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Bu kesinti hangi hesaptan yapıldı"))}">${icon("kalem")}</button>` : ""}` : x.km != null ? `<span class="badge" title="${esc(T("Maaştan {k} kesildi; kalanı nöbet ücreti ödenince kesinleşir", { k: money(x.km) }))}">${T("nöbet bekliyor")}</span> <button class="btn sm ghost" data-avkes="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Nöbet ücretinden kesilecek tutarı değiştir"))}">${icon("kalem")}</button>` : `<button class="btn sm ghost" data-avkes="${o.p.id}" data-ay="${x.ay}" title="${esc(T("Bu ayın kesintisini değiştir"))}">${icon("kalem")}</button>`}</td></tr>`; }).join("")
         || `<tr><td colspan="6"><div class="empty">${T("Kesinti yok.")}</div></td></tr>`}</tbody></table></div>
@@ -23863,8 +24192,8 @@ function avFormu(a0, AV, A, pid0, hrk) {
     ${!kat ? `<div class="note warn" style="margin-top:10px"><span>${T("Ücretler bölümünde nakit akış kalemi (kategori) seçilmemiş; avans hareketi kategorisiz yazılır.")}</span></div>` : ""}`,
     `${a0 ? `<button class="btn danger" id="avSil">${T("Sil")}</button>` : ""}<button class="btn" id="avV">${T("Vazgeç")}</button><button class="btn primary" id="avK">${T("Kaydet")}</button>`);
   binCanli($("#avTu", d)); binCanli($("#avA", d)); selectOnFocus($("#avTu", d));
-  const ilkAylar = () => { const t = $("#avT", d).value || todayISO(), i0 = avIlkAy(t); return Array.from({ length: 13 }, (_, i) => kartAyEkle(i0, i)); };
-  const basCiz = () => { const L = ilkAylar(), cur = a.bas && L.includes(a.bas) ? a.bas : L[0]; $("#avB", d).innerHTML = L.map(x => `<option value="${x}" ${x === cur ? "selected" : ""}>${esc(T("{ay} maaşı", { ay: ucAyAd(x) }))} · ${fdate(ucOdemeGunu(x))}</option>`).join(""); };
+  const avPid = () => +$("#avP", d)?.value || +a.pid || null, ilkAylar = () => { const t = $("#avT", d).value || todayISO(), i0 = avIlkAy(t, avPid()); return Array.from({ length: 13 }, (_, i) => kartAyEkle(i0, i)); };
+  const basCiz = () => { const L = ilkAylar(), cur = a.bas && L.includes(a.bas) ? a.bas : L[0]; $("#avB", d).innerHTML = L.map(x => `<option value="${x}" ${x === cur ? "selected" : ""}>${esc(T("{ay} maaşı", { ay: ucAyAd(x) }))} · ${fdate(ucOdemeGunu(x, avPid()))}</option>`).join(""); };
   const goster = () => {
     $("#avAW", d).hidden = a.sekil !== "aylik"; $("#avNW", d).hidden = a.sekil !== "taksit"; { const dv = $("#avD", d).checked, e0 = $("#avH option[value='']", d); $("#avHL", d).textContent = dv ? T("Hangi hesaptan verilmişti (kesinti hesabı için)") : T("Verildiği hesap"); if (e0) e0.textContent = dv ? T("Seçilmedi") : T("Hesap seçin…"); }
     $$("[data-avs]", d).forEach(b => b.setAttribute("aria-pressed", b.dataset.avs === a.sekil));
@@ -23882,6 +24211,7 @@ function avFormu(a0, AV, A, pid0, hrk) {
   $$("[data-avs]", d).forEach(b => b.onclick = () => { a.sekil = b.dataset.avs; goster(); });
   $("#avT", d).onchange = () => { a.bas = null; basCiz(); goster(); };
   ["avTu", "avA", "avN"].forEach(id => $("#" + id, d).addEventListener("input", goster));
+  $("#avP", d).addEventListener("change", basCiz);   // maaş günü kişiye göre: ilk kesinti ayı listesi yenilenir
   ["avP", "avB", "avD"].forEach(id => $("#" + id, d).addEventListener("change", goster));
   $("#avV", d).onclick = closeDrawer;
   $("#avSil", d)?.addEventListener("click", async () => {
@@ -24172,6 +24502,23 @@ function arYenidenCiz(B) {
     const alan = () => Array.from(B.querySelectorAll("input,select,textarea,button")), i = alan().indexOf(document.activeElement);
     arCiz(); if (i >= 0) { const el = alan()[i]; el?.focus(); if (el?.select && el.type !== "date") el.select(); }
   }, 0);
+}
+
+/* Ortalama vade hesabı ayrı pencerede (Depolar › Kart çekim planı'ndan açılır). Hesaplama araçları'ndaki aracın aynısıdır:
+   listeler ortak, yazılanlar orada da görünür. Pencere açıkken AR.tab "vade" tutulur, kapanınca eski sekmeye dönülür. */
+async function arVadePencere() {
+  if ($(".ar-pencere")) return;
+  let kayitli = null; try { kayitli = await S.api.ayar("arac_vade"); } catch (e) { return toast(errMsg(e), true); }
+  if (!AR.V) AR.V = {}; AR.V.vade = kayitli ?? AR_VARSAYILAN.vade();
+  const eski = AR.tab; AR.tab = "vade";
+  const sc = document.createElement("div"); sc.className = "ar-pencere-scrim";
+  const w = document.createElement("div"); w.className = "ar-pencere"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", T("Ortalama vade"));
+  w.innerHTML = `<div class="ar-pencere-h"><h2>${T("Ortalama vade")}</h2><span class="muted ar-durum" id="arDurum"></span><button type="button" class="btn ghost sm" id="arPKapat" aria-label="${esc(T("Kapat"))}">${icon("x")}</button></div><div id="arBody"></div>`;
+  document.body.append(sc, w);
+  const tus = e => { if (e.key === "Escape" && !$(".modal")) kapat(); };
+  const kapat = () => { document.removeEventListener("keydown", tus); sc.remove(); w.remove(); AR.tab = eski; };
+  sc.onclick = kapat; $("#arPKapat", w).onclick = kapat; document.addEventListener("keydown", tus);
+  arCiz(); $("#vU", w)?.focus();
 }
 
 /* ---- ortalama vade ---- */

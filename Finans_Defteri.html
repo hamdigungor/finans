@@ -2448,6 +2448,17 @@ input.kc-sec{width:16px;height:16px;accent-color:var(--accent);vertical-align:-3
 .hy-krk-l{display:flex;flex-direction:column;gap:2px;margin-top:8px;color:var(--muted);font-size:12.5px;max-height:150px;overflow:auto}
 .hy-krk-b{display:flex;gap:8px;flex:none}
 .ef-neden{width:auto;display:inline-block;padding:3px 24px 3px 8px;font-size:12.5px;height:auto;vertical-align:middle}
+.nk-sv{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;margin-bottom:16px;border-left:3px solid #b7791f;font-size:13.5px}
+.nk-sv-l{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px;max-height:190px;overflow:auto}
+.nk-sv-l label{display:flex;gap:10px;align-items:center}.nk-sv-l label>span:nth-of-type(2){color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nk-sv-b{display:flex;gap:8px;flex:none}
+/* Hayvancılık › Alış ve satış: sayfa aşağı kayınca Yeni kayıt, filtre satırı ve sütun başlıkları ekranın üstünde sabit kalır (geniş ve yeterince yüksek ekranda; dar ekranda tablo yana kayar) */
+@media (min-width:1100px) and (min-height:720px){
+  .hy-ykp{position:sticky;top:0;z-index:6;box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+  #hyListe>.panel-h{position:sticky;top:var(--hy-yk,0px);z-index:5;background:var(--surface);border-radius:var(--r) var(--r) 0 0}
+  .tw.hy-sabit{overflow:visible}
+  .tw.hy-sabit .t thead th{position:sticky;top:calc(var(--hy-yk,0px) + var(--hy-fl,0px));z-index:4;background:var(--surface);box-shadow:0 1px 0 var(--line-strong)}
+}
 
 </style>
 </head>
@@ -8649,6 +8660,25 @@ const EN = {
   "İptal edilen ürün": "Cancelled item",
   "e-fatura {no} {t}, iskonto farkı {f}": "e-invoice {no} {t}, discount difference {f}",
   "Aynı depodan yakın tarihte, tutarı farklı kayıt var. \"Eşleştir\" programdaki tutarı korur, e-fatura tutarını ve farkı açıklamaya yazıp onaylar ve bu eşleşmeyi hatırlar (iptal edilen ürün, iskonto ya da bilinen başka bir fark; nedeni yandaki kutudan seçebilirsiniz). \"Düzelt\" programdaki tutarı e-faturadakiyle değiştirip onaylar (yazım hatası).": "There is a record from the same warehouse on a nearby date with a different amount. \"Match\" keeps the amount in the app, writes the e-invoice amount and the difference to the description, approves it and remembers the match (cancelled item, discount or another known difference; you can choose the reason in the box). \"Fix\" replaces the amount with the e-invoice amount and approves it (typo).",
+  "Vadeyi yazın; ödeme günü (3. iş günü) kendiliğinden hesaplanır.": "Enter the due date; the payment day (3rd business day) is calculated automatically.",
+  "hatırlatma": "reminder",
+  "Senet vadesi {v} · {t} · son ödeme {s}": "Note due {v} · {t} · last payment {s}",
+  "Senet vadesi geldi; son ödeme gününe kadar ödenebilir. Tutar son ödeme günündeki kalemde sayılır.": "The note is due; it can be paid until the last payment day. The amount is counted on the last payment day.",
+  "Senet vadesi": "Note due date",
+  "Son ödeme günü {t}: vadeden itibaren 3. iş günü. Kalem bu güne yazılır; vade gününde hatırlatma görünür.": "Last payment day {t}: 3rd business day from the due date. The item is written on this day; a reminder appears on the due date.",
+  "{n} senet ödemesi vade gününde yazılı.": "{n} note payments are dated on their due date.",
+  "Senetler vadeden itibaren 3. iş gününe kadar ödenebilir. İşaretlediklerinizin ödeme günü son ödeme gününe taşınır, vade gününde tutarsız bir hatırlatma görünür. Tutarlar değişmez.": "Notes can be paid until the 3rd business day from the due date. The ones you tick move to the last payment day and a reminder without amount appears on the due date. Amounts do not change.",
+  "Seçilenleri son ödeme gününe taşı": "Move selected to last payment day",
+  "Olduğu gibi kalsın": "Leave as is",
+  "Taşınacak senet seçin.": "Select notes to move.",
+  "{n} senet son ödeme gününe taşındı": "{n} notes moved to the last payment day",
+  "Hesaba işle seçilmedi. Bu {i} hiçbir hesaba işlenmeden kaydedilsin mi?": "No account selected. Save this {i} without posting it to any account?",
+  "Kayıt cari bakiyesinden düşer, ama hesap bakiyelerinde ve Hareketler'de görünmez.": "The record reduces the party balance but does not appear in account balances or Transactions.",
+  "Hesaba işlemeden kaydet": "Save without posting",
+  "Vade girilmedi. Bu {b} nakit akışta ve çek / senet listesinde görünmeyecek, ciro da edilemeyecek. Yine de kaydedilsin mi?": "No due date entered. This {b} will not appear in cash flow or in the cheque / note list and cannot be endorsed. Save anyway?",
+  "çek": "cheque",
+  "senet": "note",
+  "Vadesiz kaydet": "Save without due date",
 };
 
 /* =====================================================================
@@ -14666,7 +14696,8 @@ function kcCekimYazdirFormu(cekimler, borclar, ecz, yenile) {
   // depo + eczane + tür + gün başına toplam; makbuz: hepsi var / hiçbiri / kısmen
   const veri = () => { const b0 = g("kyB").value || "0000", s0 = g("kyS").value || "9999", e = g("kyE").value === "" ? null : +g("kyE").value, M = new Map();
     for (const c of cekimler) { if (!c.id || c.tarih < b0 || c.tarih > s0 || (g("kyC").checked && !c.cekildi)) continue; const b = borclar.find(x => x.id == c.borc_id); if (!b || (e != null && b.isletme_id != e)) continue;
-      const k = [b.isletme_id, c.tarih, b.depo_id, b.tur].join("|"), o = M.get(k) || { isl: b.isletme_id, tarih: c.tarih, depo: kcDepoAd(b.depo_id), tur: b.tur, t: 0, n: 0, mk: 0, mkT: 0, C: [] };
+      const tur = b.tur === "Vadeli fatura" ? "Açık hesap" : b.tur;   // vadeli fatura da açık hesap ödemesidir; dökümde ayrı tür olarak yazılmaz (aynı gün ve depodaki açık hesapla tek satırda toplanır)
+      const k = [b.isletme_id, c.tarih, b.depo_id, tur].join("|"), o = M.get(k) || { isl: b.isletme_id, tarih: c.tarih, depo: kcDepoAd(b.depo_id), tur, t: 0, n: 0, mk: 0, mkT: 0, C: [] };
       o.t += +c.tutar; o.n++; if (c.makbuz) { o.mk++; o.mkT += +c.tutar; } o.C.push(c); M.set(k, o); }
     let L = [...M.values()]; if (mod === "yok") L = L.filter(o => o.mk < o.n);
     return L.sort((a, b) => kcEcz(a.isl).localeCompare(kcEcz(b.isl), "tr") || a.tarih.localeCompare(b.tarih) || a.depo.localeCompare(b.depo, "tr")); };
@@ -16700,7 +16731,29 @@ async function nakitConf(force) {
 }
 async function nakitVeri(pre = {}) {
   const [conf, rows, bak, bel, yoz] = await Promise.all([nakitConf(), pre.rows || S.api.nakitBekleyen(), pre.bak || S.api.bakiyeler(), pre.bel || S.api.depoBelgeler().catch(() => []), pre.yoz !== undefined ? pre.yoz : S.api.yatirimOzet().catch(() => null)]);
+  await kartTatilYukle().catch(() => {});   // senet son ödeme günü iş günü hesabı için
+  NK_VADE = S.api.mode !== "live" || rows.some(r => "vade" in r);
   return { conf, rows, bak, bel, yoz, kur: await nkKurlar(rows) };
+}
+/* ---------- senet: vadeden itibaren 3 iş günü içinde ödenir ----------
+   Vade günü iş günüyse 1. gün sayılır, değilse 1. gün sonraki ilk iş günüdür; son ödeme 3. iş günüdür (11.12 Cuma → 15.12 Salı; 20.12 Pazar → 23.12 Çarşamba).
+   Asıl kalem (tutarıyla) son ödeme gününde durur; vade gününde tutarsız bir hatırlatma satırı görünür, vade geçince her gün bugüne taşınır,
+   son ödeme günü kalkar. Çekler ve alınan senetler vade gününde kalır.
+   - depolara verilen senetler: nakitDepoKalemleri (kayıt değildir, belgelerden üretilir)
+   - elle yazılan ve Hayvancılık'tan gelen kalemler: nakit_akis.vade sütunu (NK_VADE: sütun kurulumda var mı) */
+let NK_VADE = false;
+const senetSonOdeme = v => { let d = kartIsGunu(v); for (let i = 0; i < 2; i++) d = kartIsGunu(addDays(d, 1)); return d; };
+const nkSenetKat = id => /senet/.test(trFold(kategori(id)?.ad || ""));
+function nkSenetHatir(rows, today = todayISO()) {
+  const out = [];
+  for (const r of rows) {
+    if (!r || r.hatir || r.odendi || r.yon !== "Çıkan" || !r.vade || !(r.tarih > r.vade)) continue;
+    const g = r.vade > today ? r.vade : today; if (g >= r.tarih) continue;   // son ödeme günü asıl kalem oradadır
+    out.push({ id: "sh:" + r.id, sanal: "senet", hatir: true, _asil: r, tarih: g, vade: r.vade, isletme_id: r.isletme_id ?? null, isletme: r.isletme || null, kisi_id: r.kisi_id ?? null, kisi: r.kisi || null,
+      kategori_id: r.kategori_id ?? null, kategori: r.kategori || kategori(r.kategori_id)?.ad || "", yon: "Çıkan", tutar: null, net: 0, para_birimi: "TRY", kesin: true, odendi: false,
+      aciklama1: r.aciklama1 || null, aciklama2: T("Senet vadesi {v} · {t} · son ödeme {s}", { v: fdate(r.vade), t: r.tutar != null ? money(+r.tutar) : "—", s: fdate(r.tarih) }) });
+  }
+  return out;
 }
 // döviz plan kalemleri (ör. EUR leasing, USD sigorta primi): ödenene kadar günün piyasa kuruyla (ECB) TL'ye çevrilerek akışa girer.
 // Ödenince hareketin TL tutarı yazılır (gerçekleşti işaretlerken). Kur alınamazsa kalem eskisi gibi yalnız kendi para biriminde kalır.
@@ -16764,13 +16817,14 @@ function nakitDepoKalemleri(bel, conf, sahip, rows = null) {
   const k = rolKategori("depo_odeme");
   // nakit akışa elle yazılmış aynı tutarlı depo ödemesi kalemi varsa o belge ayrıca gösterilmez (bir elle kalem bir belgeyi karşılar)
   const elleL = (rows || []).filter(r => !r.odendi && r.kategori_id == k?.id && !DK_RE.test(r.kaynak || "")), kul = new Set();   // çalışma koşulundan yazılan kalem elle kalem sayılmaz
-  const elle = (b, tu) => { const r = elleL.find(r => !kul.has(r) && r.isletme_id == b.isletme_id && r.tarih === b.vade && Math.abs((+r.tutar || 0) - tu) < 1); if (r) kul.add(r); return !!r; };
+  const elle = (b, tu) => { const r = elleL.find(r => !kul.has(r) && r.isletme_id == b.isletme_id && (r.tarih === b.vade || r.vade === b.vade || (b.belge === "Senet" && r.tarih === senetSonOdeme(b.vade))) && Math.abs((+r.tutar || 0) - tu) < 1); if (r) kul.add(r); return !!r; };
   const out = [];
   for (const b of bel) {
     if (!b.vade) continue; const { top, L, emilen } = nkBelgeAcik(b); if (!(top > 0.005)) continue;
     const dusNot = emilen > 0.005 ? T("fatura mahsubu −{t}", { t: nf2.format(emilen) }) : "";
     const satir = (id, tu, ek0) => { const ek = [ek0, dusNot].filter(Boolean).join(" · "); return satir0(id, tu, ek); };
-    const satir0 = (id, tu, ek) => ({ id, sanal: "depo", tarih: b.vade, isletme_id: b.isletme_id, isletme: b.isletme, kisi_id: sahip?.get(b.isletme_id) ?? null,
+    const od = b.belge === "Senet" ? senetSonOdeme(b.vade) : b.vade;   // senet: son ödeme günü (3. iş günü); çek: vade günü
+    const satir0 = (id, tu, ek) => ({ id, sanal: "depo", tarih: od, ...(od !== b.vade ? { vade: b.vade } : {}), isletme_id: b.isletme_id, isletme: b.isletme, kisi_id: sahip?.get(b.isletme_id) ?? null,
       kategori_id: k?.id ?? null, kategori: k?.ad || "Depo Ödeme", yon: "Çıkan", tutar: tu, net: -tu, para_birimi: "TRY", aciklama1: b.depo, aciklama2: T("{belge} vadesi {t}", { belge: T(b.belge), t: b.vade.split("-").reverse().join("/") }) + (ek ? " · " + ek : ""), kesin: true, odendi: false, depo_id: b.depo_id, belge: b.belge });
     const kok = `d${b.isletme_id}-${b.depo_id}-${b.belge}-${b.vade}`;
     if (elle(b, top)) continue;   // toplamı karşılayan elle kalem
@@ -16812,6 +16866,7 @@ function nakitAcilis(d, kisiId) {
 function nakitProjeksiyon(d, { kisiId = "", tahmin = true, ufuk = 90 } = {}) {
   const today = todayISO(), end = ufuk ? addDays(today, ufuk) : "9999-12-31";
   let items = d.rows.map(r => nkTl(r, d.kur)).filter(r => r.para_birimi === "TRY").concat(nakitDepoKalemleri(d.bel, d.conf, isletmeSahibi(d.rows), d.rows));
+  items = items.concat(nkSenetHatir(items, today));   // senet vadesi hatırlatmaları (tutarsız; bakiyeye girmez)
   if (kisiId) items = items.filter(r => r.kisi_id == kisiId);
   if (!tahmin) items = items.filter(r => r.kesin);
   items.sort(nkSira);
@@ -16825,7 +16880,7 @@ function nakitProjeksiyon(d, { kisiId = "", tahmin = true, ufuk = 90 } = {}) {
     bal += g - c; giren += g; cikan += c; gunler.push({ tarih: t, rows: rs, giren: g, cikan: c, bakiye: bal });
     if (bal < min.bal) min = { bal, tarih: t };
   }
-  return { ac, gecikmis, baslangic, gunler, son: bal, min, giren, cikan, end, items, belirsiz: items.filter(r => r.tutar == null && r.tarih <= end).length };
+  return { ac, gecikmis, baslangic, gunler, son: bal, min, giren, cikan, end, items, belirsiz: items.filter(r => r.tutar == null && !r.hatir && r.tarih <= end).length };
 }
 const nkBakiyeTarihte = (P, t) => { let b = P.baslangic; for (const g of P.gunler) { if (g.tarih > t) break; b = g.bakiye; } return b; };
 
@@ -16860,7 +16915,8 @@ function nkRozetler(r) {
   let s = "";
   if (r.sanal === "depo") s += ` <span class="link-badge" title="${esc(T("Depolar bölümündeki açık çek / senet"))}">${T("Depo")}</span>`;
   if (r.hareket_id) s += ` <span class="link-badge" title="${esc(T("Hesap hareketine bağlı"))}">${T("Hareket")}</span>`;
-  if (r.tutar == null) s += ` <span class="badge warn">${T("tutar belli değil")}</span>`;
+  if (r.hatir) s += ` <span class="badge" title="${esc(T("Senet vadesi geldi; son ödeme gününe kadar ödenebilir. Tutar son ödeme günündeki kalemde sayılır."))}">${T("hatırlatma")}</span>`;
+  else if (r.tutar == null) s += ` <span class="badge warn">${T("tutar belli değil")}</span>`;
   else if (!r.kesin && !r.odendi) s += ` <span class="badge warn">${T("tahmini")}</span>`;
   else if (r.kesin && !r.odendi) s += ` <span class="badge pos" title="${esc(T("Tutar kesinleşti"))}">${T("kesin")}</span>`;
   if (r.seri_id) s += ` <span class="faint" title="${esc(T("Tekrarlı kayıt"))}">↻</span>`;
@@ -16918,13 +16974,25 @@ const nkCols = (...w) => `<colgroup>${w.map(x => `<col${x ? ` style="width:${x}p
 const nkSecToplam = L => secToplam(L.filter(r => r && r.tutar != null).map(r => [+r.net, r.para_birimi]));
 // sec verilirse satır başında işaret kutusu + ✎ düzelt (Plan, Takvim); verilmezse (Özet paneli) satıra tıklamak açar
 function nkBagla(B, list, sec) {
-  const find = id => list.find(r => String(r.id) === String(id)), ac = r => (r.sanal ? nkDepoAc(r) : openNakitEntry({ edit: r._o || r }));
+  // senet hatırlatması (r._asil): açınca / ödeyince asıl kalem (son ödeme günündeki) işlem görür
+  const find = id => { const r = list.find(r => String(r.id) === String(id)); return r?._asil || r; }, ac = r => (r.sanal ? nkDepoAc(r) : openNakitEntry({ edit: r._o || r }));
   if (sec) secimBagla(B, sec.ad, { ac: k => { const r = find(k); if (r) ac(r); }, bar: sec.bar, ozet: keys => nkSecToplam(keys.map(find)), sil: nkTopluSil(k => { const r = find(k); return r?._o || r; }) });
   else $$("[data-nk]", B).forEach(tr => tr.onclick = e => { if (e.target.closest("[data-nkode]")) return; const r = find(tr.dataset.nk); if (r) ac(r); });
   $$("[data-nkode]", B).forEach(b => b.onclick = e => { e.stopPropagation(); const r = find(b.dataset.nkode); if (r) openNakitOde(r); });
 }
 function nkDepoAc() { S.depo.tab = "cari"; store.set("depoTab", "cari"); go("depolar"); }   // çek ve senetler cari durumun yanında
 
+// eski senet kalemlerini son ödeme gününe taşıma uyarısının düğmeleri
+function nkSvBagla(B, aday, conf) {
+  if (!$("#nkSvEvet", B)) return;
+  const sec = () => $$("[data-svid]:checked", B).map(c => +c.dataset.svid), yokYaz = async ids => { NK.conf = { ...(NK.conf || {}), senetYok: [...new Set([...(conf.senetYok || []), ...ids])] }; await S.api.ayarKaydet("nakit_akis", NK.conf); };
+  $("#nkSvEvet", B).onclick = async e => { const ids = sec(); if (!ids.length) return toast(T("Taşınacak senet seçin."), true); e.target.disabled = true;
+    try { for (const r of aday.filter(r => ids.includes(r.id))) await S.api.nakitGuncelle(r.id, { tarih: senetSonOdeme(r.tarih), vade: r.tarih });
+      const kalan = aday.filter(r => !ids.includes(r.id)).map(r => r.id); if (kalan.length) await yokYaz(kalan);   // işaretlenmeyenler bir daha sorulmaz
+      toast(T("{n} senet son ödeme gününe taşındı", { n: ids.length })); } catch (er) { toast(errMsg(er), true); }
+    go("nakit"); };
+  $("#nkSvHayir", B).onclick = async e => { e.target.disabled = true; try { await yokYaz(aday.map(r => r.id)); } catch (er) { toast(errMsg(er), true); } go("nakit"); };
+}
 async function nakitPlan(B) {
   const d = await nakitVeri(), st = S.nakit;
   const P = nakitProjeksiyon(d, { kisiId: st.kisi_id, tahmin: st.tahmin, ufuk: st.ufuk });
@@ -16936,7 +17004,11 @@ async function nakitPlan(B) {
   const bos = !d.rows.length && !P.items.length;
   // üstte iki sütun: solda dört kutu (2 × 2), sağda tahmini bakiye grafiği (yarım genişlik); dar ekranda alt alta
   const grafikGen = (B.clientWidth > 1100 ? (B.clientWidth - 16) / 2 : B.clientWidth) - 26;
-  B.innerHTML = `
+  // eski, elle yazılmış senet ödemeleri: tarihleri vade günü olarak duruyor; kullanıcı onayıyla son ödeme gününe taşınır (vade ayrı yazılır)
+  const svAday = NK_VADE ? d.rows.filter(r => !r.odendi && r.yon === "Çıkan" && !r.vade && !r.kaynak && !r.hareket_id && nkSenetKat(r.kategori_id) && !(d.conf.senetYok || []).includes(r.id) && senetSonOdeme(r.tarih) !== r.tarih) : [];
+  B.innerHTML = `${svAday.length ? `<section class="panel nk-sv"><div><b>${T("{n} senet ödemesi vade gününde yazılı.", { n: svAday.length })}</b> ${T("Senetler vadeden itibaren 3. iş gününe kadar ödenebilir. İşaretlediklerinizin ödeme günü son ödeme gününe taşınır, vade gününde tutarsız bir hatırlatma görünür. Tutarlar değişmez.")}
+      <div class="nk-sv-l">${svAday.map(r => `<label><input type="checkbox" data-svid="${r.id}" checked> <span class="num">${fdate(r.tarih)} → <b>${fdate(senetSonOdeme(r.tarih))}</b></span> <span>${esc([r.aciklama1, r.aciklama2].filter(Boolean).join(" · ").slice(0, 90))}</span> <span class="num">${r.tutar != null ? money(+r.tutar) : ""}</span></label>`).join("")}</div></div>
+      <div class="nk-sv-b"><button class="btn primary" id="nkSvEvet">${T("Seçilenleri son ödeme gününe taşı")}</button><button class="btn" id="nkSvHayir">${T("Olduğu gibi kalsın")}</button></div></section>` : ""}
   <div class="nk-ust${bos ? " nk-ust-bos" : ""}">
   <div class="grid nk-tiles">
     <div class="panel tile click-tile" id="nkAc" title="${esc(T("Başlangıç nakdini ayarla"))}"><span class="eyebrow">${T("Bugünkü nakit")}</span><span class="v">${money(ac.toplam, "TRY", { round: 1 })}</span><span class="s">${esc(acAlt)} · <u>${T("ayarla")}</u></span></div>
@@ -16970,6 +17042,7 @@ async function nakitPlan(B) {
   $("#nkKisi", B).onchange = e => { st.kisi_id = e.target.value; nakitPlan(B); };
   $("#nkTah", B).onchange = e => { st.tahmin = e.target.checked; nakitPlan(B); };
   nkBagla(B, listItems, { ad: "plan", bar: $("#nkSec", B) });
+  nkSvBagla(B, svAday, d.conf);
 }
 
 /* Tahmini bakiye grafiği: basamaklı çizgi, sıfırın altı kırmızı */
@@ -17329,7 +17402,8 @@ async function nakitTakvim(B) {
   const [d, ayRows] = await Promise.all([nakitVeri(), S.api.nakitListe({ from, to, kisi_id: st.kisi_id }, 0, 5000)]);
   const P = nakitProjeksiyon(d, { kisiId: st.kisi_id, tahmin: st.tahmin, ufuk: 0 });
   const depo = nakitDepoKalemleri(d.bel, d.conf, isletmeSahibi(d.rows), d.rows).filter(x => x.tarih >= from && x.tarih <= to && (!st.kisi_id || x.kisi_id == st.kisi_id));
-  const all = ayRows.map(r => nkTl(r, d.kur)).filter(r => r.para_birimi === "TRY" && (st.tahmin || r.kesin || r.odendi)).concat(depo);
+  const all = ayRows.map(r => nkTl(r, d.kur)).filter(r => r.para_birimi === "TRY" && (st.tahmin || r.kesin || r.odendi)).concat(depo)
+    .concat(nkSenetHatir([...d.rows, ...nakitDepoKalemleri(d.bel, d.conf, isletmeSahibi(d.rows), d.rows)]).filter(x => x.tarih >= from && x.tarih <= to && (!st.kisi_id || x.kisi_id == st.kisi_id)));
   const byDay = new Map(); for (const r of all) { if (!byDay.has(r.tarih)) byDay.set(r.tarih, []); byDay.get(r.tarih).push(r); }
   const first = new Date(y, mo - 1, 1), lead = (first.getDay() + 6) % 7, nDays = new Date(y, mo, 0).getDate();
   const cells = []; for (let i = 0; i < lead; i++) cells.push(null); for (let i = 1; i <= nDays; i++) cells.push(isoOf(new Date(y, mo - 1, i))); while (cells.length % 7) cells.push(null);
@@ -17473,10 +17547,11 @@ const nkDurumRozet = r => (r.odendi ? `<span class="badge pos">${r.yon === "Gire
 // Depolardaki açık çek ve senetler veritabanında nakit akış kaydı değildir; plandaki gibi burada da vadelerinde gösterilir
 async function nkSanalKayitlar(f) {
   const k = rolKategori("depo_odeme");
-  const [conf, bel, elle] = await Promise.all([nakitConf(), S.api.depoBelgeler().catch(() => []), k ? S.api.nakitListe({ kategori_id: k.id, durum: "bekleyen" }, 0, 5000).catch(() => []) : []]);
-  if (conf.depo === false || f.hesap_id) return [];   // çek/senet kalemleri bir hesaba bağlı değildir
-  const sahip = f.kisi_id ? isletmeSahibi(await S.api.nakitBekleyen()) : null, today = todayISO(), q = trFold(f.q || "");
-  return nakitDepoKalemleri(bel, conf, sahip, elle).filter(x => (!f.from || x.tarih >= f.from) && (!f.to || x.tarih <= f.to) &&
+  const [conf, bel, elle, bek] = await Promise.all([nakitConf(), S.api.depoBelgeler().catch(() => []), k ? S.api.nakitListe({ kategori_id: k.id, durum: "bekleyen" }, 0, 5000).catch(() => []) : [], S.api.nakitBekleyen().catch(() => []), kartTatilYukle().catch(() => {})]);
+  if (f.hesap_id) return [];   // çek/senet kalemleri bir hesaba bağlı değildir
+  const sahip = f.kisi_id ? isletmeSahibi(bek) : null, today = todayISO(), q = trFold(f.q || "");
+  const depoL = conf.depo === false ? [] : nakitDepoKalemleri(bel, conf, sahip, elle);
+  return [...depoL, ...nkSenetHatir([...bek, ...depoL], today)].filter(x => (!f.from || x.tarih >= f.from) && (!f.to || x.tarih <= f.to) &&
     (!f.isletme_id || (f.isletme_id === "bos" ? !x.isletme_id : x.isletme_id == f.isletme_id)) && (!f.kategori_id || x.kategori_id == f.kategori_id) &&
     (!f.yon || f.yon === "Çıkan") && (!f.kisi_id || x.kisi_id == f.kisi_id) && (!f.durum || f.durum === "bekleyen" || (f.durum === "gecikmis" && x.tarih < today)) &&
     (!q || trFold([x.aciklama1, x.aciklama2, x.kategori, x.isletme].join(" ")).includes(q))).sort((a, b) => a.tarih.localeCompare(b.tarih));
@@ -17677,6 +17752,7 @@ function openNakitEntry(preset = {}) {
     <div class="seg" role="group" aria-label="${esc(T("Kayıt türü"))}" id="nYon">${[["Çıkan", "Ödeme (çıkan)"], ["Giren", "Tahsilat (giren)"]].map(([k, t]) => `<button type="button" data-yon="${k}" aria-pressed="${v.yon === k}">${T(t)}</button>`).join("")}</div>
     <div class="frow"><label class="f">${T("Tarih")}<input class="i" type="date" id="nTarih" value="${v.tarih}"></label>
       <label class="f">${T("Tutar")}<input class="i amount" id="nTutar" inputmode="decimal" placeholder="${esc(T("belli değilse boş"))}" value="${fmtInput(v.tutar)}"></label></div>
+    <div class="frow" id="wSV" hidden><label class="f">${T("Senet vadesi")}<input class="i" type="date" id="nSV" value="${v.vade || ""}"></label><div class="hint" id="nSVH" style="flex:1;align-self:end;margin:0 0 6px"></div></div>
     <div class="frow"><label class="f">${T("Kategori (işlem açıklaması)")}<select class="i" id="nKat"></select></label>
       <label class="f">${T("İşletme")}<select class="i" id="nIsl">${simpleOptions(S.lk.isletmeler.filter(i => i.aktif !== false || i.id == v.isletme_id), v.isletme_id, "—")}</select></label></div>
     <div class="frow"><label class="f">${T("Hesap sahibi")}<select class="i" id="nKisi">${simpleOptions(S.lk.kisiler.filter(k => k.aktif !== false || k.id == v.kisi_id), v.kisi_id, "—")}</select></label>
@@ -17698,7 +17774,12 @@ function openNakitEntry(preset = {}) {
   if (ed?.id) belgeAlani($("#dForm", d), "nakit_akis", ed.id);
   const katDoldur = () => { const giris = v.yon === "Giren"; $("#nKat", d).innerHTML = kategoriOptions(v.kategori_id, ed ? null : giris ? ["Gelir", "Diğer", "Kredi", "Ödeme"] : ["Gider", "Ödeme", "Kredi", "Diğer"]); };
   katDoldur();
-  $$("[data-yon]", d).forEach(b => b.onclick = () => { v.yon = b.dataset.yon; v.kategori_id = g("nKat"); $$("[data-yon]", d).forEach(x => x.setAttribute("aria-pressed", x === b)); katDoldur(); });
+  // senet (ödeme): vade girilir, tarih (son ödeme günü = vadeden itibaren 3. iş günü) kendiliğinden yazılır
+  const svGoster = () => NK_VADE && v.yon === "Çıkan" && nkSenetKat(g("nKat"));
+  const svUpd = yaz => { const ac = svGoster(); $("#wSV", d).hidden = !ac; if (!ac) return; const sv = g("nSV"); if (sv && yaz) { $("#nTarih", d).value = senetSonOdeme(sv); $("#nTarih", d).dispatchEvent(new Event("change")); }
+    $("#nSVH", d).textContent = sv ? T("Son ödeme günü {t}: vadeden itibaren 3. iş günü. Kalem bu güne yazılır; vade gününde hatırlatma görünür.", { t: fdate(senetSonOdeme(sv)) }) : T("Vadeyi yazın; ödeme günü (3. iş günü) kendiliğinden hesaplanır."); };
+  $("#nSV", d).addEventListener("change", () => svUpd(true)); $("#nKat", d).addEventListener("change", () => svUpd(false)); kartTatilYukle().catch(() => {}).then(() => svUpd(false));
+  $$("[data-yon]", d).forEach(b => b.onclick = () => { v.yon = b.dataset.yon; v.kategori_id = g("nKat"); $$("[data-yon]", d).forEach(x => x.setAttribute("aria-pressed", x === b)); katDoldur(); svUpd(false); });
   $("#nHesap", d).onchange = () => { const h = hesap(g("nHesap")); if (h?.kisi_id) $("#nKisi", d).value = h.kisi_id; };
   $("#nHrk", d)?.addEventListener("click", () => { closeDrawer(); openEdit(ed.hareket_id); });
   const tekUpd = () => {
@@ -17719,7 +17800,8 @@ function openNakitEntry(preset = {}) {
     let tutar = isNaN(tu) ? null : tu, yon = v.yon;
     if (tutar != null && tutar < 0) { tutar = -tutar; yon = yon === "Giren" ? "Çıkan" : "Giren"; }
     return { tarih: g("nTarih"), yon, tutar, para_birimi: g("nPb") || "TRY", kategori_id: n(g("nKat")), isletme_id: n(g("nIsl")), kisi_id: n(g("nKisi")), hesap_id: n(g("nHesap")),
-      aciklama1: g("nA1").trim() || null, aciklama2: g("nA2").trim() || null, kesin: $("#nKesin", d).checked };
+      aciklama1: g("nA1").trim() || null, aciklama2: g("nA2").trim() || null, kesin: $("#nKesin", d).checked,
+      ...(NK_VADE ? { vade: svGoster() && g("nSV") && g("nSV") < g("nTarih") ? g("nSV") : null } : {}) };
   };
   let busy = false;
   const save = async andNew => {
@@ -17814,7 +17896,7 @@ async function openNakitOde(r) {
   const tahk = /^(hayvan|hymasraf):/.test(r.kaynak || "") && ["Gelir", "Gider"].includes(kategori(r.kategori_id)?.tur), katR = tahk ? null : r.kategori_id;   // hayvancılıkta gelir / gider alış-satış gününde yazıldı: ödeme hareketi gelir-gider kategorisi almaz (Çek / Senet / Açık hesap gibi kategoriler kalır)
   if (r.sanal === "depo") {
     const od = S.lk.depoIslemleri.find(x => x.belge === r.belge && x.belge_tip === "odeme" && x.odeme === "kredi_karti");
-    return openDepoEntry({ values: { isletme_id: r.isletme_id, depo_id: r.depo_id, islem_id: od?.id, tutar: r.tutar, vade: r.tarih } });
+    return openDepoEntry({ values: { isletme_id: r.isletme_id, depo_id: r.depo_id, islem_id: od?.id, tutar: r.tutar, vade: r.vade || r.tarih } });
   }
   // hayvancılık alış / satışının kalan (açık hesap) tutarı: tahsilat / ödeme Hayvancılık'tan girilir; buradan hareket oluşturulursa
   // gelir (ya da gider) ikinci kez yazılırdı. Tahsilat girilince bu kalem kendiliğinden küçülür ya da kapanır.
@@ -21020,6 +21102,7 @@ function kmTasimaFormu(L, sonra) {
      hedef      Map(anahtar → kalem)            plan    bu kaynağın kategorilerinden okunmuş mevcut kalemler
      bizim      anahtar → bu kaynağın mı         alanlar karşılaştırılan alanlar ("tutar" ayrıca, sayı olarak)
      kosullu    yalnız hedefte doluysa karşılaştırılan alanlar (ör. hesap seçilmemişse elle seçilen hesap korunur)
+     tutarIzle  anahtar → elle değiştirilmiş kalemde de tutar kaynağı izlesin mi (tarih korunur; kalan bitince kalem silinir)
      silKosul   r → silinebilir mi (ek koşul)    benimse (anahtar, kalem) → elle girilmiş benzer kalemi sahiplendi mi (true / false)
    • Kısmi ödeme: plandan kısmi ödenen parça "<anahtar>#k<no>" kaynağıyla ödenmiş kalem olarak durur; hedef tutardan bu parçalar düşülür
      (kalan kalem yeniden tam tutara dönmesin). Parçalar hedefi karşılıyorsa kalan kalem silinir, yenisi yazılmaz. Bu düzenden önce yapılmış
@@ -21029,7 +21112,7 @@ function kmTasimaFormu(L, sonra) {
    Dönen: değişen kalem sayısı.
    ===================================================================== */
 const NK_ESIT_ALAN = ["tarih", "yon", "para_birimi", "kategori_id", "isletme_id", "kisi_id", "hesap_id", "aciklama1", "aciklama2", "kesin"];
-async function nkEsitle({ hedef, plan, bizim, alanlar = NK_ESIT_ALAN, kosullu = [], silKosul = () => true, benimse = null }) {
+async function nkEsitle({ hedef, plan, bizim, alanlar = NK_ESIT_ALAN, kosullu = [], silKosul = () => true, benimse = null, tutarIzle = () => false }) {
   const atla = await nakitAtla(), mevcut = new Map(), fazla = [], gor = new Set();
   for (const r of plan) {
     if (gor.has(r.id) || !r.kaynak || !bizim(r.kaynak)) continue; gor.add(r.id);
@@ -21059,7 +21142,10 @@ async function nkEsitle({ hedef, plan, bizim, alanlar = NK_ESIT_ALAN, kosullu = 
     if (!x) { if (tamam) continue; if (benimse && (await benimse(key, h))) { n++; continue; } yeni.push({ odendi: false, ...h, kaynak: key }); continue; }
     mevcut.delete(key);
     if (tamam && !x.odendi && !x.hareket_id && !x.elle_zaman) { bitti.push(x.id); continue; }   // elle belirlenmiş kalan (kısmi ödemeden) silinmez
-    if (x.odendi || x.hareket_id || x.elle_zaman) continue;
+    if (x.odendi || x.hareket_id) continue;
+    // elle değiştirilmiş kalem: dokunulmaz. İstisna (tutarIzle): tutarı kaynaktaki kalandan gelen kalemlerde (ör. hayvancılık satışının kalanı)
+    // kullanıcının değiştirdiği tarih korunur ama tutar kaynağı izlemeye devam eder; yoksa tarihi ertelenen kalem eski tutarda kalırdı.
+    if (x.elle_zaman) { if (tutarIzle(key) && "tutar" in h && h.tutar != null && Math.abs((+x.tutar || 0) - (+h.tutar || 0)) >= 0.005) { await S.api.nakitGuncelle(x.id, { tutar: h.tutar }); n++; } continue; }
     const p = {};
     for (const k of alanlar) if (k in h && fark(x[k], h[k], k)) p[k] = h[k];
     for (const k of kosullu) if (h[k] != null && h[k] !== "" && fark(x[k], h[k], k)) p[k] = h[k];
@@ -21067,7 +21153,7 @@ async function nkEsitle({ hedef, plan, bizim, alanlar = NK_ESIT_ALAN, kosullu = 
     if (Object.keys(p).length) { await S.api.nakitGuncelle(x.id, p); n++; }
   }
   if (yeni.length) n += await nkEkleParca(yeni);
-  const sil = [...fazla, ...mevcut.values()].filter(r => !r.odendi && !r.hareket_id && !r.elle_zaman && silKosul(r)).map(r => r.id).concat(bitti);
+  const sil = [...fazla, ...mevcut.values()].filter(r => !r.odendi && !r.hareket_id && (!r.elle_zaman || tutarIzle(r.kaynak)) && silKosul(r)).map(r => r.id).concat(bitti);   // tutarIzle: kalan sıfırlandıysa elle ertelenmiş kalem de kalkar
   if (sil.length) { await S.api.nakitTopluSil(sil); n += sil.length; }
   return n;
 }
@@ -29161,7 +29247,10 @@ function hyFormOku(root, tur, H, eski) {
     x.fiyat = tu; x.parti = t ? t.parti : null; x.no = t ? t.no : null; x.adet = null; x.tartim = null; x.fire = null; x.iskonto = null; x.vade = ["Çek", "Senet"].includes(x.birim) ? g("hfV").value || null : null;
     if (!t && !x._dagit) return { hata: T("Ödemenin bağlanacağı işlemi seçin."), el: g("hfX") };
     const hsSerbest = !!eski && !eski.bagli && eski.birim === x.birim;   // eski hesapsız ödeme: açıklama, tarih, tutar düzeltilebilsin; hesap seçilmezse hesapsız kalır, yeni hareket açılmaz
-    if (HY_HESAPLI.includes(x.birim) && hs && !hs.disabled && !x._hs && !hsSerbest) return { hata: x.birim === "Kredi Kartı" ? T("Kredi kartı ödemesinde kartı seçin (Hesaba işle).") : T("Nakit ve Havale/EFT ödemelerinde hesabı seçin (Hesaba işle)."), el: hs };   // hesapsız nakit Birikmiş net'te hiç görünmezdi
+    // hesap seçilmedi: kredi kartında kart zorunlu; nakit ve Havale/EFT'de kullanıcıya sorulur (hyHesapsizOnay), onaylarsa hesaba işlenmeden kaydedilir
+    let hsSor = false;
+    if (HY_HESAPLI.includes(x.birim) && hs && !hs.disabled && !x._hs && !hsSerbest) { if (x.birim === "Kredi Kartı") return { hata: T("Kredi kartı ödemesinde kartı seçin (Hesaba işle)."), el: hs }; hsSor = true; }
+    x._hsSor = hsSor; x._vdSor = ["Çek", "Senet"].includes(x.birim) && !x.vade;   // vadesiz çek / senet: nakit akışa ve çek listesine girmez, kaydetmeden önce sorulur
     const cr = g("hfCr"); if (cr) { const v = x.birim === "Çek" ? +cr.value || null : null; if (v || cr.dataset.vardi) x.ciro_id = v; }   // ciro edilen alınan çek
   }
   return { x };
@@ -29251,7 +29340,7 @@ function hyHareketCiz(B, H) {
     const d = { tarih: todayISO(), cari: "", parti: "", birim: tic || !t ? sonT?.birim || "Tartım" : sonT?.birim || "Havale/EFT", fire: sonT?.fire ?? 0.05 };
     return { ...d, _hs: tic ? null : d._hs !== undefined ? d._hs : hyHsSon(d.birim) }; };
   B.innerHTML = `
-    <section class="panel"><div class="panel-h"><h2>${T("Yeni kayıt")}</h2><span class="muted">${T("Cari yazınca aşağıdaki liste o carinin kayıtlarına, parti de yazılırsa o partiye süzülür")}</span><span class="sp"></span><button type="button" class="btn sm ghost" id="hyMuh" title="${esc(T("Alış ve satışın yazılacağı işletme ve gelir / gider kalemi"))}">${T("Gelir / gider ayarı")}</button></div>
+    <section class="panel hy-ykp"><div class="panel-h"><h2>${T("Yeni kayıt")}</h2><span class="muted">${T("Cari yazınca aşağıdaki liste o carinin kayıtlarına, parti de yazılırsa o partiye süzülür")}</span><span class="sp"></span><button type="button" class="btn sm ghost" id="hyMuh" title="${esc(T("Alış ve satışın yazılacağı işletme ve gelir / gider kalemi"))}">${T("Gelir / gider ayarı")}</button></div>
       <form class="pn-giris hb-giris" id="hyForm" autocomplete="off" data-oknav></form>
       <div class="hint hb-on" id="hyOn"></div></section>
     <section class="panel" style="margin-top:16px" id="hyListe"></section>`;
@@ -29290,6 +29379,7 @@ function hyHareketCiz(B, H) {
     e.preventDefault();
     if (!tur) { g("hfTur").focus(); return toast(T("İşlemi seçin (alış, satış, ödeme ya da tahsilat)."), true); }
     const { x, hata, el } = hyFormOku(fm, tur, H); if (hata) { el?.focus(); return toast(hata, true); }
+    if (!(await hyHesapsizOnay(x))) { (["Çek", "Senet"].includes(x.birim) ? g("hfV") : g("hfH"))?.focus(); return; }
     const k = await hyYeniKontrol(x, H); if (k.hata || k.iptal) { g(k.el)?.focus(); return k.hata && toast(k.hata, true); }
     try {
       const { _hs, _dagit, ...row } = x;
@@ -29314,6 +29404,21 @@ function hyHareketCiz(B, H) {
   };
 }
 // alış, satış ve ödemeler listesi (süzgeçler, işaretlenenlerin toplamı, ✎ ile düzenleme)
+// nakit / Havale-EFT tahsilat ya da ödemesinde "Hesaba işle" boş bırakıldıysa: onay alınır, onaylanırsa kayıt hesaba işlenmeden yazılır
+async function hyHesapsizOnay(x) {
+  const sor = x._hsSor, vd = x._vdSor; delete x._hsSor; delete x._vdSor;
+  if (vd && !(await confirmBox(T("Vade girilmedi. Bu {b} nakit akışta ve çek / senet listesinde görünmeyecek, ciro da edilemeyecek. Yine de kaydedilsin mi?", { b: T(x.birim === "Çek" ? "çek" : "senet") }), T("Vadesiz kaydet")))) return false;
+  if (!sor) return true;
+  return confirmBox(T("Hesaba işle seçilmedi. Bu {i} hiçbir hesaba işlenmeden kaydedilsin mi?", { i: T(x.islem === "Alacak" ? "tahsilat" : "ödeme") }) + `<br><span class="muted">${T("Kayıt cari bakiyesinden düşer, ama hesap bakiyelerinde ve Hareketler'de görünmez.")}</span>`, T("Hesaba işlemeden kaydet"));
+}
+// sabit üst bölüm (geniş ekran): sayfa kayınca "Yeni kayıt", filtre satırı ve sütun başlıkları üst üste ekranın üstünde kalır.
+// Yükseklikler içeriğe göre değiştiği için ölçülüp CSS değişkenine yazılır (app.css › .hy-ykp / .hy-sabit).
+function hySabitOlc() {
+  const yk = $(".hy-ykp"), fl = $("#hyListe > .panel-h"), kok = $("#hyBody"); if (!yk || !fl || !kok) return;
+  kok.style.setProperty("--hy-yk", yk.offsetHeight + "px"); kok.style.setProperty("--hy-fl", fl.offsetHeight + "px");
+  if (!hySabitOlc.goz && window.ResizeObserver) hySabitOlc.goz = new ResizeObserver(() => hySabitOlc());
+  if (hySabitOlc.goz) { hySabitOlc.goz.disconnect(); hySabitOlc.goz.observe(yk); hySabitOlc.goz.observe(fl); }
+}
 function hyListeCiz(LB, H) {
   const f = HY.f, U = HY.para === "USD", PL = H.PL.map(p => p.parti);
   // "Kalanı olanlar": ödenmemiş / tahsil edilmemiş tutarı kalan alış ve satışlar
@@ -29343,7 +29448,7 @@ function hyListeCiz(LB, H) {
       ${not ? `<div class="note" style="margin:10px 16px 0"><span>${esc(not)}</span></div>` : ""}
       ${gizli > 0 ? `<div class="hint" style="margin:8px 16px 0"><span>${esc(T("Yalnız kalanı olanlar gösteriliyor; {n} kayıt gizli.", { n: gizli }))}</span></div>` : ""}
       <div class="sec-bar sec-tek" id="hySec" hidden></div>
-      ${L.length ? `<div class="tw"><table class="t hy-t hy-h"><thead><tr>${secTh()}<th>${T("Tarih")}</th><th>${T("İşlem")}</th><th>${T("Cari")}</th><th>${T("Parti / no")}</th><th class="r">${T("Adet")}</th><th class="r">${T("Brüt kg")}</th><th class="r">${T("Net kg")}</th><th class="r">${T("Fiyat")}</th>
+      ${L.length ? `<div class="tw hy-sabit"><table class="t hy-t hy-h"><thead><tr>${secTh()}<th>${T("Tarih")}</th><th>${T("İşlem")}</th><th>${T("Cari")}</th><th>${T("Parti / no")}</th><th class="r">${T("Adet")}</th><th class="r">${T("Brüt kg")}</th><th class="r">${T("Net kg")}</th><th class="r">${T("Fiyat")}</th>
           <th class="r">${T("Net tutar")}</th><th class="r">${T("Ödenen")}</th><th class="r">${T("Kalan")}</th><th class="r">${T("Adet başı")}</th><th class="r" title="${esc(T("FIFO alış maliyeti + masraf payı"))}">${T("Maliyet")}</th><th class="r">${T("Kâr / zarar")}</th><th class="r" title="${esc(T("Elde tutma (gün)"))}">${T("Gün")}</th><th>${T("Açıklama")}</th></tr></thead>
         <tbody>${LL.map(x => { const tic = x.ticari, s = x.islem === "Satış", bk = brut(x), nk = nkg(x), v = (tl, us) => (U ? (us != null ? us : null) : tl);
           return `<tr data-hid="${x.id}" class="${tic ? "" : "hy-od"}">${secHucre(x.id)}<td class="num">${fdate(x.tarih)}</td><td>${rozet(x.islem)}</td><td>${esc(x.cari || "")}</td><td class="num">${esc(`${x.parti || "—"}/${x.no ?? "—"}`)}</td>
@@ -29374,6 +29479,7 @@ function hyListeCiz(LB, H) {
     const by = new Map();
     for (const x of keys.map(bul).filter(Boolean)) { const o = by.get(x.islem) || { n: 0, a: 0, b: 0, nk: 0, t: 0, k: 0 }; o.n++; if (x.ticari) o.k += +x.kalan || 0; o.a += x.a || 0; o.b += brut(x) || 0; o.nk += nkg(x) || 0; o.t += U ? x.usdNet || 0 : x.net; by.set(x.islem, o); }
     return [...by].map(([i, o]) => `<span><b>${esc(T(etiket(i)))}</b> ${T("{n} kayıt", { n: o.n })}${i === "Alış" || i === "Satış" ? ` · ${nf0.format(o.a)} ${T("adet")}${o.b ? ` · ${T("brüt")} ${pnN(o.b, 1)} kg · ${T("net")} ${pnN(o.nk, 1)} kg` : ""}` : ""} · <b class="num">${U ? hyUsd(o.t) : money(o.t)}</b>${i === "Alış" || i === "Satış" ? ` · ${T("kalan")} <b class="num ${Math.abs(o.k) > 0.5 ? "hy-kal" : ""}">${money(o.k)}</b>` : ""}</span>`).join(""); } });
+  hySabitOlc();
 }
 // kayıt çekmecesi: düzenle, sil; satışta FIFO ayrıntısı
 function hyDuzenle(H, x) {
@@ -29416,6 +29522,7 @@ function hyDuzenle(H, x) {
   g("hfK2").onclick = async () => {
     await bagP.catch(() => {});   // bağlı hareket gelmeden kaydedilirse eşitleme atlanmasın (hesap seçimi denetimi de hazır listeyle)
     const { x: y, hata, el } = hyFormOku(d, tur, H, { birim: x.birim, bagli: !!bag }); if (hata) { el?.focus(); return toast(hata, true); }
+    if (!(await hyHesapsizOnay(y))) { (["Çek", "Senet"].includes(y.birim) ? g("hfV") : g("hfH"))?.focus(); return; }
     const kn_ = await hyYeniKontrol(y, H, x); if (kn_.hata || kn_.iptal) { g(kn_.el)?.focus(); return kn_.hata && toast(kn_.hata, true); }
     const k = pnSayi(g("hfK").value); if (Number.isNaN(k)) return toast(T("Sayıyı kontrol edin."), true);
     // birden çok partiye bölünmüş çek / senet: ödeme şekli değişiyorsa diğer parçalar için sorulur (ör. yalnız bir parçanın karşılığı nakit ödendi)
@@ -29698,7 +29805,7 @@ async function hayvanNakitEsitle() {
     const x = L.slice().sort((a, b) => +a.id - +b.id)[0], kat = x.birim === "Çek" ? M.kat_cek : M.kat_senet; if (!kat || cirolu.has(+x.id)) continue;
     const pt = [...new Set(L.map(y => y.parti && `${y.parti}/${y.no ?? "–"}`).filter(Boolean))].join(", ");
     hedef.set(`hayvan:${x.id}:c`, { kisi_id: null, hesap_id: null, isletme_id: M.isletme_id ?? null, kategori_id: kat, yon: x.islem === "Alacak" ? "Giren" : "Çıkan", para_birimi: "TRY", kesin: true,
-      tarih: x.vade, tutar: hyR2(L.reduce((t, y) => t + y.net, 0)), aciklama1: x.cari || null, aciklama2: [T(x.islem === "Alacak" ? "Alınan {b}" : "Verilen {b}", { b: T(x.birim) }), pt, x.aciklama1].filter(Boolean).join(" · ") });
+      tarih: x.vade, ...(x.birim === "Senet" && x.islem !== "Alacak" ? { _sv: x.vade } : {}), tutar: hyR2(L.reduce((t, y) => t + y.net, 0)), aciklama1: x.cari || null, aciklama2: [T(x.islem === "Alacak" ? "Alınan {b}" : "Verilen {b}", { b: T(x.birim) }), pt, x.aciklama1].filter(Boolean).join(" · ") });
   }
   for (const x of H.H) {
     if (!x.ticari || +x.id <= +(M.bas_id || 0) || !(x.kalan > 0.5)) continue;
@@ -29713,11 +29820,15 @@ async function hayvanNakitEsitle() {
   const katlar = [...new Set([M.kat_alis, M.kat_satis, ...[...hedef.values()].map(h => h.kategori_id)].filter(Boolean))];
   // ödenmiş kalemler kalem kalem; ödenmemişler (kalemi sonradan değişmiş olsa da) bekleyenlerden
   const plan = [...(await Promise.all(katlar.map(k => S.api.nakitListe({ kategori_id: k, from: addDays(todayISO(), -730) }, 0, 5000)))).flat(), ...((await S.api.nakitBekleyen().catch(() => [])) || [])].filter(bizim);
+  // verilen senet (ödeme): kalem son ödeme gününe (vadeden itibaren 3. iş günü) yazılır, vade ayrı tutulur (16-nakit.js › senetSonOdeme). Sütun kurulmamışsa eskisi gibi vade gününde kalır.
+  const vadeVar = S.api.mode !== "live" || plan.some(r => "vade" in r); await kartTatilYukle().catch(() => {});
+  for (const h of hedef.values()) { const sv = h._sv; delete h._sv; if (!vadeVar) continue; h.vade = null; if (sv) { const od = senetSonOdeme(sv); if (od !== sv) { h.tarih = od; h.vade = sv; if (!/[Vv]ade /.test(h.aciklama2 || "")) h.aciklama2 = [h.aciklama2, T("Vade {t}", { t: fdate(sv) })].filter(Boolean).join(" · "); } } }
   // vadesi geçmiş çek / senet: kalemi hâlâ açıksa (ödendi işaretlenmemiş) gecikmiş olarak durur, kendiliğinden silinmez; kalemi olmayan için yeni kalem açılmaz
   const bugun = todayISO(); for (const [k, h] of [...hedef]) if (/^hayvan:\d+:c$/.test(k) && h.tarih < bugun && !plan.some(r => r.kaynak === k && !r.odendi)) hedef.delete(k);
   // okunan dönemden (son 2 yıl) eski masraf kalemi: ödenmiş kalemi artık okunmadığı için yeniden açılmasın; kalemi hâlâ açıksa (bekleyenlerde) durur
   const alt = addDays(bugun, -730); for (const [k, h] of [...hedef]) if (/^hymasraf:/.test(k) && h.tarih < alt && !plan.some(r => r.kaynak === k)) hedef.delete(k);
-  return nkEsitle({ hedef, plan, bizim: k => /^(hayvan|hymasraf):/.test(k), alanlar: ["tarih", "aciklama1", "aciklama2", "isletme_id", "kategori_id", "yon"] });   // ortak kurallar: 18c-esitle.js
+  return nkEsitle({ hedef, plan, bizim: k => /^(hayvan|hymasraf):/.test(k), alanlar: ["tarih", "aciklama1", "aciklama2", "isletme_id", "kategori_id", "yon", ...(vadeVar ? ["vade"] : [])],
+    tutarIzle: k => /^hayvan:\d+:[pv]$/.test(k || "") });   // alış / satışın kalanı: nakit akışta tarihi elle ertelense de tutar tahsilat / ödemelerle güncellenir. Ortak kurallar: 18c-esitle.js
 }
 const hayvanNakitSirala = () => nakitIsSirala(hayvanNakitEsitle, true);
 // ayar çekmecesi
@@ -29788,7 +29899,7 @@ function hyoNakitHedef(V, M, hedef) {
     const tu = hyR2(L.reduce((t, m) => t + hyoTu(m), 0)), m0 = L[0]; if (!(tu > 0)) continue;
     const kat = hyoNakitKat(m0.odeme, M); if (!kat) continue;
     const u = k => [...new Set(L.map(m => m[k]).filter(Boolean))].join(", ");
-    hedef.set(`hymasraf:${g}`, { kisi_id: null, hesap_id: null, isletme_id: hyoIsl(m0), kategori_id: kat, yon: "Çıkan", para_birimi: "TRY", kesin: true, tarih: m0.vade || m0.tarih, tutar: tu,
+    hedef.set(`hymasraf:${g}`, { kisi_id: null, hesap_id: null, isletme_id: hyoIsl(m0), kategori_id: kat, yon: "Çıkan", para_birimi: "TRY", kesin: true, tarih: m0.vade || m0.tarih, ...(m0.odeme === "senet" && m0.vade ? { _sv: m0.vade } : {}), tutar: tu,
       aciklama1: m0.firma || null, aciklama2: [T(HYO_ODEME.find(o => o[0] === m0.odeme)[1]), u("masraf"), u("parti"), T("İşlem {t}", { t: fdate(m0.tarih) }), m0.vade && T("Vade {t}", { t: fdate(m0.vade) })].filter(Boolean).join(" · ") });
   }
 }

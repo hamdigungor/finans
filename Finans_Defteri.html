@@ -2503,6 +2503,8 @@ input.kc-sec{width:16px;height:16px;accent-color:var(--accent);vertical-align:-3
   .tw.hy-sabit .t thead th{position:sticky;top:calc(var(--hy-yk,0px) + var(--hy-fl,0px));z-index:4;background:var(--surface);box-shadow:0 1px 0 var(--line-strong)}
 }
 
+.kc-fay{width:140px;flex:0 0 140px;height:32px;padding:0 28px 0 10px;font-size:13px}.kc-borcp .panel-h>.kc-hb>.seg{flex-wrap:nowrap;flex:0 0 auto}.kc-borcp .panel-h>.kc-hb>.btn,.kc-borcp .panel-h>.kc-hb>.switch{flex:0 0 auto}.kc-borcp .panel-h{flex-wrap:wrap;row-gap:8px}@media (max-width:1500px){.kc-borcp .panel-h>.kc-hb{flex-wrap:wrap;justify-content:flex-end}}#kcBuAy[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -8787,6 +8789,20 @@ const EN = {
   "Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar işaretleme sırasıyla dizilir; iki işletme seçiliyse Fark = birinci − ikinci. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o işletmenin o dönemdeki hareketleri açılır.": "The type and group selection above also applies to this table. Columns follow the order you ticked; with two businesses, Difference = first − second. Expenses and payments are shown as positive. Amounts are in {pb}; click a category amount to open that business's transactions for the period.",
   "Ara toplam (Yatırım hariç)": "Subtotal (excluding Investment)",
   "Tutar, işlem günüyle Yatırım › Mevduat faizi tablosuna kendiliğinden yazılır.": "The amount is written automatically to Investments › Deposit interest on the transaction date.",
+  "Yalnız çekim günü bu ayda olan borçlar": "Only debts whose charge date is in this month",
+  "Çekim ayı": "Charge month",
+  "Tüm aylar": "All months",
+  "Yalnız bu ay çekim yapılan (ya da planlanan) borçlar": "Only debts with a charge made (or planned) this month",
+  "yıllara göre": "by year",
+  "Karşılaştırma türü": "Comparison type",
+  "İşletmeler arası": "Between businesses",
+  "Yıllar arası": "Between years",
+  "Yılın tamamı": "Whole year",
+  "Yıllar": "Years",
+  "Yıllarını karşılaştırmak için yukarıdan bir işletme seçin.": "Pick a business above to compare its years.",
+  "En az bir yıl işaretleyin.": "Tick at least one year.",
+  "Sonraki yıl − önceki yıl": "Later year − earlier year",
+  "Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar yıllardır (eskiden yeniye); iki yıl işaretliyse Değişim = sonraki − önceki. İçinde bulunulan yıl bugüne kadarki kayıtları gösterir. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o yılın hareketleri açılır.": "The type and group selection above also applies here. Columns are years (oldest first); with two years ticked, Change = later − earlier. The current year shows records to date. Expenses and payments are shown as positive. Amounts are in {pb}; click a category amount to open that year's transactions.",
 };
 
 /* =====================================================================
@@ -13549,9 +13565,12 @@ function openEntry(preset = {}) {
     }
     // hesap boş olabilir: cari kaydı ya da işletmenin hesaba işlenmeyen gelir / gider kaydı. Kategori boş olabilir (listede "—").
     const rol0 = katRol(kategori(v.kategori_id)), hesapsiz = st.mode !== "transfer" && (!!v.cari || (!!v.kategori_id && !!v.isletme_id && !["depo_odeme", "alim_satim", "yatirim", "doviz"].includes(rol0)));
+    // zaten hesapsız olan kayıt (Excel'den aktarılan geçmiş yıl kaydı gibi) düzenlenirken hesap istenmez: depo ödemesi / takas ya da yatırım
+    // kategorisinde olsa da hesapsız kalabilir. Yeter ki depo carisine ya da bir karşı hesaba bağlanmasın.
+    const hesapsizEski = st.mode !== "transfer" && !!st.edit && !st.edit.hesap_id && !!v.kategori_id && !!v.isletme_id && !v.depo_id && !v.karsi_hesap_id && rol0 !== "alim_satim" && rol0 !== "doviz";
     // depo ödemesi işletmesiz olamaz (eskiden işletmesiz girilmiş bir kayıt düzeltilirken engellenmez)
     if (st.mode !== "transfer" && rol0 === "depo_odeme" && !v.isletme_id && !v.depo_id && islYeni(v)) errs.push(T("işletme (depo ödemesi için)"));
-    if (!v.tarih) errs.push(T("tarih")); if (!v.hesap_id && !hesapsiz) errs.push(T("hesap")); if (!v.kategori_id && st.mode === "transfer") errs.push(T("kategori"));
+    if (!v.tarih) errs.push(T("tarih")); if (!v.hesap_id && !hesapsiz && !hesapsizEski) errs.push(T("hesap")); if (!v.kategori_id && st.mode === "transfer") errs.push(T("kategori"));
     if (isNaN(v.tutar) || v.tutar === 0) errs.push(T("tutar"));
     else if (st.mode === "transfer" && (v.tutar < 0 || v.tutar2 < 0)) errs.push(T("tutar (transferde eksi olamaz; yön hesaplarla belirlenir)"));
     if (v.tutar2Hata) errs.push(T("giren tutar")); delete v.tutar2Hata;
@@ -14243,7 +14262,7 @@ function kcOneri(b) {
 const kcOneriTarih = b => { const o = kcOneri(b), t = todayISO(); return !o || o < t ? t : o; };
 const kcDonemAd = iso => T("{ay} sonu", { ay: `${ayAdi(+iso.slice(5, 7) - 1)} ${iso.slice(0, 4)}` });
 const kcVadeMetin = b => (!b.vade ? "" : b.tur === "Açık hesap" ? kcDonemAd(b.vade) : fdate(b.vade));
-S.kc = { tamam: store.get("kcTamam", false), tumKart: store.get("kcTumKart", false), ozEcz: store.get("kcOzEcz", null), fEcz: null, fDepo: null, taslak: [], sec: { b: new Set(), c: new Set() } };   // sec: ortalama vade için işaretlenen borç / çekim satırları (oturum boyunca)
+S.kc = { tamam: store.get("kcTamam", false), tumKart: store.get("kcTumKart", false), ozEcz: store.get("kcOzEcz", null), fEcz: null, fDepo: null, fAy: null, taslak: [], sec: { b: new Set(), c: new Set() } };   // sec: ortalama vade için işaretlenen borç / çekim satırları (oturum boyunca)
 const kcDepoAd = id => S.lk.depolar.find(x => x.id == id)?.ad ?? "";
 // kampanya notu dar sütunda: "3 taksit 500.000" → "3 tk 500.000"
 const kcKampanyaKisa = k => String(k).replace(/(\d)\s*taksit\b/gi, "$1 tk");
@@ -14301,9 +14320,12 @@ async function depoKartCekim(B) {
   const fEczL = [...new Set(gorunenTum.map(b => b.isletme_id))].sort((a, b) => kcEcz(a).localeCompare(kcEcz(b), "tr")), fDepoL = [...new Set(gorunenTum.filter(b => st.fEcz == null || b.isletme_id == st.fEcz).map(b => b.depo_id))].sort((a, b) => kcDepoAd(a).localeCompare(kcDepoAd(b), "tr"));
   if (st.fEcz != null && !fEczL.includes(st.fEcz)) st.fEcz = null;
   if (st.fDepo != null && !fDepoL.includes(st.fDepo)) st.fDepo = null;
-  const gorunen = gorunenTum.filter(b => (st.fEcz == null || b.isletme_id == st.fEcz) && (st.fDepo == null || b.depo_id == st.fDepo)).sort((a, b) => String(kcOneri(a) || "9999").localeCompare(String(kcOneri(b) || "9999")) || a.id - b.id);
+  // ay süzgeci: çekimin yapıldığı (çekim planındaki) tarihin ayı; bir borcun o ayda çekimi varsa borç görünür, çekim planında da yalnız o ayın satırları kalır
+  const kcAyS = b => new Set(bc.get(b.id).filter(c => c.id && c.tarih).map(c => c.tarih.slice(0, 7))), buAy = todayISO().slice(0, 7), kcAyAd = a => new Date(a + "-01T00:00:00").toLocaleDateString(LOC, { month: "long", year: "numeric" });
+  const fAyL = [...new Set(gorunenTum.flatMap(b => [...kcAyS(b)]).concat(st.fAy || []))].sort().reverse();
+  const gorunen = gorunenTum.filter(b => (st.fEcz == null || b.isletme_id == st.fEcz) && (st.fDepo == null || b.depo_id == st.fDepo) && (st.fAy == null || kcAyS(b).has(st.fAy))).sort((a, b) => String(kcOneri(a) || "9999").localeCompare(String(kcOneri(b) || "9999")) || a.id - b.id);
   const gorunenId = new Set(gorunen.map(b => b.id));
-  const satirlar = cekimler.filter(c => gorunenId.has(c.borc_id)).sort((a, b) => (a.id ? 0 : 1) - (b.id ? 0 : 1) || (a.tarih || "9").localeCompare(b.tarih || "9") || (a.id || 0) - (b.id || 0));
+  const satirlar = cekimler.filter(c => gorunenId.has(c.borc_id) && (st.fAy == null || !c.id || !c.tarih || c.tarih.slice(0, 7) === st.fAy)).sort((a, b) => (a.id ? 0 : 1) - (b.id ? 0 : 1) || (a.tarih || "9").localeCompare(b.tarih || "9") || (a.id || 0) - (b.id || 0));
   const kartlar = S.lk.hesaplar.filter(h => h.tur === "Kredi Kartı" && h.aktif !== false);
   const kullanilan = new Set(satirlar.map(c => grupId(hesap(c.hesap_id))).filter(Boolean));
   const kartListe = kartlar.filter(h => st.tumKart || h.kampanya || kullanilan.has(grupId(h))).sort((a, b) => kisiAd(a.kisi_id).localeCompare(kisiAd(b.kisi_id), "tr") || a.ad.localeCompare(b.ad, "tr"));
@@ -14385,6 +14407,8 @@ async function depoKartCekim(B) {
   <div class="kc-sag">
   <section class="panel kc-borcp"><div class="panel-h"><h2>${T("Kartla ödenecek borçlar")}</h2>
       <div class="kc-hb">${fEczL.length > 1 ? `<div class="seg" role="group" aria-label="${esc(T("Eczane"))}">${[null, ...fEczL].map(i => `<button type="button" data-fe="${i ?? ""}" aria-pressed="${(st.fEcz ?? null) === i}">${esc(i == null ? T("Tümü") : kcEcz(i))}</button>`).join("")}</div>` : ""}
+      <button type="button" class="btn sm" id="kcBuAy" aria-pressed="${st.fAy === buAy}" title="${esc(T("Yalnız bu ay çekim yapılan (ya da planlanan) borçlar"))}">${T("Bu ay")}</button>
+      <select class="i sm kc-fay" id="kcFAy" aria-label="${esc(T("Çekim ayı"))}"><option value="">${esc(T("Tüm aylar"))}</option>${fAyL.map(a => `<option value="${a}" ${st.fAy === a ? "selected" : ""}>${esc(kcAyAd(a))}</option>`).join("")}</select>
       <select class="i sm kc-fdepo" id="kcFDepo" aria-label="${esc(T("Depo"))}"><option value="">${esc(T("Tüm depolar"))}</option>${fDepoL.map(d => `<option value="${d}" ${st.fDepo == d ? "selected" : ""}>${esc(kcDepoAd(d))}</option>`).join("")}</select>
       <label class="switch"><input type="checkbox" id="kcTamam" ${st.tamam ? "checked" : ""}> ${T("Tamamlananlar")}</label>
       <button class="btn sm" id="kcOrtVade" title="${esc(T("Tarih ve tutarları girin; toplam tutarı ve ortalama vadeyi verir"))}">${T("Ortalama vade")}</button>
@@ -14427,6 +14451,8 @@ async function depoKartCekim(B) {
   };
   $$("[data-fe]", B).forEach(b => b.onclick = () => { st.fEcz = b.dataset.fe === "" ? null : +b.dataset.fe; yenile(); });
   $("#kcFDepo", B).onchange = e => { st.fDepo = e.target.value === "" ? null : +e.target.value; yenile(); };
+  $("#kcFAy", B).onchange = e => { st.fAy = e.target.value || null; yenile(); };
+  $("#kcBuAy", B).onclick = () => { st.fAy = st.fAy === buAy ? null : buAy; yenile(); };
   $$("[data-oze]", B).forEach(b => b.onclick = () => { st.ozEcz = b.dataset.oze === "" ? null : +b.dataset.oze; store.set("kcOzEcz", st.ozEcz); yenile(); });
   $("#kcOzYaz", B).onclick = () => kcCekimYazdirFormu(veri.cekimler, borclar, st.ozEcz, yenile);
   $("#kcTamam", B).onchange = e => { st.tamam = e.target.checked; store.set("kcTamam", st.tamam); yenile(); };
@@ -14472,7 +14498,7 @@ async function depoKartCekim(B) {
   // Yazdır: ekrandaki süzgeçle görünen borçlar (üstte) ve çekim planı (altta, tarihe göre gruplu: gün başlığı, o gün çekilecek kartlar ve tutarlar)
   $("#kcPlanYaz", B).onclick = () => {
     const C = satirlar.filter(c => c.id && c.tarih && +c.tutar > 0).sort((a, b) => a.tarih.localeCompare(b.tarih) || (hesap(a.hesap_id) ? hesapAd(a.hesap_id) : "~").localeCompare(hesap(b.hesap_id) ? hesapAd(b.hesap_id) : "~", "tr") || a.id - b.id);
-    const suz = [st.fEcz != null ? kcEcz(st.fEcz) : T("Tüm eczaneler"), st.fDepo != null ? kcDepoAd(st.fDepo) : T("Tüm depolar")].join(" · ");
+    const suz = [st.fEcz != null ? kcEcz(st.fEcz) : T("Tüm eczaneler"), st.fDepo != null ? kcDepoAd(st.fDepo) : T("Tüm depolar")].concat(st.fAy ? [kcAyAd(st.fAy)] : []).join(" · ");
     const tp = L => L.reduce((t, x) => t + x, 0), D = gorunen.map(b => [b, bd(b)]);
     const borcT = `<table><thead><tr><th>${T("Depo · eczane")}</th><th>${T("Tür · vade")}</th><th class="r">${T("Borç")}</th></tr></thead>
       <tbody>${D.map(([b]) => `<tr><td>${esc(kcDepoAd(b.depo_id))} · ${esc(kcEcz(b.isletme_id))}</td><td>${esc(T(b.tur))} ${esc(kcVadeMetin(b))}${b.aciklama ? " · " + esc(b.aciklama) : ""}</td><td class="r">${nf2.format(+b.tutar)}</td></tr>`).join("")}</tbody>
@@ -15978,6 +16004,7 @@ async function viewRaporlar(m) {
   <section class="panel" style="margin-top:16px">
     <div class="panel-h"><h2>${tum ? T("Gelir, gider ve ödeme × ay") : T("Kategori × ay")}</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select class="i rYil2" style="width:auto" aria-label="${esc(T("Yıl"))}">${(yillar.length ? yillar : [R.yil]).map(y => `<option ${y === R.yil ? "selected" : ""}>${y}</option>`).join("")}</select>
         <select class="i" id="rIsl" style="width:auto" aria-label="${esc(T("İşletme"))}">${simpleOptions(S.lk.isletmeler, R.isletme_id, T("Tüm işletmeler"))}</select>
         <select class="i" id="rGrp" style="width:auto" aria-label="${esc(T("Grup"))}"><option value="">${T("Tüm gruplar")}</option>${grupAdlari.map(g => `<option ${R.grup === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select>
         <div class="seg" role="group" aria-label="${esc(T("Tür"))}">${["Tümü", "Gider", "Gelir", "Ödeme", "Kredi", "Yatırım"].map(t => `<button data-rtur="${t}" aria-pressed="${R.tur === t}">${T(t)}</button>`).join("")}</div>
@@ -15996,10 +16023,13 @@ async function viewRaporlar(m) {
   </section>
   <section class="panel" style="margin-top:16px" id="rKars"></section>
   <section class="panel" style="margin-top:16px" id="rKons"><div class="loading" style="padding:18px">${T("Yükleniyor…")}</div></section>`;
-  rKarsilastir($("#rKars", m), rows);
+  R._kY = null; rKarsilastir($("#rKars", m), rows, yillar);
   rpSiraUygula($("table.rp-t:not(.rks-t)", m), R.sira?.a);   // seçili sıralama sayfa yeniden çizilince korunur
   rKonsolide($("#rKons", m), yillar).catch(e => { const k = $("#rKons", m); if (k) k.innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; });
   $("#rYil").onchange = e => { R.yil = +e.target.value; viewRaporlar(m); };
+  // tabloların kendi başlığındaki yıl seçimi: sayfa yeniden çizilir ama bulunduğunuz yerde kalır
+  R.yilYerinde = y => koruyarak(async () => { R.yil = +y; await viewRaporlar(m); });
+  $$(".rYil2", m).forEach(el => el.onchange = e => R.yilYerinde(e.target.value));
   $("#rPb").onchange = e => { R.pb = e.target.value; viewRaporlar(m); };
   $("#rIsl").onchange = e => { R.isletme_id = e.target.value; viewRaporlar(m); };
   $("#rGrp").onchange = e => { R.grup = e.target.value; viewRaporlar(m); };
@@ -16048,19 +16078,34 @@ document.addEventListener("click", e => {
    Üstteki tür (Tümü / Gider / Gelir…) ve grup süzgeci bu tabloya da uygulanır; para birimi sayfanınkiyle aynıdır.
    Gider, ödeme ve yatırım artı gösterilir (üstteki tabloyla aynı). İki işletme seçiliyse sonda Fark (birinci − ikinci) sütunu olur.
    Seçim değişince yalnız bu bölüm yeniden çizilir; veri yeniden çekilmez. */
-function rKarsilastir(B, rows) {
+// İki görünüm: "isl" = seçili yılda işletmeler yan yana; "yil" = tek işletmenin yılları yan yana (bütün yılların özeti ilk açılışta bir kez yüklenir).
+function rKarsilastir(B, rows, yillar) {
   if (!B) return;
-  const R = S.rapor; R.kIsl = R.kIsl || []; R.kAcik = R.kAcik || {};
+  const R = S.rapor; R.kIsl = R.kIsl || []; R.kAcik = R.kAcik || {}; R.kMod = R.kMod || "isl";
+  const yilMod = R.kMod === "yil", ysKey = R.pb + "|" + (yillar || []).join(",");
+  if (yilMod && R._kY?.key !== ysKey) {
+    B.innerHTML = `<div class="loading" style="padding:18px">${T("Yükleniyor…")}</div>`;
+    Promise.all((yillar || []).map(y => S.api.ozet(y).then(L => L.map(r => ({ ...r, yil: r.yil ?? y })))))
+      .then(L => { R._kY = { key: ysKey, rows: L.flat().filter(r => r.para_birimi === R.pb) }; if (B.isConnected && S.rapor.kMod === "yil") rKarsilastir(B, rows, yillar); })
+      .catch(e => { if (B.isConnected) B.innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; });
+    return;
+  }
+  const kaynak = yilMod ? R._kY.rows : rows;
   const TUM = ["Gelir", "Gider", "Ödeme"], tum = R.tur === "Tümü", turler = tum ? TUM : [R.tur];
-  const adMap = new Map(); for (const r of rows) if (r.isletme_id != null && r.isletme_id !== "") adMap.set(String(r.isletme_id), r.isletme || isletmeAd(r.isletme_id));
+  const adMap = new Map(); for (const r of kaynak) if (r.isletme_id != null && r.isletme_id !== "") adMap.set(String(r.isletme_id), r.isletme || isletmeAd(r.isletme_id));
   const adaylar = [...adMap.entries()].map(([id, ad]) => ({ id, ad })).sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
-  R.kIsl = R.kIsl.filter(id => adMap.has(id));
-  const sec = R.kIsl.map(id => ({ id, ad: adMap.get(id) })), ay = +R.kAy || 0, n = sec.length;
-  const V = rows.filter(r => r.isletme_id != null && R.kIsl.includes(String(r.isletme_id)) && turler.includes(r.tur) && (!ay || r.ay === ay) && (!R.grup || (r.grup || T("Diğer")) === R.grup));
+  R.kIsl = yilMod ? R.kIsl : R.kIsl.filter(id => adMap.has(id));
+  if (yilMod && !adMap.has(R.kYIsl)) R.kYIsl = null;
+  // yıl görünümü: seçili işletmenin kaydı olan yıllar (eskiden yeniye); işaretli yıllar sütun olur (hiç seçim yapılmadıysa hepsi)
+  const yAday = yilMod && R.kYIsl ? [...new Set(kaynak.filter(r => String(r.isletme_id) === R.kYIsl).map(r => String(r.yil)))].sort() : [];
+  const ySec = yAday.filter(y => !R.kYil || R.kYil.includes(y));
+  const sec = yilMod ? ySec.map(y => ({ id: y, ad: y })) : R.kIsl.map(id => ({ id, ad: adMap.get(id) })), ay = +R.kAy || 0, n = sec.length;
+  const kol = yilMod ? r => ySec.indexOf(String(r.yil)) : r => R.kIsl.indexOf(String(r.isletme_id));
+  const V = kaynak.filter(r => r.isletme_id != null && (yilMod ? String(r.isletme_id) === R.kYIsl && ySec.includes(String(r.yil)) : R.kIsl.includes(String(r.isletme_id))) && turler.includes(r.tur) && (!ay || r.ay === ay) && (!R.grup || (r.grup || T("Diğer")) === R.grup));
   const bos = () => sec.map(() => 0), ekle = (a, i, v) => { a[i] += v; };
   const bolumler = turler.map(tur => {
     const sgn = tur === "Gider" || tur === "Ödeme" || tur === "Yatırım" ? -1 : 1, G = new Map();
-    for (const r of V) { if (r.tur !== tur) continue; const i = R.kIsl.indexOf(String(r.isletme_id)), g = r.grup || T("Diğer");
+    for (const r of V) { if (r.tur !== tur) continue; const i = kol(r), g = r.grup || T("Diğer");
       if (!G.has(g)) G.set(g, new Map()); const K = G.get(g); if (!K.has(r.kategori)) K.set(r.kategori, { id: r.kategori_id, a: bos() }); ekle(K.get(r.kategori).a, i, sgn * +r.toplam); }
     const top = a => a.reduce((x, y) => x + Math.abs(y), 0);
     const groups = [...G.entries()].map(([g, K]) => { const cats = [...K.entries()].map(([k, o]) => ({ k, id: o.id, a: o.a })).sort((x, y) => top(y.a) - top(x.a)), a = bos(); cats.forEach(c => c.a.forEach((v, i) => a[i] += v)); return { g, key: tur + "|" + g, cats, a, yat: trFold(g) === "yatirim" }; }).sort((x, y) => x.yat - y.yat || top(y.a) - top(x.a));   // "Yatırım" grubu en altta
@@ -16071,27 +16116,40 @@ function rKarsilastir(B, rows) {
   }).filter(b => b.groups.length);
   const net = bos(); if (tum) for (const b of bolumler) b.a.forEach((v, i) => net[i] += b.tur === "Gelir" ? v : -v);
   const f = v => Math.abs(v) < 0.005 ? `<span class="z">·</span>` : nf2.format(v), isr = v => (v < -0.005 ? "neg" : v > 0.005 ? "pos" : "");
-  const fark = a => (n === 2 ? `<td class="r num rks-f">${f(a[0] - a[1])}</td>` : ""), farkR = a => (n === 2 ? `<td class="r num rks-f ${isr(a[0] - a[1])}">${f(a[0] - a[1])}</td>` : "");
+  const fd = a => (yilMod ? a[1] - a[0] : a[0] - a[1]);   // işletmeler: birinci − ikinci; yıllar: sonraki − önceki (değişim)
+  const fark = a => (n === 2 ? `<td class="r num rks-f">${f(fd(a))}</td>` : ""), farkR = a => (n === 2 ? `<td class="r num rks-f ${isr(fd(a))}">${f(fd(a))}</td>` : "");
   const hucre = (a, ek = () => "") => a.map((v, i) => `<td class="r num" ${ek(v, i)}>${f(v)}</td>`).join("");
   const satirlar = bolumler.map(b => (tum ? `<tr class="rp-bolum"><td>${T(b.tur)}</td>${hucre(b.a)}${fark(b.a)}</tr>` : "") + b.groups.map(g => { const ac = !!(R.kAcik[g.key] ?? R.grup);
     return (g.yat && b.ara ? `<tr class="tot rks-ara"><td${tum ? ' style="padding-left:12px"' : ""}>${T("Ara toplam (Yatırım hariç)")}</td>${hucre(b.ara)}${fark(b.ara)}</tr>` : "") + `<tr class="sub"><td><button class="grp-toggle" data-kgrp="${esc(g.key)}" aria-expanded="${ac}"${tum ? ' style="padding-left:12px"' : ""}><span class="rp-ok">${ac ? "▾" : "▸"}</span> ${esc(g.g)} <span class="faint" style="font-weight:400">(${g.cats.length})</span></button></td>${hucre(g.a)}${fark(g.a)}</tr>` +
-      g.cats.map(c => `<tr data-kgk="${esc(g.key)}" ${ac ? "" : "hidden"}><td style="padding-left:${tum ? 42 : 30}px">${esc(c.k)}</td>${hucre(c.a, (v, i) => Math.abs(v) > 0.005 ? `data-kkat="${c.id}" data-kisl="${sec[i].id}" style="cursor:pointer"` : "")}${fark(c.a)}</tr>`).join(""); }).join("")).join("");
-  const donem = ay ? `${ayAdi(ay - 1)} ${R.yil}` : String(R.yil);
+      g.cats.map(c => `<tr data-kgk="${esc(g.key)}" ${ac ? "" : "hidden"}><td style="padding-left:${tum ? 42 : 30}px">${esc(c.k)}</td>${hucre(c.a, (v, i) => Math.abs(v) > 0.005 ? `data-kkat="${c.id}" data-kisl="${yilMod ? R.kYIsl : sec[i].id}" data-kyl="${yilMod ? sec[i].id : R.yil}" style="cursor:pointer"` : "")}${fark(c.a)}</tr>`).join(""); }).join("")).join("");
+  const donem = yilMod ? (R.kYIsl ? adMap.get(R.kYIsl) + (ay ? " · " + ayAdi(ay - 1) : "") : T("yıllara göre")) : ay ? `${ayAdi(ay - 1)} ${R.yil}` : String(R.yil);
+  const enAz = yilMod ? 1 : 2;
   B.innerHTML = `<div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("İşletme karşılaştırma")} <span class="muted" style="font-weight:400">· ${esc(donem)}</span></h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <select class="i" id="rkAySec" style="width:auto" aria-label="${esc(T("Dönem"))}"><option value="">${T("{y} yılı (tümü)", { y: R.yil })}</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${ay === i + 1 ? "selected" : ""}>${ayAdi(i)}</option>`).join("")}</select>
-        ${n ? `<button class="btn sm" id="rkTem">${T("Seçimi kaldır")}</button>` : ""}
-        ${n >= 2 && bolumler.length ? `<button class="btn sm" id="rkAll"></button>` : ""}</div></div>
-    <div class="rks-sec">${adaylar.length ? adaylar.map(a => `<label class="rks-c"><input type="checkbox" data-kisec="${esc(a.id)}" ${R.kIsl.includes(a.id) ? "checked" : ""}> ${esc(a.ad)}</label>`).join("") : `<span class="muted">${T("Bu yılda işletmesi girilmiş kayıt yok.")}</span>`}</div>
-    ${n < 2 ? `<div class="empty">${T("Karşılaştırmak için yukarıdan en az iki işletme işaretleyin.")}</div>`
+        <div class="seg" role="group" aria-label="${esc(T("Karşılaştırma türü"))}"><button type="button" data-kmod="isl" aria-pressed="${!yilMod}">${T("İşletmeler arası")}</button><button type="button" data-kmod="yil" aria-pressed="${yilMod}">${T("Yıllar arası")}</button></div>
+        ${!yilMod && (yillar || []).length ? `<select class="i" id="rkYilSec" style="width:auto" aria-label="${esc(T("Yıl"))}">${yillar.map(y => `<option ${y === R.yil ? "selected" : ""}>${y}</option>`).join("")}</select>` : ""}
+        <select class="i" id="rkAySec" style="width:auto" aria-label="${esc(T("Dönem"))}"><option value="">${yilMod ? T("Yılın tamamı") : T("{y} yılı (tümü)", { y: R.yil })}</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${ay === i + 1 ? "selected" : ""}>${ayAdi(i)}</option>`).join("")}</select>
+        ${!yilMod && n ? `<button class="btn sm" id="rkTem">${T("Seçimi kaldır")}</button>` : ""}
+        ${n >= enAz && bolumler.length ? `<button class="btn sm" id="rkAll"></button>` : ""}</div></div>
+    <div class="rks-sec">${!adaylar.length ? `<span class="muted">${T("Bu yılda işletmesi girilmiş kayıt yok.")}</span>`
+      : yilMod ? adaylar.map(a => `<label class="rks-c"><input type="radio" name="rkYIsl" data-kyisl="${esc(a.id)}" ${R.kYIsl === a.id ? "checked" : ""}> ${esc(a.ad)}</label>`).join("")
+      : adaylar.map(a => `<label class="rks-c"><input type="checkbox" data-kisec="${esc(a.id)}" ${R.kIsl.includes(a.id) ? "checked" : ""}> ${esc(a.ad)}</label>`).join("")}</div>
+    ${yilMod && yAday.length > 1 ? `<div class="rks-sec rks-yil"><span class="muted" style="font-size:12px">${T("Yıllar")}:</span>${yAday.map(y => `<label class="rks-c"><input type="checkbox" data-kyil="${y}" ${ySec.includes(y) ? "checked" : ""}> ${y}</label>`).join("")}</div>` : ""}
+    ${yilMod && !R.kYIsl ? `<div class="empty">${T("Yıllarını karşılaştırmak için yukarıdan bir işletme seçin.")}</div>`
+      : yilMod && !n ? `<div class="empty">${T("En az bir yıl işaretleyin.")}</div>`
+      : n < enAz ? `<div class="empty">${T("Karşılaştırmak için yukarıdan en az iki işletme işaretleyin.")}</div>`
       : !bolumler.length ? `<div class="empty">${T("Bu seçimde kayıt yok.")}</div>`
-      : `<div class="tw"><table class="t compact rp-t rks-t"><thead><tr><th>${T("Kategori")}</th>${sec.map(x => `<th class="r">${esc(x.ad)}</th>`).join("")}${n === 2 ? `<th class="r rks-f" title="${esc(T("Birinci işletme − ikinci işletme"))}">${T("Fark")}</th>` : ""}</tr></thead><tbody>
+      : `<div class="tw"><table class="t compact rp-t rks-t"><thead><tr><th>${T("Kategori")}</th>${sec.map(x => `<th class="r">${esc(x.ad)}</th>`).join("")}${n === 2 ? `<th class="r rks-f" title="${esc(yilMod ? T("Sonraki yıl − önceki yıl") : T("Birinci işletme − ikinci işletme"))}">${yilMod ? T("Değişim") : T("Fark")}</th>` : ""}</tr></thead><tbody>
         ${satirlar}
         ${tum ? `<tr class="tot rp-net"><td>${T("Net (gelir − gider − ödeme)")}</td>${net.map(v => `<td class="r num ${isr(v)}">${f(v)}</td>`).join("")}${farkR(net)}</tr>`
           : `<tr class="tot"><td>${T("Toplam")}</td>${hucre(bolumler[0].a)}${fark(bolumler[0].a)}</tr>`}</tbody></table></div>`}
-    <div class="sumrow"><span class="muted">${R.grup ? `<b>${T("Grup süzgeci açık: tablo ve toplamlar yalnız “{g}” grubunu içerir.", { g: esc(R.grup) })}</b> ` : ""}${T("Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar işaretleme sırasıyla dizilir; iki işletme seçiliyse Fark = birinci − ikinci. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o işletmenin o dönemdeki hareketleri açılır.", { pb: R.pb })}</span></div>`;
+    <div class="sumrow"><span class="muted">${R.grup ? `<b>${T("Grup süzgeci açık: tablo ve toplamlar yalnız “{g}” grubunu içerir.", { g: esc(R.grup) })}</b> ` : ""}${yilMod ? T("Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar yıllardır (eskiden yeniye); iki yıl işaretliyse Değişim = sonraki − önceki. İçinde bulunulan yıl bugüne kadarki kayıtları gösterir. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o yılın hareketleri açılır.", { pb: R.pb }) : T("Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar işaretleme sırasıyla dizilir; iki işletme seçiliyse Fark = birinci − ikinci. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o işletmenin o dönemdeki hareketleri açılır.", { pb: R.pb })}</span></div>`;
   rpSiraUygula($("table.rks-t", B), R.sira?.k);
-  const ciz = () => rKarsilastir(B, rows);
+  const ciz = () => rKarsilastir(B, rows, yillar);
+  $("#rkYilSec", B)?.addEventListener("change", e => R.yilYerinde?.(e.target.value));
+  $$("[data-kmod]", B).forEach(b => b.onclick = () => { if (R.kMod !== b.dataset.kmod) { R.kMod = b.dataset.kmod; ciz(); } });
+  $$("[data-kyisl]", B).forEach(c => c.onchange = () => { R.kYIsl = c.dataset.kyisl; R.kYil = null; ciz(); });
+  $$("[data-kyil]", B).forEach(c => c.onchange = () => { R.kYil = $$("[data-kyil]", B).filter(x => x.checked).map(x => x.dataset.kyil); ciz(); });
   $("#rkAySec", B).onchange = e => { R.kAy = e.target.value; ciz(); };
   $("#rkTem", B)?.addEventListener("click", () => { R.kIsl = []; ciz(); });
   $$("[data-kisec]", B).forEach(c => c.onchange = () => { const id = c.dataset.kisec; if (c.checked) { if (!R.kIsl.includes(id)) R.kIsl.push(id); } else R.kIsl = R.kIsl.filter(x => x !== id); ciz(); });
@@ -16100,7 +16158,7 @@ function rKarsilastir(B, rows) {
   const acikVar = () => $$("[data-kgrp]", B).some(b => b.getAttribute("aria-expanded") === "true"), allEt = () => { const a = $("#rkAll", B); if (a) a.textContent = acikVar() ? T("Tümünü kapat") : T("Tümünü aç"); };
   $$("[data-kgrp]", B).forEach(b => b.onclick = () => { grpAc(b, b.getAttribute("aria-expanded") !== "true"); allEt(); });
   $("#rkAll", B)?.addEventListener("click", () => { const ac = !acikVar(); $$("[data-kgrp]", B).forEach(b => grpAc(b, ac)); allEt(); }); allEt();
-  $$("td[data-kkat]", B).forEach(td => td.onclick = () => { const [a, b] = ay ? monthRange(R.yil, ay - 1) : [`${R.yil}-01-01`, `${R.yil}-12-31`]; setFilter({ kategori_id: td.dataset.kkat, isletme_id: td.dataset.kisl, pb: R.pb === "TRY" ? "" : R.pb, from: a, to: b }, "ozel"); go("hareketler"); });
+  $$("td[data-kkat]", B).forEach(td => td.onclick = () => { const yl = +td.dataset.kyl || R.yil, [a, b] = ay ? monthRange(yl, ay - 1) : [`${yl}-01-01`, `${yl}-12-31`]; setFilter({ kategori_id: td.dataset.kkat, isletme_id: td.dataset.kisl, pb: R.pb === "TRY" ? "" : R.pb, from: a, to: b }, "ozel"); go("hareketler"); });
 }
 /* sağdaki çubuk üst üste: gider (alt), ödeme, yatırım (üst). Yatırım net'i (gönderilen − çekilen) eksi ise çubukta gösterilmez, ipucunda yazar. */
 function chartSvg(g, c, upto, AYK, o = Array(12).fill(0), yt = Array(12).fill(0)) {

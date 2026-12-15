@@ -8803,6 +8803,7 @@ const EN = {
   "En az bir yıl işaretleyin.": "Tick at least one year.",
   "Sonraki yıl − önceki yıl": "Later year − earlier year",
   "Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar yıllardır (eskiden yeniye); iki yıl işaretliyse Değişim = sonraki − önceki. İçinde bulunulan yıl bugüne kadarki kayıtları gösterir. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o yılın hareketleri açılır.": "The type and group selection above also applies here. Columns are years (oldest first); with two years ticked, Change = later − earlier. The current year shows records to date. Expenses and payments are shown as positive. Amounts are in {pb}; click a category amount to open that year's transactions.",
+  "Özet sayfasında, sıradaki tarihe bu kadar gün kala görünmeye başlar; günü geçerse yapıldı işaretlenene kadar kalır.": "It starts appearing on the Summary page this many days before the next date; if overdue, it stays until marked done.",
 };
 
 /* =====================================================================
@@ -33149,12 +33150,12 @@ const ptKalan = g => (g < 0 ? T("{n} gün gecikti", { n: -g }) : g === 0 ? T("bu
 async function ptVeri() { const a = await ayarG("periyodik"); return { L: Array.isArray(a?.L) ? a.L : [] }; }
 async function ptKaydet(L) { await S.api.ayarKaydet("periyodik", { L }); }
 
-// Özet'in üstündeki şerit: etkin her takibin sıradaki uygulaması
+// Özet'in üstündeki şerit: etkin takiplerden, sıradaki uygulamasına "kaç gün önce uyar" süresi kadar ya da daha az kalmış (ya da günü geçmiş) olanlar
 async function renderPeriyodik(el) {
   if (!el) return;
   try {
     const { L } = await ptVeri(); if (!el.isConnected) return;
-    const S1 = L.filter(x => x.aktif !== false).map(x => ({ x, s: ptSonraki(x) })).filter(o => o.s).sort((a, b) => a.s.tarih.localeCompare(b.s.tarih));
+    const S1 = L.filter(x => x.aktif !== false).map(x => ({ x, s: ptSonraki(x) })).filter(o => o.s && daysUntil(o.s.tarih) <= (+o.x.uyari || 7)).sort((a, b) => a.s.tarih.localeCompare(b.s.tarih));
     if (!S1.length) { el.hidden = true; return; }
     el.innerHTML = S1.map(({ x, s }) => {
       const g = daysUntil(s.tarih), lvl = g <= 0 ? "today" : g <= 3 ? "soon" : g <= (+x.uyari || 7) ? "near" : "";
@@ -33232,7 +33233,7 @@ function ptDuzenle(x0, L, yenile) {
       <label class="f">${T("Kaç")}<input class="i num" id="ptS" inputmode="numeric" value="${esc(String(x.sayi))}"></label>
       <label class="f">${T("Birim")}<select class="i" id="ptB">${PT_BIRIM.map(([k, t]) => `<option value="${k}" ${x.birim === k ? "selected" : ""}>${T(t)}</option>`).join("")}</select></label>
       <label class="f">${T("Her birine ne deniyor")}<input class="i" id="ptW" value="${esc(x.kelime || "")}" placeholder="${esc(T("doz"))}" maxlength="20"></label>
-      <label class="f">${T("Kaç gün önce uyar")}<input class="i num" id="ptU" inputmode="numeric" value="${esc(String(x.uyari))}"></label>
+      <label class="f" title="${esc(T("Özet sayfasında, sıradaki tarihe bu kadar gün kala görünmeye başlar; günü geçerse yapıldı işaretlenene kadar kalır."))}">${T("Kaç gün önce uyar")}<input class="i num" id="ptU" inputmode="numeric" value="${esc(String(x.uyari))}"></label>
       <label class="f" style="grid-column:1/-1">${T("Not")}<input class="i" id="ptN" value="${esc(x.not || "")}" placeholder="${esc(T("isteğe bağlı: doz, nerede yapıldığı …"))}"></label>
       ${x0 ? `<label class="switch" style="grid-column:1/-1"><input type="checkbox" id="ptAk" ${x.aktif !== false ? "checked" : ""}> ${T("Etkin (Özet'te göster)")}</label>` : ""}
     </div>

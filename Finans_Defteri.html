@@ -1414,6 +1414,11 @@ body.nt-boyutla,body.nt-boyutla *{cursor:var(--bycur,nwse-resize)!important;user
 .t.rks-t tr.rks-ara td{background:var(--line);font-weight:700;border-top:2px solid var(--muted);border-bottom:1px solid var(--line-strong)}
 .t.rks-t tr.rks-ara td:first-child,.t.rks-t tr.rks-ara td:last-child{background:var(--line) !important}
 .t.rks-t td.rks-f,.t.rks-t th.rks-f{border-left:2px solid var(--line-strong)}
+/* son sütun Fark / Değişim değilse (üç ve daha çok işletme ya da yıl) sıradan bir sütundur: ayırıcı çizgi ve sabitleme olmaz */
+.t.rks-t td:last-child:not(.rks-f):not(.rks-top),.t.rks-t th:last-child:not(.rks-f):not(.rks-top){position:static;box-shadow:none}
+.t.rks-t td.rks-top,.t.rks-t th.rks-top{font-weight:700}
+/* yıllara göre konsolide tablo: son sütun (en yeni yıl) toplam sütunu değildir, ayırıcı çizgi ve sabitleme olmaz */
+.t.rk-t td:last-child,.t.rk-t th:last-child{position:static;box-shadow:none}
 /* konsolide tablo: grup başlığı renkli şerit, işletme satırı koyu adla ve üst çizgiyle ayrılır, "gelir / gider / ödeme" satırı işletmesine yapışık ve soluk */
 .t.rk-t tr.rp-bolum td{background:var(--accent-soft);color:var(--accent);font-weight:700;border-top:2px solid var(--accent)}
 .t.rk-t tr.rp-bolum td:first-child{text-transform:uppercase;letter-spacing:.04em;font-size:12px}
@@ -1621,7 +1626,7 @@ body.nt-boyutla,body.nt-boyutla *{cursor:var(--bycur,nwse-resize)!important;user
 
 /* serbest not: biçimli yazı */
 .nt-yazi{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;line-height:20px;cursor:text}
-.nt-yazi:empty::before,.nt-yazi:has(> br:only-child)::before{content:attr(data-ph);color:var(--faint);pointer-events:none}
+
 .nt-yazi hr{border:0;border-top:1.5px solid var(--line-strong);margin:9px -12px 9.5px;height:0;cursor:pointer}
 .nt-yazi.cizgili{background-image:repeating-linear-gradient(to bottom,transparent 0 19px,var(--line) 19px 20px);background-attachment:local;background-position:0 10px}
 .nt-yazi b{font-weight:700}
@@ -8804,6 +8809,8 @@ const EN = {
   "Sonraki yıl − önceki yıl": "Later year − earlier year",
   "Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar yıllardır (eskiden yeniye); iki yıl işaretliyse Değişim = sonraki − önceki. İçinde bulunulan yıl bugüne kadarki kayıtları gösterir. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o yılın hareketleri açılır.": "The type and group selection above also applies here. Columns are years (oldest first); with two years ticked, Change = later − earlier. The current year shows records to date. Expenses and payments are shown as positive. Amounts are in {pb}; click a category amount to open that year's transactions.",
   "Özet sayfasında, sıradaki tarihe bu kadar gün kala görünmeye başlar; günü geçerse yapıldı işaretlenene kadar kalır.": "It starts appearing on the Summary page this many days before the next date; if overdue, it stays until marked done.",
+  "Seçili yılların toplamı": "Total of the selected years",
+  "Seçili işletmelerin toplamı": "Total of the selected businesses",
 };
 
 /* =====================================================================
@@ -16118,7 +16125,10 @@ function rKarsilastir(B, rows, yillar) {
   const net = bos(); if (tum) for (const b of bolumler) b.a.forEach((v, i) => net[i] += b.tur === "Gelir" ? v : -v);
   const f = v => Math.abs(v) < 0.005 ? `<span class="z">·</span>` : nf2.format(v), isr = v => (v < -0.005 ? "neg" : v > 0.005 ? "pos" : "");
   const fd = a => (yilMod ? a[1] - a[0] : a[0] - a[1]);   // işletmeler: birinci − ikinci; yıllar: sonraki − önceki (değişim)
-  const fark = a => (n === 2 ? `<td class="r num rks-f">${f(fd(a))}</td>` : ""), farkR = a => (n === 2 ? `<td class="r num rks-f ${isr(fd(a))}">${f(fd(a))}</td>` : "");
+  // ek sütunlar: Fark / Değişim (yalnız iki sütun seçiliyken) ve Toplam (iki ve daha çok sütunda); ikisi de başlıktaki kutularla açılıp kapanır
+  const farkOn = n === 2 && R.kFark !== false, topOn = n >= 2 && !!R.kTop, tp = a => a.reduce((x, y) => x + y, 0), topCls = "rks-top" + (farkOn ? "" : " rks-f");
+  const fark = a => (farkOn ? `<td class="r num rks-f">${f(fd(a))}</td>` : "") + (topOn ? `<td class="r num ${topCls}">${f(tp(a))}</td>` : "");
+  const farkR = a => (farkOn ? `<td class="r num rks-f ${isr(fd(a))}">${f(fd(a))}</td>` : "") + (topOn ? `<td class="r num ${topCls} ${isr(tp(a))}">${f(tp(a))}</td>` : "");
   const hucre = (a, ek = () => "") => a.map((v, i) => `<td class="r num" ${ek(v, i)}>${f(v)}</td>`).join("");
   const satirlar = bolumler.map(b => (tum ? `<tr class="rp-bolum"><td>${T(b.tur)}</td>${hucre(b.a)}${fark(b.a)}</tr>` : "") + b.groups.map(g => { const ac = !!(R.kAcik[g.key] ?? R.grup);
     return (g.yat && b.ara ? `<tr class="tot rks-ara"><td${tum ? ' style="padding-left:12px"' : ""}>${T("Ara toplam (Yatırım hariç)")}</td>${hucre(b.ara)}${fark(b.ara)}</tr>` : "") + `<tr class="sub"><td><button class="grp-toggle" data-kgrp="${esc(g.key)}" aria-expanded="${ac}"${tum ? ' style="padding-left:12px"' : ""}><span class="rp-ok">${ac ? "▾" : "▸"}</span> ${esc(g.g)} <span class="faint" style="font-weight:400">(${g.cats.length})</span></button></td>${hucre(g.a)}${fark(g.a)}</tr>` +
@@ -16131,6 +16141,8 @@ function rKarsilastir(B, rows, yillar) {
         ${!yilMod && (yillar || []).length ? `<select class="i" id="rkYilSec" style="width:auto" aria-label="${esc(T("Yıl"))}">${yillar.map(y => `<option ${y === R.yil ? "selected" : ""}>${y}</option>`).join("")}</select>` : ""}
         <select class="i" id="rkAySec" style="width:auto" aria-label="${esc(T("Dönem"))}"><option value="">${yilMod ? T("Yılın tamamı") : T("{y} yılı (tümü)", { y: R.yil })}</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${ay === i + 1 ? "selected" : ""}>${ayAdi(i)}</option>`).join("")}</select>
         ${!yilMod && n ? `<button class="btn sm" id="rkTem">${T("Seçimi kaldır")}</button>` : ""}
+        ${n === 2 ? `<label class="switch"><input type="checkbox" id="rkFark" ${R.kFark !== false ? "checked" : ""}> ${yilMod ? T("Değişim") : T("Fark")}</label>` : ""}
+        ${n >= 2 ? `<label class="switch"><input type="checkbox" id="rkTop" ${R.kTop ? "checked" : ""}> ${T("Toplam")}</label>` : ""}
         ${n >= enAz && bolumler.length ? `<button class="btn sm" id="rkAll"></button>` : ""}</div></div>
     <div class="rks-sec">${!adaylar.length ? `<span class="muted">${T("Bu yılda işletmesi girilmiş kayıt yok.")}</span>`
       : yilMod ? adaylar.map(a => `<label class="rks-c"><input type="radio" name="rkYIsl" data-kyisl="${esc(a.id)}" ${R.kYIsl === a.id ? "checked" : ""}> ${esc(a.ad)}</label>`).join("")
@@ -16140,13 +16152,15 @@ function rKarsilastir(B, rows, yillar) {
       : yilMod && !n ? `<div class="empty">${T("En az bir yıl işaretleyin.")}</div>`
       : n < enAz ? `<div class="empty">${T("Karşılaştırmak için yukarıdan en az iki işletme işaretleyin.")}</div>`
       : !bolumler.length ? `<div class="empty">${T("Bu seçimde kayıt yok.")}</div>`
-      : `<div class="tw"><table class="t compact rp-t rks-t"><thead><tr><th>${T("Kategori")}</th>${sec.map(x => `<th class="r">${esc(x.ad)}</th>`).join("")}${n === 2 ? `<th class="r rks-f" title="${esc(yilMod ? T("Sonraki yıl − önceki yıl") : T("Birinci işletme − ikinci işletme"))}">${yilMod ? T("Değişim") : T("Fark")}</th>` : ""}</tr></thead><tbody>
+      : `<div class="tw"><table class="t compact rp-t rks-t"><thead><tr><th>${T("Kategori")}</th>${sec.map(x => `<th class="r">${esc(x.ad)}</th>`).join("")}${farkOn ? `<th class="r rks-f" title="${esc(yilMod ? T("Sonraki yıl − önceki yıl") : T("Birinci işletme − ikinci işletme"))}">${yilMod ? T("Değişim") : T("Fark")}</th>` : ""}${topOn ? `<th class="r ${topCls}" title="${esc(yilMod ? T("Seçili yılların toplamı") : T("Seçili işletmelerin toplamı"))}">${T("Toplam")}</th>` : ""}</tr></thead><tbody>
         ${satirlar}
         ${tum ? `<tr class="tot rp-net"><td>${T("Net (gelir − gider − ödeme)")}</td>${net.map(v => `<td class="r num ${isr(v)}">${f(v)}</td>`).join("")}${farkR(net)}</tr>`
           : `<tr class="tot"><td>${T("Toplam")}</td>${hucre(bolumler[0].a)}${fark(bolumler[0].a)}</tr>`}</tbody></table></div>`}
     <div class="sumrow"><span class="muted">${R.grup ? `<b>${T("Grup süzgeci açık: tablo ve toplamlar yalnız “{g}” grubunu içerir.", { g: esc(R.grup) })}</b> ` : ""}${yilMod ? T("Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar yıllardır (eskiden yeniye); iki yıl işaretliyse Değişim = sonraki − önceki. İçinde bulunulan yıl bugüne kadarki kayıtları gösterir. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o yılın hareketleri açılır.", { pb: R.pb }) : T("Üstteki tür ve grup seçimi bu tabloya da uygulanır. Sütunlar işaretleme sırasıyla dizilir; iki işletme seçiliyse Fark = birinci − ikinci. Gider ve ödeme artı gösterilir. Tutarlar {pb} cinsindendir; kategori tutarına tıklayınca o işletmenin o dönemdeki hareketleri açılır.", { pb: R.pb })}</span></div>`;
   rpSiraUygula($("table.rks-t", B), R.sira?.k);
   const ciz = () => rKarsilastir(B, rows, yillar);
+  $("#rkFark", B)?.addEventListener("change", e => { R.kFark = e.target.checked; ciz(); });
+  $("#rkTop", B)?.addEventListener("change", e => { R.kTop = e.target.checked; ciz(); });
   $("#rkYilSec", B)?.addEventListener("change", e => R.yilYerinde?.(e.target.value));
   $$("[data-kmod]", B).forEach(b => b.onclick = () => { if (R.kMod !== b.dataset.kmod) { R.kMod = b.dataset.kmod; ciz(); } });
   $$("[data-kyisl]", B).forEach(c => c.onchange = () => { R.kYIsl = c.dataset.kyisl; R.kYil = null; ciz(); });
@@ -32236,7 +32250,7 @@ function ntyHtml(v) {
 }
 // pano boyu ve arama için düz metin
 const ntyDuz = v => { if (!ntyZengin(v)) return v || ""; const d = ntyKap(); d.innerHTML = v.replace(/^<!--z(:c)?-->/, ""); return ntyTemizle(d).duz; };
-const ntyKutu = l => `<div class="nt-ta nt-yazi${ntyCizgili(l.metin) ? " cizgili" : ""}" contenteditable="true" role="textbox" aria-multiline="true" data-nta="${l.id}" spellcheck="false" aria-label="${esc(l.ad)}" data-ph="${esc(T("Yazmaya başlayın; yazdıkça kaydedilir"))}">${ntyHtml(l.metin)}</div>`;
+const ntyKutu = l => `<div class="nt-ta nt-yazi${ntyCizgili(l.metin) ? " cizgili" : ""}" contenteditable="true" role="textbox" aria-multiline="true" data-nta="${l.id}" spellcheck="false" aria-label="${esc(l.ad)}">${ntyHtml(l.metin)}</div>`;
 const ntyCubuk = l => `<div class="nty-cubuk" data-nty="${l.id}" role="toolbar" aria-label="${esc(T("Yazı biçimi"))}">
   <button type="button" data-nyf="bold" title="${esc(T("Kalın (Ctrl+B)"))}"><b>K</b></button><button type="button" data-nyf="italic" title="${esc(T("İtalik (Ctrl+I)"))}"><i>T</i></button><button type="button" data-nyf="underline" title="${esc(T("Altı çizili (Ctrl+U)"))}"><u>A</u></button>
   <button type="button" data-nyf="normal" title="${esc(T("Normal yazı (seçili yazının biçimini ve rengini kaldırır)"))}">${T("Normal")}</button>

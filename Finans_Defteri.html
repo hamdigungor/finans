@@ -1834,7 +1834,7 @@ button.nobet.pt-n{cursor:pointer;text-align:left;font:inherit;color:inherit}
 .av-gec td{color:var(--muted)}
 @media (max-width:900px){.av-det{grid-template-columns:1fr}}
 .da-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(430px,calc((100% - 28px) / 3)),1fr));gap:14px;margin-top:12px;align-items:start}
-.da-t td{vertical-align:top}.da-t td:first-child{color:var(--muted);font-size:12.5px;min-width:90px;max-width:130px;white-space:normal}.da-t td,.da-t th{padding-left:8px;padding-right:8px}.da-t td.num{font-size:12.5px}.da-t th{vertical-align:bottom}
+.da-t td{vertical-align:top}.da-t td:first-child{color:var(--muted);font-size:12.5px;min-width:90px;max-width:130px;white-space:normal}.da-t td,.da-t th{padding-left:8px;padding-right:8px}.da-t td.num{font-size:12.5px}.da-t th{vertical-align:bottom}.da-t th .iz-alt{color:inherit;opacity:.85;font-weight:500}
 .da-t .da-top{background:var(--surface-2,color-mix(in srgb,var(--line) 35%,transparent));font-weight:600}
 .da-t .bt-bar{min-width:90px}
 @media (max-width:520px){.da-grid{grid-template-columns:1fr}}
@@ -2498,7 +2498,7 @@ input.kc-sec{width:16px;height:16px;accent-color:var(--accent);vertical-align:-3
 .hy-krk{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;margin-bottom:16px;border-left:3px solid #b7791f;font-size:13.5px}
 .hy-krk-l{display:flex;flex-direction:column;gap:2px;margin-top:8px;color:var(--muted);font-size:12.5px;max-height:150px;overflow:auto}
 .hy-krk-b{display:flex;gap:8px;flex:none}
-.ef-neden{width:auto;display:inline-block;padding:3px 24px 3px 8px;font-size:12.5px;height:auto;vertical-align:middle}
+select.i.ef-neden{width:auto!important;max-width:190px;min-width:0;flex:none;display:inline-block;padding:3px 24px 3px 8px;font-size:12.5px;height:auto;vertical-align:middle}
 .nk-sv{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;margin-bottom:16px;border-left:3px solid #b7791f;font-size:13.5px}
 .nk-sv-l{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px;max-height:190px;overflow:auto}
 .nk-sv-l label{display:flex;gap:10px;align-items:center}.nk-sv-l label>span:nth-of-type(2){color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2699,6 +2699,43 @@ table thead th.sg-iz{border-right:3px double var(--accent)!important}table thead
 .sk-katc{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:0 0 8px;font-size:12.5px}.sk-katc .muted{margin-right:auto}
 @media print{.sk-kp.kapali>:not(.panel-h){display:revert!important}.sk-katc{display:none}}
 @media (min-width:1700px){.t.compact.sk-t.sk-mit{width:auto;min-width:0}.t.compact.sk-t.sk-mit td,.t.compact.sk-t.sk-mit th{padding-left:12px;padding-right:12px}.t.compact.sk-t.sk-mit tr:not(.tot)>td:nth-child(2),.t.compact.sk-t.sk-mit th:nth-child(2){white-space:normal;width:580px;min-width:320px}}   /* geniş ekranda tablo içeriği kadar: ürün adı sabit genişlikte, sayılar hemen yanında; çok uzun adlar iki satıra iner */
+
+.ct-b{cursor:pointer;border:0;font:inherit;font-size:11.5px}.ct-b:hover{filter:brightness(.95)}.btn.ghost.sm.ct-v{padding:0 7px;font-size:11.5px;min-height:0;height:20px;line-height:18px;vertical-align:middle;margin:-2px 0}
+
+/* Depolar › Depo karşılaştırması */
+.dq-t th{font-weight:500;text-align:left;white-space:normal;min-width:200px}.dq-t td{min-width:140px}.dq-i{width:100%;max-width:120px;height:30px;padding:2px 8px;text-align:right}.dq-i.dq-tl{max-width:160px}
+.dq-dep{display:flex;align-items:center;gap:6px}.dq-dep select{min-width:140px;height:30px;padding-top:0;padding-bottom:0}.dq-nk{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;flex:none;vertical-align:-1px}
+.dq-ck{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}.dq-ck label{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.dq-alt{gap:8px 18px;flex-wrap:wrap}.dq-alt label:not(.btn){display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.dq-alt .dq-i,.dq-zam .dq-i{width:70px}.dq-zam{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.dq-ozet{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:16px 18px 6px}.dq-et{font-size:13px;color:var(--muted);font-weight:500}
+.dq-buyuk{font-size:38px;font-weight:700;line-height:1.1;color:var(--accent)}.dq-buyuk small,.dq-kk small{font-size:.45em;font-weight:500;color:var(--muted)}
+.dq-oneri{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2);font-size:13.5px}.dq-oneri.dq-iyi{border-color:var(--pos);background:var(--pos-soft);color:var(--pos);font-weight:500}
+.dq-kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:10px 18px 16px}
+.dq-kart{border:1px solid var(--line-strong);border-top:4px solid var(--dq);border-radius:8px;padding:12px 14px;display:grid;gap:5px;align-content:start}.dq-kart.dq-bos{opacity:.55}.dq-kart h3{margin:0;font-size:14px}
+.dq-kk{font-size:24px;font-weight:700;line-height:1.15}.dq-cub{display:flex;gap:2px;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin:2px 0 4px}.dq-cub i{background:var(--dq)}.dq-cub i.dq-h{opacity:.5}
+.dq-kd{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}.dq-kd span{color:var(--muted)}
+.dq-x{border-collapse:collapse}.dq-x th.dq-dh{text-align:center}.dq-pb{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:5px;font-weight:400;white-space:nowrap}
+.dq-x thead th .dq-pb button{font:inherit;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:5px;cursor:pointer;background:transparent!important;color:inherit;border:1px solid color-mix(in srgb,currentColor 50%,transparent)}
+.dq-x thead th .dq-pb button:hover{background:color-mix(in srgb,currentColor 18%,transparent)!important}
+.dq-pb label{display:inline-flex;align-items:center;gap:4px;font-size:11.5px}.dq-x thead th .dq-pb input{width:50px;height:24px;padding:0 5px;font:inherit;font-size:12px;text-align:right;border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);color:var(--fg)}
+.dq-x .dq-nk{outline:1.5px solid rgba(255,255,255,.75);outline-offset:0}
+.dq-x td.dq-ga{white-space:nowrap;font-weight:600;vertical-align:middle;width:1%;padding-right:18px;background:var(--surface-2)}.dq-x td.dq-al{color:var(--muted);font-size:12.5px;white-space:nowrap;vertical-align:middle;width:1%;padding-right:14px}
+.dq-x td.dq-tt{vertical-align:middle;background:var(--surface-2);width:1%;border-right:1px solid var(--line-strong)}.dq-x td.dq-tt .dq-i{font-weight:600;width:148px;max-width:none}
+.dq-x tbody tr.dq-gb>td{border-top:2px solid var(--line-strong)}.dq-x tbody tr:not(.dq-gb)>td{border-top:1px dashed var(--line)}.dq-x tbody tr:first-child>td{border-top:0}
+.dq-x td.dq-h{min-width:200px;padding:6px 10px;border-left:1px solid var(--line);vertical-align:middle}
+.dq-hu{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;justify-content:flex-end}.dq-hu .dq-i{width:136px;max-width:none;flex:none}.dq-or{font-size:11.5px;color:var(--muted);width:44px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.dq-sg{order:2;flex:1 1 100%;min-width:60px;height:16px;margin:0;accent-color:var(--dq)}.dq-sg:disabled{opacity:.35}
+.dq-x td.dq-iyi{background:var(--pos-soft)}.dq-x td.dq-iyi .dq-or{color:var(--pos);font-weight:700}
+.t.compact.dq-x td:last-child,.t.compact.dq-x th:last-child,.t.compact.dq-t td:last-child,.t.compact.dq-t th:last-child{position:static;box-shadow:none}.dq-x td.dq-iyi:last-child{background:var(--pos-soft)}
+.dq-kg{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+@media (min-width:1300px){.dq-kg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.dq-kg>.dq-kayr-ic{border-left:1px solid var(--line-strong)}}
+.t.dq-kt{width:100%!important;min-width:0!important}.dq-ks{display:block;font-weight:400;font-size:11.5px;opacity:.75}.btn.dq-ib{padding:4px 6px;line-height:0}.dq-kt thead th .dq-ts{font:inherit;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:5px;cursor:pointer;white-space:nowrap;background:transparent!important;color:inherit;border:1px solid color-mix(in srgb,currentColor 50%,transparent)}.dq-kt thead th .dq-ts:hover{background:color-mix(in srgb,currentColor 18%,transparent)!important}.btn.dq-ib svg{width:15px;height:15px}.dq-kt td{vertical-align:middle}.dq-kt td:first-child{white-space:normal!important;min-width:180px;overflow-wrap:anywhere}.dq-kt td:first-child .badge{white-space:nowrap}.dq-kadi{font-weight:600}.t.compact.dq-kt tbody tr.dq-ksec>td,.t.compact.dq-kt tbody tr.dq-ksec:hover>td{background-color:var(--surface-2);background-image:linear-gradient(color-mix(in srgb,var(--accent) 7%,transparent),color-mix(in srgb,var(--accent) 7%,transparent))}.dq-kt tr.dq-ksec>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.t.compact.dq-kt td:last-child,.t.compact.dq-kt th:last-child,.dq-kayr-ic .t.compact td:last-child,.dq-kayr-ic .t.compact th:last-child{position:static;box-shadow:none}
+.dq-kayr-ic{padding:12px 16px 14px;display:grid;gap:8px;background:var(--surface-2);min-width:0;align-self:stretch;align-content:start}.dq-kayr-ic h3{margin:0;font-size:15px}.dq-kayr-ic .tw{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+/* alım tablosu ve depo koşulları geniş ekranda yan yana */
+.dq-yan{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px;align-items:start}.dq-yan>.panel{min-width:0}
+@media (min-width:2240px){.dq-yan{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}.dq-yan .dq-t th{min-width:0}.dq-yan .dq-t td{min-width:0}.dq-yan .dq-t td{padding-left:8px;padding-right:8px}.dq-yan .dq-t td .i{width:118px;max-width:118px}.dq-yan .dq-dep select.i{min-width:0;width:136px;max-width:136px;padding-left:6px;padding-right:20px}.dq-yan .dq-dep{gap:4px}.dq-yan .dq-ck{max-width:140px}}
+#dqAlt td{border-left:0}#dqAlt tr:first-child>td{border-top:2px solid var(--line-strong)}
 
 </style>
 </head>
@@ -9895,6 +9932,259 @@ const EN = {
   "{n} tekrarlı satır bir kez sayıldı": "{n} repeated rows counted once",
   "{n} dosyadan en büyüğü alındı": "largest of {n} files used",
   "Eczane programının karekodlu miat dökümü: stoktaki bütün kutular, depo ve giriş tarihi sütunlarıyla tek dosya. Her yüklemede eskisinin yerine geçer. Sonuç 'Miat' sekmesinde.": "The pharmacy software's data-matrix expiry export: all boxes in stock, with wholesaler and entry date columns, in a single file. Each upload replaces the previous one. Results are on the 'Expiry' tab.",
+  "tahsilde: {b}": "at bank for collection: {b}",
+  "tahsilde → {b}": "at bank → {b}",
+  "Bankaya tahsile ver": "Give to bank for collection",
+  "Bankaya tahsile verildi ({t}). Değiştirmek ya da geri almak için tıklayın.": "Given to the bank for collection ({t}). Click to change or undo.",
+  "Çek / senet bankaya tahsile verildiyse işaretleyin: nakit akışta banka ve paranın hesaba geçeceği gün yazılır.": "Mark if the cheque / note was given to the bank for collection: the bank and the day the money arrives are written to the cash flow.",
+  "Banka hesabı": "Bank account",
+  "Bankaya verildiği gün": "Day given to the bank",
+  "Çekin bankası bu bankayla aynı": "The cheque's bank is the same as this bank",
+  "Paranın hesaba geçeceği gün: {t}": "Day the money arrives: {t}",
+  "aynı banka: vade günü": "same bank: due date",
+  "farklı banka: vadeden sonraki iş günü": "different bank: business day after due date",
+  "Banka hesabını seçin.": "Select the bank account.",
+  "İşaret kaldırıldı": "Mark removed",
+  "Son 2 iş günü ve ileri vadeli": "Last 2 business days and upcoming",
+  "Tüm cariler": "All parties",
+  "Tüm durumlar": "All statuses",
+  "Elde": "In hand",
+  "Tahsilde": "At bank",
+  "{n} faturanın hiçbiri KDV'ye girmiyor": "none of the {n} invoices count towards VAT",
+  "Gelen fatura KDV'si": "Incoming invoice VAT",
+  "Giden fatura KDV'si": "Outgoing invoice VAT",
+  "Gelen fatura KDV'si toplamı": "Total incoming invoice VAT",
+  "Giden fatura KDV'si toplamı": "Total outgoing invoice VAT",
+  "Aşağıdaki fatura tablolarından bu ayın gelen ve giden fatura KDV'sini getirir; yazmadan önce eski ve yeni rakamı gösterir": "Brings this month's incoming and outgoing invoice VAT from the invoice tables below; shows the old and new figure before writing",
+  "Önceki aydan devir hesaba katılmadan, yalnız bu ayın gelen ve giden fatura KDV'si arasındaki fark": "Difference between this month's incoming and outgoing invoice VAT only, without the carry-over from the previous month",
+  "Gelen fatura KDV'si · şimdi": "Incoming invoice VAT · now",
+  "Gelen fatura KDV'si · faturalardan": "Incoming invoice VAT · from invoices",
+  "Giden fatura KDV'si · şimdi": "Outgoing invoice VAT · now",
+  "Giden fatura KDV'si · faturalardan": "Outgoing invoice VAT · from invoices",
+  "Sınıflanmamış fatura var ({n}); bunlar gelen fatura KDV'sine katılmadı. Önce aşağıdaki satıcı listesinden sınıflayın.": "There are unclassified invoices ({n}); they were not included in incoming invoice VAT. Classify them first in the seller list below.",
+  "POS raporu yüklenmemiş eczane var; giden fatura KDV'si eksik olur.": "A pharmacy has no POS report uploaded; outgoing invoice VAT will be incomplete.",
+  "Gelen fatura KDV'sini yaz": "Write incoming invoice VAT",
+  "Giden fatura KDV'sini yaz": "Write outgoing invoice VAT",
+  "Bu ay için POS raporu yüklenmedi; giden fatura KDV'si eksik.": "No POS report uploaded for this month; outgoing invoice VAT is incomplete.",
+  "giden fatura KDV'si fazla (ödenecek yönünde)": "outgoing invoice VAT is higher (towards payable)",
+  "gelen fatura KDV'si fazla (devreden yönünde)": "incoming invoice VAT is higher (towards carry-forward)",
+  "KDV takibi ve faturalardan gelen / giden fatura KDV'si": "VAT tracker and incoming / outgoing invoice VAT from invoices",
+  "{y} giden fatura KDV'ye eklendi.": "{y} outgoing invoices added to VAT.",
+  "{n} giden (sizin kestiğiniz) fatura KDV'ye yazıldı.": "{n} outgoing invoices (issued by you) were written to VAT.",
+  "Fatura tablolarındaki rakamlar takipteki aynı adlı satırlara yazılır. Gelen: Mal alışı, Masraf, İade (gelen). Giden: SGK faturaları, Kurum ve diğer satış faturaları, İade (giden), POS satışları. Bu satırlardaki eski tutarın yerine geçer. Devir ve kendi eklediğiniz satırlar değişmez. POS raporu yüklenmemişse POS satırına dokunulmaz.": "Figures from the invoice tables are written to the tracker rows of the same name. Incoming: Goods purchase, Expense, Returns (incoming). Outgoing: SGK invoices, Institution and other sales invoices, Returns (outgoing), POS sales. They replace the old amount on these rows. Carry-forward and rows you added yourself are not changed. If no POS report is uploaded the POS row is left untouched.",
+  "İade (gelen)": "Returns (incoming)",
+  "İade (giden)": "Returns (outgoing)",
+  "gelen satırı": "incoming row",
+  "giden satırı": "outgoing row",
+  "İndirilecek KDV (mal + masraf + iade)": "Deductible VAT (goods + expense + returns)",
+  "Size kesilen iade faturaları: KDV'si indirilecek KDV'ye katılır. KDV'ye girmeyecekse fatura listesinden 'İş dışı' yapın.": "Return invoices issued to you: their VAT is included in deductible VAT. If one should not count, set it to 'Non-business' in the invoice list.",
+  "Depoya kestiğiniz iade faturaları giden tarafında tutulur": "Return invoices you issue to the wholesaler are kept on the outgoing side",
+  "giden fazla": "outgoing higher",
+  "gelen fazla": "incoming higher",
+  "gelen − giden": "incoming − outgoing",
+  "Devir + gelen − giden": "Carry-forward + incoming − outgoing",
+  "Gelen fatura yükle (XML / ZIP)": "Upload incoming invoices (XML / ZIP)",
+  "Bu ayda bu eczaneye bağlı gelen fatura yok.": "No incoming invoice linked to this pharmacy this month.",
+  "%{z} zam": "{z}% increase",
+  "%{z} zam, milyon TL, KDV hariç. Parantez içinde o depodaki kazanç oranı.": "{z}% increase, million TL, excl. VAT. Gain rate at that wholesaler in brackets.",
+  "%{z} zamma göre, hediye dahil. Hedefi tutmayan seçenekler alınmadı; aynı depolardan oluşanların yalnız en iyisi gösterildi.": "At {z}% increase, gift included. Options that miss a target are left out; only the best of each wholesaler set is shown.",
+  ", bunun {h}'si hediye": ", of which {h} is the gift",
+  "Alım ve genel değerler": "Purchases and general values",
+  "Bin TL, yıllık. Koyu hücre o sütunun en yükseği. Satıra tıklayınca hangi ürünün hangi depodan alınacağı altta görünür.": "Thousand TL per year. The highlighted cell is the highest in its column. Click a row to see which product to buy from which wholesaler.",
+  "Bu ayarlarla koşulları sağlayan seçenek yok.": "No option meets the conditions with these settings.",
+  "Bu depo zaten seçili.": "This wholesaler is already selected.",
+  "Bu kategorideki alımın online verilen yüzdesi; online prim yalnız bu kısma yazılır": "Share of this category ordered online; the online bonus applies only to this part",
+  "Bu primler ne zaman ele geçer (ay)": "When these bonuses are received (months)",
+  "Bu yılın net alımı": "This year's net purchases",
+  "Bütün depolar, koşullar ve alım tutarları silinsin mi?": "Delete all wholesalers, terms and purchase amounts?",
+  "Bütün depolarda koşulu eşit sayılır; kazanç yazılmaz, ciroya ve hedefe sayılır": "Terms assumed equal at all wholesalers; no gain is counted, but it counts towards turnover and targets",
+  "Bütün seçenekler": "All options",
+  "Depo ekle": "Add wholesaler",
+  "Depo karşılaştırması": "Wholesaler comparison",
+  "Depolar ve koşulları": "Wholesalers and terms",
+  "Deponun prim / iskonto için istediği yıllık alım. Yoksa 0.": "Annual purchase the wholesaler requires for the bonus / discount. 0 if none.",
+  "Depoyu karşılaştırmadan çıkar": "Remove wholesaler from comparison",
+  "Değerler dosyadan yüklendi": "Values loaded from file",
+  "Değişiklikler kendiliğinden kaydedilir ve bütün cihazlarda aynı görünür.": "Changes are saved automatically and appear the same on all devices.",
+  "Dosya okunamadı.": "File could not be read.",
+  "Dosyadan yükle": "Load from file",
+  "Dosyaya kaydet": "Save to file",
+  "Ek vade, KDV dahil tutarın o sürede getireceği faizle değerlenir. Geç ele geçen prim ve risturn aynı getiriyle ödeme gününe indirilir. 'En kârlı pay' seçeneklerinde hedef ve hediye eşikleri karşılanır, kalan alım en çok kazandıran depoya verilir. Kan ürününde bütün depolar eşit sayılır; ciroya sayılır ve depolara payları oranında bölünür. Rakamlar bilgi içindir; anlaşmadan önce koşulları depodan yazılı alın.": "Extra term is valued at the interest the VAT-inclusive amount would earn over that period. Bonuses and refunds received late are discounted to the payment day at the same return. In 'most profitable share' options targets and gift thresholds are met and the remaining purchases go to the wholesaler that gains most. Blood products are treated as equal at all wholesalers; they count towards turnover and are split by share. Figures are for information; get the terms in writing from the wholesaler before agreeing.",
+  "En kârlı üç öneri": "Top three options",
+  "En kârlısı: {a}": "Most profitable: {a}",
+  "Farklı depolarla en yakın seçenek {a}, {f} geride.": "The closest option with different wholesalers is {a}, {f} behind.",
+  "Hedef tutmazsa primler sayılmasın": "Don't count bonuses if the target is missed",
+  "Hediye": "Gift",
+  "Hediye / tatil değeri (bin TL)": "Gift / holiday value (thousand TL)",
+  "Hediye dahil": "Incl. gift",
+  "Hediye eşiğinin altında kalan depoda hediye eklenmedi.": "No gift added for a wholesaler below its gift threshold.",
+  "Hediye hariç": "Excl. gift",
+  "Hediye hariç {a}": "Excl. gift {a}",
+  "Hediye hariç {a}, dahil {b}": "Excl. gift {a}, incl. {b}",
+  "Hediye için en az alım, KDV hariç (milyon TL)": "Minimum purchase for gift, excl. VAT (million TL)",
+  "Hediye yok": "No gift",
+  "Hepsini sıfırla": "Reset all",
+  "Her depo için aynı alanlar; olanları doldurun, olmayanı boş ya da 0 bırakın": "Same fields for every wholesaler; fill in what applies, leave the rest empty or 0",
+  "Hesap nasıl yapılıyor?": "How is it calculated?",
+  "Kan ürünü": "Blood products",
+  "Kan ürününde ek vade kazancını say": "Count extra-term gain on blood products",
+  "Karşılaştırma tabanı vade (gün)": "Baseline term for comparison (days)",
+  "Karşılaştırmak için 'Depo ekle' ile en az bir depo seçin.": "Use 'Add wholesaler' to pick at least one wholesaler to compare.",
+  "Kazanç, bu vadede ve primsiz bir depodan aynı alımı yapmaya göre hesaplanır": "Gain is measured against making the same purchases from a wholesaler with this term and no bonus",
+  "Milyon TL, KDV hariç": "Million TL, excl. VAT",
+  "Online payı (%)": "Online share (%)",
+  "Online prim hangi kategorilere": "Online bonus applies to",
+  "Online prim ne zaman ele geçer (ay)": "When the online bonus is received (months)",
+  "Online primi (%)": "Online bonus (%)",
+  "Ortalama KDV (%)": "Average VAT (%)",
+  "Paranızın aylık net getirisi (%)": "Monthly net return on your money (%)",
+  "Prim, iskonto ve vade": "Bonus, discount and term",
+  "Risturn (%)": "Patronage refund (%)",
+  "Risturn ne zaman ele geçer (ay)": "When the refund is received (months)",
+  "Sıfırla": "Reset",
+  "Taban vadedeki ödeme gününden kaç ay sonra elinize geçtiği. Faturada düşülüyorsa 0, ödemeden önce geçiyorsa eksi (örn. -1), yıl sonunda toplu ödeniyorsa ortalama bekleme (örn. 3,5).": "How many months after the baseline payment day you receive it. 0 if deducted on the invoice, negative if received before payment (e.g. -1), the average wait if paid in a lump at year end (e.g. 3.5).",
+  "Tutarlar, {v} gün vadeli ve primsiz bir depodan aynı alımı yapmaya göre yıllık kazançtır. Mal fazlası bütün depolarda eşit sayıldı.": "Amounts are the annual gain versus making the same purchases from a wholesaler with a {v}-day term and no bonus. Free goods assumed equal at all wholesalers.",
+  "Yalnız {a}": "{a} only",
+  "Yıllık alım hedefi, KDV dahil (milyon TL)": "Annual purchase target, incl. VAT (million TL)",
+  "Zamma göre:": "By increase:",
+  "bin": "k",
+  "birinciden {f} geride": "{f} behind the first",
+  "kan ürünü": "blood products",
+  "mn TL": "mn TL",
+  "{a} hedefi tutmaz": "{a} target is missed",
+  "{a} karşılaştırmadan çıkarılsın mı? Girdiğiniz koşullar silinir.": "Remove {a} from the comparison? The terms you entered will be deleted.",
+  "{a}: hedef tutmazsa prim ve iskontoların geri istenip istenmediğini imzadan önce öğrenin.": "{a}: before signing, find out whether bonuses and discounts are clawed back if the target is missed.",
+  "{a}: hediyeyi ve koşulunu yazılı alın.": "{a}: get the gift and its condition in writing.",
+  "{a}: neyi kimden almalı?": "{a}: what to buy from whom?",
+  "{k} primi / iskontosu (%)": "{k} bonus / discount (%)",
+  "{n}. depo": "Wholesaler {n}",
+  "{n}. depo · seçin": "Wholesaler {n} · select",
+  "Ürünleri ayırmadan her depodan karışık al": "Buy a mix from every wholesaler without splitting products",
+  "İlaca %{z} zamla {t} milyon TL alımda yılda {k} kazandırıyor": "With a {z}% drug price increase, on {t} million TL of purchases it gains {k} a year",
+  "İlaç zammı": "Drug price increase",
+  "İlaç zammı senaryosu {n} (%)": "Price increase scenario {n} (%)",
+  "İşaretlenirse kan ürününde de deponun ek vadesinin kazancı yazılır": "If ticked, the wholesaler's extra-term gain is also counted on blood products",
+  "1. kademe": "Tier 1",
+  "2. kademe": "Tier 2",
+  "3. kademe": "Tier 3",
+  "Kademesiz ilaç": "Untiered drugs",
+  "İlaç dışı (ıtriyat)": "Non-drug (cosmetics)",
+  "online": "online",
+  "online dışı": "offline",
+  "eşit pay": "equal share",
+  "en kârlı pay": "most profitable share",
+  "hedef tutmaz": "target missed",
+  "hedef bazı senaryolarda tutmaz": "target missed in some scenarios",
+  "Alım tutarlarını girin; sonuçlar burada görünür.": "Enter purchase amounts; results appear here.",
+  "Depoları seçip koşullarını ve alım tutarlarını girin; sonuçlar burada görünür.": "Select wholesalers and enter their terms and purchase amounts; results appear here.",
+  "%{z} zamda yıllık kazanç": "Annual gain at {z}% increase",
+  "%{z} zamla alım": "Purchases at {z}% increase",
+  "%{z} zamla, depo başına alım zamlı tutardır.": "At {z}% increase; per-wholesaler purchases are the increased amounts.",
+  "%{z} zamla; hedef ve hediye eşikleri karşılanır, kalan alım en çok kazandıran depoya verilir": "at {z}% increase; targets and gift thresholds are met, the rest goes to the wholesaler that gains most",
+  "'{a}' seçeneği silinsin mi?": "Delete option '{a}'?",
+  "Alım, hediye için gereken tutarın altında": "Purchases are below the amount required for the gift",
+  "Alınacak toplam": "Total to buy",
+  "Bu dağılımı, ürün ürün tutarlarıyla seçeneklerinize ekler; sonra değiştirebilirsiniz": "Adds this allocation to your options with per-product amounts; you can edit it afterwards",
+  "Bu depoda kazanç oranı: %{o}": "Gain rate at this wholesaler: {o}%",
+  "Bu seçenekteki bütün tutarları siler": "Clears all amounts in this option",
+  "Bütün depolar, koşullar, alım tutarları ve seçenekler silinsin mi?": "Delete all wholesalers, terms, purchase amounts and options?",
+  "Dağılım": "Allocation",
+  "Dağıtılmamış {t} TL alım var; kazanca katılmadı.": "{t} TL of purchases is not allocated; not included in the gain.",
+  "Depodan alım (bu yılın fiyatıyla)": "Purchases from wholesaler (this year's prices)",
+  "Deponun prim / iskonto için istediği yıllık alım (TL). Yoksa boş.": "Annual purchase (TL) the wholesaler requires for the bonus / discount. Leave empty if none.",
+  "En çok 12 seçenek tutulur.": "At most 12 options are kept.",
+  "Hedef (KDV dahil alım / hedef)": "Target (purchases incl. VAT / target)",
+  "Hediye / tatil değeri": "Gift / holiday value",
+  "Hediye için en az alım, KDV hariç": "Minimum purchase for gift, excl. VAT",
+  "Her depo için aynı alanlar; olanları doldurun, olmayanı boş bırakın": "Same fields for every wholesaler; fill in what applies, leave the rest empty",
+  "Her satırda kalan tutarı bu depoya yazar": "Writes the remaining amount of every row to this wholesaler",
+  "Kan ürünü: kazanç yazılmaz, hedefe ve eşiğe sayılır": "Blood products: no gain counted; counts towards target and threshold",
+  "Kırmızı satırlarda depolara yazdığınız tutar, alınacak toplamı aşıyor.": "In the red rows the amounts you entered exceed the total to buy.",
+  "Prim, iskonto ve vade kazancı": "Bonus, discount and term gain",
+  "Programın önerdiği dağılımlar": "Allocations suggested by the program",
+  "Seçenek adı": "Option name",
+  "Seçenekler": "Options",
+  "Seçeneklerime ekle": "Add to my options",
+  "Seçeneklerin karşılaştırması": "Comparison of options",
+  "Seçeneklerinize eklendi; tutarları değiştirebilirsiniz.": "Added to your options; you can change the amounts.",
+  "Seçeneğe ad verin": "Name the option",
+  "Tutar, KDV hariç": "Amount, excl. VAT",
+  "Tutarlar TL olarak, tam yazılır": "Amounts are entered in full, in TL",
+  "Yıllık alım hedefi, KDV dahil": "Annual purchase target, incl. VAT",
+  "Yıllık kazanç": "Annual gain",
+  "Yıllık kazanç, TL. Koyu hücre o sütunun en yükseği.": "Annual gain, TL. The highlighted cell is the highest in its column.",
+  "eşik altı": "below threshold",
+  "hediye {h}": "gift {h}",
+  "kalanı buraya": "rest here",
+  "kopya": "copy",
+  "{a} karşılaştırmadan çıkarılsın mı? Girdiğiniz koşullar ve seçeneklerde bu depoya yazdığınız tutarlar silinir.": "Remove {a} from the comparison? Its terms and the amounts you entered for it in your options will be deleted.",
+  "Örnek seçenek": "Sample option",
+  "Önce alım tutarlarını girin.": "Enter purchase amounts first.",
+  "Önce depoları seçip koşullarını ve alım tutarlarını girin.": "First select wholesalers and enter their terms and purchase amounts.",
+  "fazla dağıtılmış satır var": "some rows are over-allocated",
+  "dağıtılmamış alım var": "some purchases are not allocated",
+  "Ek vade, KDV dahil tutarın o sürede getireceği faizle değerlenir. Geç ele geçen prim ve risturn aynı getiriyle ödeme gününe indirilir. Kan ürününde bütün depolar eşit sayılır; kazanç yazılmaz, hedefe ve eşiğe sayılır. Rakamlar bilgi içindir; anlaşmadan önce koşulları depodan yazılı alın.": "Extra term is valued at the interest the VAT-inclusive amount would earn over that period. Bonuses and refunds received late are discounted to the payment day at the same return. Blood products are treated as equal at all wholesalers; no gain is counted, they count towards targets and thresholds. Figures are for information; get the terms in writing from the wholesaler before agreeing.",
+  "Hangi üründen hangi depodan ne kadar alacağınızı yazın (bu yılın fiyatlarıyla, KDV hariç TL). Kazanç seçili zam oranına göre hesaplanır.": "Enter how much of each product you will buy from each wholesaler (this year's prices, TL excl. VAT). The gain is calculated for the selected price increase.",
+  "Henüz seçenek yok. 'Seçenek ekle' ile boş bir tablo açın ya da aşağıdaki 'Programın önerdiği dağılımlar'dan birini seçeneklerinize ekleyin.": "No options yet. Use 'Add option' to open an empty table or add one of the 'Allocations suggested by the program' below to your options.",
+  "%{z} zamla": "At {z}% increase",
+  "Alım": "Purchases",
+  "Alım tablosundaki tutarları en kârlı dağılımla değiştirir; sonra elle düzeltebilirsiniz": "Replaces the amounts in the table with the most profitable allocation; you can adjust them afterwards",
+  "Aynı alımı en kârlı biçimde dağıtsaydınız:": "If you allocated the same purchases most profitably:",
+  "Aşağıdaki tabloya hangi depodan ne kadar alacağınızı yazın.": "Enter in the table below how much you will buy from each wholesaler.",
+  "Aşağıdan 'Depo ekle' ile depoları seçip koşullarını yazın; sonra hangi depodan ne kadar alacağınızı girin.": "Use 'Add wholesaler' below to select wholesalers and enter their terms; then enter how much you will buy from each.",
+  "Beklenen ilaç zammı (%)": "Expected drug price increase (%)",
+  "Bu alım için en kârlı dağılım bu.": "This is the most profitable allocation for these purchases.",
+  "Bu dağılımla yıllık kazancınız": "Your annual gain with this allocation",
+  "Bu yılın fiyatıyla, KDV hariç TL. Kutunun altındaki oran o depoda o ürünün kazancıdır; yeşil olan en kârlısı.": "This year's prices, TL excl. VAT. The rate under each box is the gain for that product at that wholesaler; green is the best.",
+  "Hangi depodan ne kadar alacaksınız?": "How much will you buy from each wholesaler?",
+  "Kazanç oranı": "Gain rate",
+  "Tabloya uygula": "Apply to table",
+  "Toplam alım": "Total purchases",
+  "Yazdığınız tutarlar, aynı toplam alımın en kârlı dağılımıyla değiştirilsin mi?": "Replace the amounts you entered with the most profitable allocation of the same total purchases?",
+  "tutuyor": "met",
+  "{a} TL alımda (%{z} zamla) · prim, iskonto ve vade {h}{t}": "On {a} TL of purchases (at {z}% increase) · bonus, discount and term {h}{t}",
+  "{a} karşılaştırmadan çıkarılsın mı? Girdiğiniz koşullar ve bu depoya yazdığınız alım tutarları silinir.": "Remove {a} from the comparison? Its terms and the purchase amounts you entered for it will be deleted.",
+  "{t} eksik": "{t} short",
+  "Kazanç": "Gain",
+  "Kazanç, {v} gün vadeli ve primsiz bir depodan aynı alımı yapmaya göre yıllık farktır: ek vadenin faiz getirisi, primler, iskontolar, risturn ve hediye. Kan ürününde kazanç yazılmaz; hedefe ve hediye eşiğine sayılır. Mal fazlası bütün depolarda eşit sayıldı. Rakamlar bilgi içindir; koşulları depodan yazılı alın.": "Gain is the annual difference versus making the same purchases from a wholesaler with a {v}-day term and no bonus: interest on the extra term, bonuses, discounts, refunds and gifts. No gain is counted on blood products; they count towards targets and gift thresholds. Free goods assumed equal at all wholesalers. Figures are for information; get the terms in writing from the wholesaler.",
+  "Önce bu yılki alımı yazın; sonra kutuya yazarak ya da çubuğu çekerek depolara dağıtın. Azalttığınız tutar sıradaki kutuya geçer. Yeşil, o üründe en kârlı depo.": "First enter this year's purchases; then allocate them to wholesalers by typing in a box or dragging its slider. An amount you reduce moves to the next box. Green marks the most profitable wholesaler for that product.",
+  "Bu yılki alım, KDV hariç": "This year's purchases, excl. VAT",
+  "Bu depoda bu ürünün kazanç oranı": "Gain rate for this product at this wholesaler",
+  "En çok 30 kayıt tutulur; eskilerden silin.": "At most 30 records are kept; delete older ones.",
+  "Kayıt {n}": "Record {n}",
+  "Sonuç kaydedildi": "Result saved",
+  "'{a}' kaydı silinsin mi?": "Delete record '{a}'?",
+  "Şu anki depo koşulları ve alım tutarları '{a}' kaydındaki haliyle değiştirilsin mi? Kaydetmediğiniz değişiklikler kaybolur.": "Replace the current wholesaler terms and purchase amounts with those in record '{a}'? Changes you have not saved as a record will be lost.",
+  "Bu sonucu, depolardan alımlar ve kazançla birlikte aşağıdaki listeye ekler; sonra ayarları değiştirip yeni sonuçlarla karşılaştırabilirsiniz": "Adds this result to the list below with per-wholesaler purchases and gain; you can then change the settings and compare with new results",
+  "Bu sonucu kaydet": "Save this result",
+  "Kaydettiğim sonuçlar": "My saved results",
+  "Rakamlar kaydettiğiniz andaki gibi durur; en yüksek kazanç yeşil": "Figures stay as they were when saved; the highest gain is green",
+  "Zam": "Increase",
+  "Depolardan alım → kazanç": "Purchases by wholesaler → gain",
+  "Kayıt adı": "Record name",
+  "Depo koşullarını ve alım tutarlarını bu kayıttaki haline getirir": "Restores the wholesaler terms and purchase amounts to this record",
+  "Bu ayara dön": "Restore these settings",
+  "Bütün alımı bu depoya yazar": "Puts all purchases on this wholesaler",
+  "Her üründe alımın yarısını bu depoya yazar; kalanı diğer depolara şimdiki payları oranında dağıtır": "Puts half of each product's purchases on this wholesaler; the rest is spread over the others in proportion to their current shares",
+  "Bu depodaki bütün tutarları diğer depolara aktarır": "Moves all amounts on this wholesaler to the others",
+  "Pay %": "Share %",
+  "Bu deponun toplam alımdaki payı. Yazdığınız oran her ürüne uygulanır; kalan, diğer depolara şimdiki payları oranında dağıtılır.": "This wholesaler's share of total purchases. The rate you enter is applied to every product; the rest is spread over the other wholesalers in proportion to their current shares.",
+  "Bu deponun toplam alımdaki payı. Yazdığınız oran her ürüne uygulanır; artan tutar sıradaki depoya geçer, eksik sıradaki depolardan alınır.": "This wholesaler's share of total purchases. The rate you enter is applied to every product; any surplus moves to the next wholesaler, any shortfall is taken from the following ones.",
+  "Bu depodaki bütün tutarları sıradaki depoya aktarır": "Moves all amounts on this wholesaler to the next one",
+  "Hangi üründen hangi depodan ne kadar (bu yılın fiyatıyla, KDV hariç). Parantez içinde o depoda o ürünün kazanç oranı.": "How much of each product from each wholesaler (this year's prices, excl. VAT). The gain rate for that product at that wholesaler is in brackets.",
+  "vade {v} gün": "term {v} days",
+  "hedef {h}": "target {h}",
+  "Ayrıntı için satıra tıklayın": "Click the row for details",
+  "Satıra tıklayınca hangi üründen hangi depodan ne kadar alındığı açılır. En yüksek kazanç yeşil.": "Click a row to see how much of each product is bought from each wholesaler. The highest gain is green.",
+  "Kazancı yüksekten düşüğe sıralı. Satıra tıklayınca ayrıntısı sağda görünür.": "Sorted by gain, highest first. Click a row to see its details on the right.",
+  "Depolar ve payları": "Wholesalers and shares",
+  "en yüksek": "highest",
+  "%{z} zamla {a} TL alım · yıllık kazanç {k} TL": "{a} TL of purchases at {z}% increase · annual gain {k} TL",
+  "Tutarlar bu yılın fiyatıyla, KDV hariç; parantez içinde o depoda o ürünün kazanç oranı.": "Amounts at this year's prices, excl. VAT; the gain rate for that product at that wholesaler is in brackets.",
+  "alım · kazanç": "purchases · gain",
+  "Geri yükle: depo koşullarını ve alım tutarlarını bu kayıttaki haline getirir": "Restore: sets wholesaler terms and purchase amounts back to this record",
+  "Kaydettiğim bütün sonuçları siler": "Deletes all saved results",
+  "Kaydettiğiniz {n} sonucun hepsi silinsin mi? Depo koşulları ve alım tutarları değişmez.": "Delete all {n} saved results? Wholesaler terms and purchase amounts are not changed.",
 };
 
 /* =====================================================================
@@ -14800,7 +15090,12 @@ function openEntry(preset = {}) {
       // tarım / hayvancılıktan otomatik açılan hareket burada düzenlense de kaynağına bağlı kalır (kaynak değişince yine üzerine yazar)
       if (st.edit?.ek?.kaynak && HI_KAYNAK[st.edit.ek.kaynak]) v.ek = { ...(v.ek || {}), kaynak: st.edit.ek.kaynak, kid: st.edit.ek.kid };
       { const W = $("#wTkU", d), u0 = W && !W.hidden ? g("eTkU") : st.edit?.ek?.urun, u = typeof u0 === "string" && u0.includes("|") ? u0.split("|") : u0, sz = W && !W.hidden ? +g("eTkS") || null : st.edit?.ek?.sezon;   // kârlılık: tarım ürünü ve sezon
-        if (u) v.ek = { ...(v.ek || {}), urun: u, ...(sz ? { sezon: sz } : {}) }; }
+        if (u) v.ek = { ...(v.ek || {}), urun: u, ...(sz ? { sezon: sz } : {}) };
+        else if (sz) v.ek = { ...(v.ek || {}), sezon: sz };   /* ürünsüz, yalnız sezonu seçilmiş kayıt: sezon korunur */
+        /* Bu formun yönetmediği ek bilgiler düzenlemede aynen korunur (yoksa yalnız açıklama düzeltilse bile silinirdi): çek cirosu ve ay sonu karşılık bağı her zaman;
+           tarım kârlılığı seçimleri (dağıtım, sezonlara bölme, ortak, otomatik işareti) kategori değişmediyse. Ürün seçilirse "ortak" işareti kalkar. */
+        const e0 = st.edit?.ek; if (e0 && typeof e0 === "object") { const koru = ["ciro", "karsilik"]; if (String(st.edit.kategori_id ?? "") === String(v.kategori_id ?? "")) koru.push("dag", "bol", "oto", ...(u ? [] : ["ortak"]));
+          for (const k of koru) if (e0[k] !== undefined && (v.ek || {})[k] === undefined) v.ek = { ...(v.ek || {}), [k]: e0[k] }; } }
       if (v.depo_id && !v.isletme_id) errs.push(T("işletme (depo carisi için)"));
       v.dv = null;
       if (rol === "doviz" && !st.edit) { const b = evalAmount(g("dvT")), pb2 = g("dvPb"); v.dvPb = pb2; if (isNaN(b) || !b) errs.push(st.mode === "giris" ? T("karşılığında çıkan tutar") : T("karşılığında giren tutar")); else if (pb2 === v.para_birimi) errs.push(T("farklı bir para birimi")); else v.dv = { tutar: Math.abs(b), pb: pb2 }; }
@@ -15021,7 +15316,7 @@ function dovizBacaklari({ tarih, hesap_id, isletme_id, kategori_id, cikan, cikan
    Cari bakiye = Giren (fatura, devir, iade alınan çek/senet...) − Çıkan (ödeme, iade faturası, çek/senet verilmesi...)
    ===================================================================== */
 // "Cari durum" sekmesinde sağda çek ve senetler de görünür (eski "belge" sekmesi oraya açılır)
-const DEPO_TABS = [["cari", "Cari durum · çek ve senetler"], ["cekdef", "Çek defteri"], ["hareket", "Hareketler"], ["hizli", "Hızlı giriş"], ["ozet", "Alım özeti"], ["anlasma", "Anlaşmalar"], ["kosul", "Çalışma koşulları"], ["efatura", "E-fatura"], ["kart", "Kart çekim planı"]];
+const DEPO_TABS = [["cari", "Cari durum · çek ve senetler"], ["cekdef", "Çek defteri"], ["hareket", "Hareketler"], ["hizli", "Hızlı giriş"], ["ozet", "Alım özeti"], ["anlasma", "Anlaşmalar"], ["kosul", "Çalışma koşulları"], ["karsilastir", "Depo karşılaştırması"], ["efatura", "E-fatura"], ["kart", "Kart çekim planı"]];
 async function viewDepolar(m) {
   if (S.depo.tab === "belge") S.depo.tab = "cari";
   m.innerHTML = `
@@ -15044,6 +15339,7 @@ async function renderDepoTab() {
   if (S.depo.tab === "ozet") return depoOzet(B);
   if (S.depo.tab === "anlasma") return depoAnlasma(B);
   if (S.depo.tab === "kosul") return depoKosul(B);
+  if (S.depo.tab === "karsilastir") return depoKarsilastir(B);
   if (S.depo.tab === "cekdef") return depoCekDefteri(B);
   return depoCari(B);
 }
@@ -17193,6 +17489,284 @@ async function depoKosul(B) {
     $$(".dk-n", B).forEach(selectOnFocus);
   };
   ciz();
+}
+
+/* ============================================================
+   DEPOLAR › DEPO KARŞILAŞTIRMASI — gelecek yıl hangi depodan ne kadar alırsam ne kazanırım
+   Ekran üç parça: (1) sonuç: toplam kazanç ve depo kartları, (2) alım tablosu: ürün × depo tutarları (kullanıcı yazar), (3) depo koşulları.
+   Ayar "depo_karsilastirma" = { v: 4, g (aylık getiri %), kdv (%), zam (%), taban (gün),
+       alim: { k1, k2, k3, kz, it, kan }   (bu yılın kategori başına toplam net alımı, TL, KDV hariç; kullanıcı yazar)
+       D: [{ id (depo), vade, p: { k1, k2, k3, kz, it } (%), pAy, on (%), onK: { kategori: 1 }, onAy, ris (%), risAy, hedef (TL, KDV dahil), sifirla, hediye (TL), esik (TL, KDV hariç) }]
+       x: [ depo sırasıyla { "<ürün>": TL } ]   (hangi üründen hangi depodan ne kadar; bu yılın fiyatlarıyla, KDV hariç)
+       K: [{ t (kayıt zamanı), ad, zam, top, h, hed, d, depo: [{ ad, cap, k }], s: { g, kdv, zam, taban, alim, D, x } }] }   (kullanıcının kaydettiği sonuçlar; s: o andaki bütün ayarlar, "bu ayara dön" için)
+   Her kategoride hücrelerin (depo × online / online dışı) toplamı her zaman o kategorinin yıllık alımına eşittir: bir hücre azaltılınca fark sıradaki hücreye
+   geçer, artırılınca sıradaki hücrelerden alınır (sıra: 1. depo online, 1. depo online dışı, 2. depo online, …; dqAyarla). Toplam değişince fark ilk hücreye eklenir / son hücrelerden düşülür (dqDengele).
+   Eski kayıtlar okunurken çevrilir: v 1 tutarları milyon / bin TL tutuyordu; v 2'de birden çok seçenek vardı (ilki alınır); v 3'te yıllık toplam yoktu (hücrelerin toplamı alınır).
+   Ürün satırları: kategoriler ("k1:off" …) ve kan ürünü ("kan"). Bir kategoride online prim veren depo varsa o kategori "online" ("k1:on") ve "online dışı" diye iki satır olur.
+   Kazanç, taban vadeli (90 gün) ve primsiz bir depodan aynı alımı yapmaya göre yıllık farktır:
+     • ek vade: KDV dahil tutarın o sürede getireceği faiz   (1 + kdv) × (1 − (1 + g)^−((vade − taban) / 30))
+     • prim / iskonto / risturn: oran × (1 + g)^−ay   (ay: taban vadedeki ödeme gününden kaç ay sonra ele geçtiği; önce geçiyorsa eksi)
+     • online prim yalnız seçilen kategorilerin online satırına
+     • hedef tutmazsa (ve "sayılmasın" işaretliyse) o deponun kategori primleri sayılmaz
+     • hediye (tatil vb.): alım eşiği aşılırsa sabit tutar
+     • kan ürünü: kazanç yazılmaz; hedefe ve eşiğe sayılır
+   Zam bütün alım tutarlarını aynı oranda büyütür; hedef, eşik ve hediye sabit kalır.
+   ============================================================ */
+const DQ_KAT = [["k1", "1. kademe"], ["k2", "2. kademe"], ["k3", "3. kademe"], ["kz", "Kademesiz ilaç"], ["it", "İlaç dışı (ıtriyat)"]];
+const DQ_DEPO_BOS = () => ({ id: null, vade: 90, p: { k1: 0, k2: 0, k3: 0, kz: 0, it: 0 }, pAy: 0, on: 0, onK: {}, onAy: 0, ris: 0, risAy: 0, hedef: 0, sifirla: false, hediye: 0, esik: 0 });
+const dqSayi = (v, a, b, y) => { const n = +v; return Number.isFinite(n) && n >= a && n <= b ? n : y; };
+// kategoride online prim veren depo var mı (varsa online / online dışı iki satır)
+const dqBolunur = (D, k) => D.some(d => d.on > 0 && d.onK[k]);
+// okunan ayarı tam ve geçerli hale getirir (eksik alanlar başlangıç değeriyle; eski sürümler çevrilir)
+function dqDuz(x) {
+  const o = x && typeof x === "object" ? x : {}, v1 = ![2, 3, 4].includes(o.v), mn = v1 ? 1e6 : 1, bin = v1 ? 1e3 : 1;
+  const P = { v: 4, g: dqSayi(o.g, 0, 10, 2.5), kdv: dqSayi(o.kdv, 0, 30, 10), zam: dqSayi(o.v >= 3 ? o.zam : o.z?.[[0, 1, 2].includes(o.zi) ? o.zi : 1], 0, 200, 25), taban: dqSayi(o.taban, 0, 365, 90), alim: {}, D: [], x: [] };
+  for (const d0 of Array.isArray(o.D) ? o.D.slice(0, 5) : []) { const b = DQ_DEPO_BOS(), d = d0 && typeof d0 === "object" ? d0 : {};
+    const r = { id: d.id != null && d.id !== "" ? +d.id || null : null, vade: dqSayi(d.vade, 0, 365, b.vade), p: {}, pAy: dqSayi(d.pAy, -24, 60, 0), on: dqSayi(d.on, 0, 20, 0), onK: {}, onAy: dqSayi(d.onAy, -24, 60, 0), ris: dqSayi(d.ris, 0, 20, 0), risAy: dqSayi(d.risAy, -24, 60, 0),
+      hedef: dqSayi(d.hedef * mn, 0, 1e12, 0), sifirla: !!d.sifirla, hediye: dqSayi(d.hediye * bin, 0, 1e12, 0), esik: dqSayi(d.esik * mn, 0, 1e12, 0) };
+    for (const [k] of DQ_KAT) { r.p[k] = dqSayi(d.p?.[k], 0, 30, 0); if (d.onK?.[k]) r.onK[k] = 1; }
+    P.D.push(r); }
+  const x0 = o.v >= 3 ? o.x : o.v === 2 ? o.S?.[0]?.x : null;
+  for (let i = 0; i < P.D.length; i++) { const h = {}, k0 = x0?.[i] && typeof x0[i] === "object" ? x0[i] : {};
+    for (const [k, v] of Object.entries(k0)) { if (!/^(k1|k2|k3|kz|it):(on|off)$|^kan$/.test(k)) continue; const n = dqSayi(v, 0, 1e12, 0); if (!(n > 0)) continue;
+      const kk = k !== "kan" && k.endsWith(":on") && !dqBolunur(P.D, k.slice(0, 2)) ? k.slice(0, 2) + ":off" : k;   // kategori artık bölünmüyorsa online satırındaki tutar tek satıra geçer
+      h[kk] = Math.round(((h[kk] || 0) + n) * 100) / 100; }
+    P.x.push(h); }
+  // yıllık toplamlar: v 3 kayıtta yoktu (hücrelerin toplamı); sonra hücreler toplamla dengelenir
+  // kaydedilmiş sonuçlar (en çok 30): rakamlar kaydedildiği andaki gibi saklanır
+  P.K = (Array.isArray(o.K) ? o.K : []).filter(r => r && typeof r === "object" && r.s && typeof r.s === "object").slice(-30).map(r => ({ t: String(r.t || "").slice(0, 30), ad: String(r.ad || "").slice(0, 60), zam: +r.zam || 0, top: +r.top || 0, h: +r.h || 0, hed: +r.hed || 0, d: +r.d || 0,
+    depo: (Array.isArray(r.depo) ? r.depo : []).slice(0, 5).map(x => ({ ad: String(x?.ad || "").slice(0, 80), cap: +x?.cap || 0, k: +x?.k || 0 })), s: r.s }));
+  for (const k of [...DQ_KAT.map(c => c[0]), "kan"]) { const top = P.x.reduce((t, h) => t + (h[k] || 0) + (h[k + ":on"] || 0) + (h[k + ":off"] || 0), 0); P.alim[k] = Math.round(dqSayi(o.v === 3 || o.alim?.[k] == null ? top : o.alim[k] * mn, 0, 1e12, 0) * 100) / 100; }
+  return dqDengele(P);
+}
+// bir kategorinin hücreleri, akış sırasıyla: [depo sırası, ürün anahtarı]
+function dqHucreler(P, k) { const L = []; for (let i = 0; i < P.D.length; i++) { if (k === "kan") L.push([i, "kan"]); else { if (dqBolunur(P.D, k)) L.push([i, k + ":on"]); L.push([i, k + ":off"]); } } return L; }
+const dqR2 = v => Math.round(v * 100) / 100;
+// her kategoride hücre toplamını yıllık alıma eşitler: eksik ilk hücreye eklenir, fazla son hücrelerden düşülür
+function dqDengele(P) {
+  for (const k of [...DQ_KAT.map(c => c[0]), "kan"]) { const L = dqHucreler(P, k); if (!L.length) continue; const T0 = P.alim[k] || 0, al = ([i, a]) => P.x[i][a] || 0, koy = ([i, a], v) => { v = dqR2(v); if (v > 0.004) P.x[i][a] = v; else delete P.x[i][a]; };
+    let fark = dqR2(T0 - L.reduce((t, c) => t + al(c), 0)); if (Math.abs(fark) < 0.005) continue;
+    if (fark > 0) koy(L[0], al(L[0]) + fark); else { let d = -fark; for (let j = L.length - 1; j >= 0 && d > 0.004; j--) { const q = Math.min(d, al(L[j])); koy(L[j], al(L[j]) - q); d -= q; } } }
+  return P;
+}
+/* bir hücreyi yeni değere çeker; kategori toplamı korunur: azalan tutar sıradaki hücreye geçer, artış sıradaki hücrelerden (sırayla) alınır */
+function dqAyarla(P, i, anahtar, yeni) {
+  const k = anahtar === "kan" ? "kan" : anahtar.slice(0, 2), L = dqHucreler(P, k), n = L.findIndex(c => c[0] === +i && c[1] === anahtar); if (n < 0) return;
+  const al = ([a, b]) => P.x[a][b] || 0, koy = ([a, b], v) => { v = dqR2(v); if (v > 0.004) P.x[a][b] = v; else delete P.x[a][b]; }, T0 = P.alim[k] || 0, eski = al(L[n]);
+  if (L.length === 1) return;   // tek hücre: toplamın tamamı zaten burada
+  yeni = Math.min(T0, Math.max(0, +yeni || 0)); const fark = eski - yeni; if (Math.abs(fark) < 0.005) return;
+  koy(L[n], yeni);
+  if (fark > 0) { const s2 = L[(n + 1) % L.length]; koy(s2, al(s2) + fark); }
+  else { let d = -fark; for (let j = 1; j < L.length && d > 0.004; j++) { const c = L[(n + j) % L.length], q = Math.min(d, al(c)); koy(c, al(c) - q); d -= q; } }
+  dqDengele(P);
+}
+// tablo satırları (kan dahil)
+function dqSatirlar(P) {
+  const U = [];
+  for (const [k, ad] of DQ_KAT) { if (dqBolunur(P.D, k)) { U.push({ key: k + ":on", k, on: 1, ad, alt: "online" }); U.push({ key: k + ":off", k, on: 0, ad, alt: "online dışı" }); } else U.push({ key: k + ":off", k, on: 0, ad, alt: "" }); }
+  U.push({ key: "kan", k: "kan", on: 0, ad: "Kan ürünü", alt: "", kan: 1 });
+  return U;
+}
+// bir deponun ürün başına kazanç oranları (1 TL KDV hariç alım başına)
+function dqOran(P, d, U, primYok) {
+  const g = P.g / 100, isk = n => (1 + g) ** -n, vade = (1 + P.kdv / 100) * (1 - isk((d.vade - P.taban) / 30)), ris = d.ris / 100 * isk(d.risAy), R = {};
+  for (const u of U) R[u.key] = vade + ris + (primYok ? 0 : (d.p[u.k] || 0) / 100 * isk(d.pAy)) + (u.on && d.onK[u.k] ? d.on / 100 * isk(d.onAy) : 0);
+  return { R, vade };
+}
+/* en kârlı dağıtım: en yüksek kazançlı yoldan artırarak (ulaştırma problemi). cap: depo → tutar, vol: ürün → tutar, R: depo → ürün → oran */
+function dqCoz(cap, vol, R) {
+  const D = Object.keys(cap), K = Object.keys(vol), x = {}; D.forEach(d => { x[d] = {}; K.forEach(k => (x[d][k] = 0)); }); const c = { ...cap }, v = { ...vol }, E = 1;
+  for (let n = 0; n < 400; n++) { const bd = {}, from = {}; D.forEach(d => (bd[d] = -1e9));
+    K.forEach(k => { if (v[k] > E) D.forEach(d => { if (R[d][k] > bd[d] + 1e-12) { bd[d] = R[d][k]; from[d] = [null, k]; } }); });
+    for (let i = 0; i < D.length; i++) D.forEach(u => K.forEach(k => { if (x[u][k] > E) D.forEach(w => { const y = bd[u] - R[u][k] + R[w][k]; if (w !== u && bd[u] > -1e8 && y > bd[w] + 1e-12) { bd[w] = y; from[w] = [u, k]; } }); }));
+    const t = D.filter(d => c[d] > E && from[d]).sort((a, b) => bd[b] - bd[a])[0]; if (!t) break;
+    let path = [], d = t, q = c[t], s = 0; while (s++ < 8) { const [u, k] = from[d]; path.push([u, d, k]); if (u === null) { q = Math.min(q, v[k]); break; } q = Math.min(q, x[u][k]); d = u; }
+    path.forEach(([u, w, k]) => { x[w][k] += q; if (u === null) v[k] -= q; else x[u][k] -= q; }); c[t] -= q; }
+  return x;
+}
+/* bir deponun payını her satırda toplamın "oran" katına getirir (1: tümü bu depoya, 0: bu depodan hiç alma, 0,25: dörtte biri). Satır toplamları (online / online dışı
+   ayrımı dahil) korunur. Fark sırayla akar (hücrelerdeki kuralın aynısı): depo azaltılınca artan tutar sıradaki depoya geçer, artırılınca sıradaki depolardan
+   sırayla alınır; sıra son depodan ilk depoya döner. Böylece 1. depoya 25, 2. depoya 30 yazılınca kalan 45 kendiliğinden 3. depoda toplanır. */
+function dqDepoPay(P, i, oran) {
+  const n = P.D.length; i = +i; if (n < 2) return;
+  for (const u of dqSatirlar(P)) { const al = j => P.x[j]?.[u.key] || 0, koy = (j, v) => { v = dqR2(v); if (v > 0.004) P.x[j][u.key] = v; else delete P.x[j][u.key]; };
+    let top = 0; for (let j = 0; j < n; j++) top += al(j); if (!(top > 0)) continue;
+    const hedef = dqR2(top * oran), fark = al(i) - hedef; if (Math.abs(fark) < 0.005) continue;
+    koy(i, hedef);
+    if (fark > 0) { const s2 = (i + 1) % n; koy(s2, al(s2) + fark); }
+    else { let d = -fark; for (let a = 1; a < n && d > 0.004; a++) { const j = (i + a) % n, q = Math.min(d, al(j)); koy(j, al(j) - q); d -= q; } } }
+  dqDengele(P);
+}
+/* verilen dağılımın sonucu. x: depo sırası → { ürün: tutar } (zamlı tutarlar) */
+function dqSonuc(P, U, x) {
+  const depo = []; let h = 0, t = 0, ok = true, top = 0;
+  for (let i = 0; i < P.D.length; i++) { const d = P.D[i], xi = x[i] || {}, cap = U.reduce((s, u) => s + (+xi[u.key] || 0), 0), hedefOk = !(d.hedef > 0) || cap < 1 /* kullanılmayan deponun hedefi aranmaz */ || cap * (1 + P.kdv / 100) >= d.hedef - 1; if (!hedefOk) ok = false;
+    const o = dqOran(P, d, U.filter(u => !u.kan), !hedefOk && d.sifirla); let k = 0; for (const u of U) if (!u.kan) k += (+xi[u.key] || 0) * o.R[u.key];
+    const hed = d.hediye > 0 && cap >= 1 && cap >= d.esik - 1 ? d.hediye : 0; depo.push({ cap, hedefOk, k, hed, R: o.R }); h += k; t += hed; top += cap; }
+  return { depo, h, t, d: h + t, ok, top };
+}
+// kullanıcının dağılımı, zamla büyütülmüş
+function dqBenim(P) { const m = 1 + P.zam / 100, U = dqSatirlar(P); return { U, m, ...dqSonuc(P, U, P.x.map(h => Object.fromEntries(Object.entries(h || {}).map(([k, v]) => [k, v * m])))) }; }
+/* aynı alımın (satır toplamları aynı) en kârlı dağılımı: depo kümeleri denenir; kümedeki depoların hedef ve hediye eşikleri alt sınırdır, kalan alım en çok
+   kazandıran depoya verilir (adım küçülterek iyileştirme; değer paylara göre içbükeydir). Kan ürünü paylar oranında bölünür. Döner: { x (zamlı), ...sonuç } ya da null */
+function dqEnIyi(P) {
+  const m = 1 + P.zam / 100, U = dqSatirlar(P), n = P.D.length, vol = {}; let kan = 0, T = 0;
+  for (const u of U) { let s = 0; for (let i = 0; i < n; i++) s += +P.x[i]?.[u.key] || 0; s *= m; T += s; if (u.kan) kan = s; else if (s > 0) vol[u.key] = s; }
+  if (!(T > 0) || !n) return null; const Uu = U.filter(u => !u.kan), f = (T - kan) / T;
+  const deger = cap => { const c = {}, R = {}; for (const i of Object.keys(cap)) { const d = P.D[i], hedefOk = !(d.hedef > 0) || cap[i] * (1 + P.kdv / 100) >= d.hedef - 1; R[i] = dqOran(P, d, Uu, !hedefOk && d.sifirla).R; c[i] = cap[i] * f; }
+    const x = dqCoz(c, vol, R), tam = P.D.map((d, i) => (x[i] ? { ...x[i], kan: kan * cap[i] / T } : {})); return { x: tam, ...dqSonuc(P, U, tam) }; };
+  let en = null;
+  for (let mask = 1; mask < 1 << n; mask++) { const ids = []; for (let i = 0; i < n; i++) if (mask & (1 << i)) ids.push(i);
+    /* hediyesi olan depolar için iki yol da denenir: hediye eşiğine kadar alım yapmak ya da hediyeyi gözetmemek (eşik yüksek, hediye küçükse ikincisi daha kârlı olabilir) */
+    const hedL = ids.filter(i => P.D[i].hediye > 0 && P.D[i].esik > 0);
+    for (let hm = 0; hm < 1 << hedL.length; hm++) {
+    const min = {}; let mt = 0; for (const i of ids) { const d = P.D[i], al = hedL.includes(i) && (hm & (1 << hedL.indexOf(i))); min[i] = Math.min(T, Math.max(d.hedef > 0 ? d.hedef / (1 + P.kdv / 100) : 0, al ? d.esik : 0)); mt += min[i]; }
+    if (mt > T + 1) continue;   // bu kümenin hedef ve eşikleri alımla karşılanamıyor
+    const kalan = T - mt; let iyi = null; for (const i of ids) { const c2 = { ...min }; c2[i] += kalan; const r = deger(c2); if (!iyi || r.d > iyi.r.d + 1e-6) iyi = { r, c: c2 }; } let cap = iyi.c, r0 = iyi.r;
+    for (let adim = kalan / 2; adim > 5e3; adim /= 2) { let surer = true; for (let tur = 0; surer && tur < 40; tur++) { surer = false;
+        for (const a of ids) for (const b of ids) { if (a === b) continue; const q = Math.min(adim, cap[a] - min[a]); if (q < 1) continue; const c2 = { ...cap }; c2[a] -= q; c2[b] += q; const r = deger(c2); if (r.d > r0.d + 0.5) { cap = c2; r0 = r; surer = true; } } } }
+    if (r0.ok && (!en || r0.d > en.d + 0.5)) en = r0; } }
+  return en;
+}
+
+/* ---------- ekran ---------- */
+const DQS = { o: null, t: null, sec: null };   // sec: ayrıntısı gösterilen kayıt (kayıt zamanı); yoksa en yüksek kazançlı
+const DQ_RENK = ["#2f6fd0", "#c77700", "#1f8a5b", "#c0392b", "#6b7280"];   // depo renkleri sabit: renk seçimli başlıkta tema değişkenleri (ör. --accent) beyaza dönebiliyor
+// demo: kayıt yokken uydurma örnek değerler (canlıda boş başlar)
+function dqOrnek() {
+  const L = [...S.lk.depolar].slice(0, 3).map(d => d.id);
+  return dqDuz({ v: 3, /* yıllık toplamlar hücrelerden türetilir */ D: [{ ...DQ_DEPO_BOS(), id: L[0] ?? null, vade: 120, on: 1, onK: { k1: 1, it: 1 }, onAy: 3 }, { ...DQ_DEPO_BOS(), id: L[1] ?? null, vade: 90, p: { k1: 2, k2: 0, k3: 0, kz: 2, it: 2 }, ris: 0.25, risAy: 24, hedef: 8e6 }, { ...DQ_DEPO_BOS(), id: L[2] ?? null, vade: 90, p: { k1: 1.8, k2: 0, k3: 0, kz: 0, it: 1.8 }, pAy: -1, hediye: 8e4, esik: 4e6 }],
+    x: [{ "k1:on": 6e6, "k2:off": 3e6, "k3:off": 5.5e6, "it:on": 9e5, kan: 6e5 }, { "k1:off": 3.6e6, "kz:off": 6e5, kan: 3e5 }, { "k1:on": 2.4e6, "it:off": 1e5, kan: 3e5 }] });
+}
+async function dqYukle() { const v = await ayarG("depo_karsilastirma"); DQS.o = ayarTaban(v ? dqDuz(v) : S.api.mode !== "live" ? dqOrnek() : dqDuz({ v: 4 })); return DQS.o; }
+const dqYaz = () => { clearTimeout(DQS.t); DQS.t = setTimeout(() => { ayarYerindeYaz("depo_karsilastirma", DQS.o, dqDuz).catch(e => toast(errMsg(e), true)); }, 700); };
+const dqAd = (P, i) => { const d = P.D[i], x = d && d.id != null ? S.lk.depolar.find(y => y.id == d.id) : null; return x ? x.ad : T("{n}. depo", { n: +i + 1 }); };
+const dqNf = (x, d = 0) => (+x || 0).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const dqTL = x => dqNf(Math.round(x * 100) / 100, 2);   // tutarlar iki ondalık basamakla
+const dqGoster = (v, tl) => (v == null || v === "" ? "" : tl ? (+v ? (+v).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "") : (+v).toLocaleString("tr-TR", { maximumFractionDigits: 3, useGrouping: false }));
+const dqYol = (o, yol, v) => { const p = yol.split("."); let x = o; for (let i = 0; i < p.length - 1; i++) x = x[p[i]]; if (v === undefined) return x[p[p.length - 1]]; x[p[p.length - 1]] = v; };
+const dqUrunAd = u => T(u.ad) + (u.alt ? " · " + T(u.alt) : "");
+async function depoKarsilastir(B) {
+  B.innerHTML = `<div class="loading">${T("Yükleniyor…")}</div>`;
+  try { await dqYukle(); } catch (e) { B.innerHTML = `<div class="panel"><div class="empty">${esc(errMsg(e))}</div></div>`; return; }
+  if (!B.isConnected) return;
+  dqEkran(B);
+}
+function dqEkran(B) {
+  const P = DQS.o;
+  const giris = (yol, tl) => `<input class="i dq-i num ${tl ? "dq-tl" : ""}" data-dq="${yol}" ${tl ? 'data-tl="1"' : ""} value="${esc(dqGoster(dqYol(P, yol), tl))}" inputmode="decimal" autocomplete="off">`;
+  const depolar = [...S.lk.depolar].sort((a, b) => a.ad.localeCompare(b.ad, "tr")), n = P.D.length;
+  const satir = (ad, f, ipucu) => `<tr><th ${ipucu ? `title="${esc(ipucu)}"` : ""}>${ad}</th>${P.D.map((d, i) => `<td>${f(d, i)}</td>`).join("")}</tr>`;
+  const ayIpucu = T("Taban vadedeki ödeme gününden kaç ay sonra elinize geçtiği. Faturada düşülüyorsa 0, ödemeden önce geçiyorsa eksi (örn. -1), yıl sonunda toplu ödeniyorsa ortalama bekleme (örn. 3,5).");
+  B.innerHTML = `
+    <section class="panel" id="dqUst"></section>
+    <section class="panel" id="dqKay" hidden></section>
+    <div class="dq-yan"><section class="panel" id="dqAlim"></section>
+    <section class="panel"><div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("Depolar ve koşulları")}</h2><span class="muted">${T("Her depo için aynı alanlar; olanları doldurun, olmayanı boş bırakın")}</span><span class="sp"></span>
+        ${n < 5 ? `<button class="btn sm" id="dqEkle">${icon("plus")} ${T("Depo ekle")}</button>` : ""}</div>
+      ${n ? `<div class="tw"><table class="t compact dq-t" data-nosort><tbody>
+        ${satir(T("Depo"), (d, i) => `<div class="dq-dep"><i class="dq-nk" style="background:${DQ_RENK[i]}"></i><select class="i" data-dqdepo="${i}" aria-label="${esc(T("{n}. depo", { n: i + 1 }))}"><option value="">${T("{n}. depo · seçin", { n: i + 1 })}</option>${depolar.map(x => `<option value="${x.id}" ${x.id == d.id ? "selected" : ""}>${esc(x.ad)}</option>`).join("")}</select><button type="button" class="kdv-x" data-dqsil="${i}" title="${esc(T("Depoyu karşılaştırmadan çıkar"))}" aria-label="${esc(T("Depoyu karşılaştırmadan çıkar"))}">${icon("x")}</button></div>`)}
+        ${satir(T("Vade (gün)"), (d, i) => giris(`D.${i}.vade`))}
+        ${DQ_KAT.map(([k, ad]) => satir(T("{k} primi / iskontosu (%)", { k: T(ad) }), (d, i) => giris(`D.${i}.p.${k}`))).join("")}
+        ${satir(T("Bu primler ne zaman ele geçer (ay)"), (d, i) => giris(`D.${i}.pAy`), ayIpucu)}
+        ${satir(T("Online primi (%)"), (d, i) => giris(`D.${i}.on`))}
+        ${satir(T("Online prim hangi kategorilere"), (d, i) => `<div class="dq-ck">${DQ_KAT.map(([k, ad]) => `<label title="${esc(T(ad))}"><input type="checkbox" data-dqon="${i}:${k}" ${d.onK[k] ? "checked" : ""}> ${esc(T(ad).replace(/ \(.*/, "").replace("kademe", "k."))}</label>`).join("")}</div>`)}
+        ${satir(T("Online prim ne zaman ele geçer (ay)"), (d, i) => giris(`D.${i}.onAy`), ayIpucu)}
+        ${satir(T("Risturn (%)"), (d, i) => giris(`D.${i}.ris`))}
+        ${satir(T("Risturn ne zaman ele geçer (ay)"), (d, i) => giris(`D.${i}.risAy`), ayIpucu)}
+        ${satir(T("Yıllık alım hedefi, KDV dahil"), (d, i) => giris(`D.${i}.hedef`, 1), T("Deponun prim / iskonto için istediği yıllık alım (TL). Yoksa boş."))}
+        ${satir(T("Hedef tutmazsa primler sayılmasın"), (d, i) => `<input type="checkbox" data-dqchk="D.${i}.sifirla" ${d.sifirla ? "checked" : ""} aria-label="${esc(T("Hedef tutmazsa primler sayılmasın"))}">`)}
+        ${satir(T("Hediye / tatil değeri"), (d, i) => giris(`D.${i}.hediye`, 1))}
+        ${satir(T("Hediye için en az alım, KDV hariç"), (d, i) => giris(`D.${i}.esik`, 1))}
+      </tbody></table></div>` : `<div class="empty">${T("Karşılaştırmak için 'Depo ekle' ile en az bir depo seçin.")}</div>`}
+      <div class="sumrow dq-alt"><label>${T("Paranızın aylık net getirisi (%)")} ${giris("g")}</label><label>${T("Ortalama KDV (%)")} ${giris("kdv")}</label><span class="sp"></span><button class="btn sm" id="dqSifir">${T("Hepsini sıfırla")}</button></div></section></div>`;
+  dqSonucCiz(B, P);
+  if (B.dataset.dqBag) return; B.dataset.dqBag = "1";   // olaylar gövdeye bir kez bağlanır (gövde sekme değişse de aynı kalır; işaretler yalnız bu sekmenin öğelerinde var)
+  const ciz = () => dqSonucCiz(B, DQS.o), bastan = () => dqEkran(B), yukle = y => { const P = DQS.o; for (const k of Object.keys(P)) delete P[k]; Object.assign(P, y); };
+  B.addEventListener("change", e => { const t = e.target, P = DQS.o; if (!P || S.depo.tab !== "karsilastir") return;
+    if (t.dataset.dq) { const v = t.value.trim() === "" ? 0 : parseAmount(t.value); if (Number.isNaN(v)) { t.classList.add("bad"); return; } t.classList.remove("bad"); dqYol(P, t.dataset.dq, v); yukle(dqDuz(P)); if (t.isConnected) t.value = dqGoster(dqYol(P, t.dataset.dq), t.dataset.tl); dqYaz(); setTimeout(ciz, 0); }
+    else if (t.dataset.dqx) { const [i, k] = t.dataset.dqx.split("|"), v = t.value.trim() === "" ? 0 : parseAmount(t.value); if (Number.isNaN(v) || v < 0) { t.classList.add("bad"); return; } dqAyarla(P, i, k, v); dqYaz(); setTimeout(ciz, 0); /* odak sonraki kutuya geçtikten sonra çizilir; dqSonucCiz odağı o kutuya geri verir */ }
+    else if (t.dataset.dqt) { const v = t.value.trim() === "" ? 0 : parseAmount(t.value); if (Number.isNaN(v) || v < 0) { t.classList.add("bad"); return; } P.alim[t.dataset.dqt] = dqR2(v); dqDengele(P); dqYaz(); setTimeout(ciz, 0); }
+    else if (t.dataset.dqs) { dqYaz(); ciz(); }   /* sürgü bırakıldı: kaydet, tabloyu baştan çiz */
+    else if (t.dataset.dqpyo != null) { const v = parseAmount(t.value); if (Number.isNaN(v) || v < 0 || v > 100) { t.classList.add("bad"); return; } dqDepoPay(P, t.dataset.dqpyo, v / 100); dqYaz(); setTimeout(ciz, 0); }
+    else if (t.dataset.dqchk) { dqYol(P, t.dataset.dqchk, t.checked); dqYaz(); ciz(); }
+    else if (t.dataset.dqon) { const [i, k] = t.dataset.dqon.split(":"); if (t.checked) P.D[i].onK[k] = 1; else delete P.D[i].onK[k]; yukle(dqDuz(P)); dqYaz(); ciz(); }
+    else if (t.dataset.dqdepo) { const v = t.value ? +t.value : null; if (v != null && P.D.some((d, j) => j != t.dataset.dqdepo && d.id == v)) { toast(T("Bu depo zaten seçili."), true); t.value = P.D[t.dataset.dqdepo].id ?? ""; return; } P.D[t.dataset.dqdepo].id = v; dqYaz(); ciz(); }
+    });
+  /* sürgü çekilirken: hücre anında ayarlanır, kutular ve sonuç yerinde güncellenir (tablo baştan çizilmez, yoksa sürgü elden kaçar) */
+  B.addEventListener("input", e => { const t = e.target, P = DQS.o; if (!P || !t.dataset.dqs || S.depo.tab !== "karsilastir") return;
+    const [i, k] = t.dataset.dqs.split("|"), T0 = P.alim[k === "kan" ? "kan" : k.slice(0, 2)] || 0, bin = +t.value, adim = T0 >= 2e6 ? 1e4 : T0 >= 2e5 ? 1e3 : T0 >= 2e4 ? 100 : 1;
+    dqAyarla(P, i, k, bin >= 1000 ? T0 : bin <= 0 ? 0 : Math.round(T0 * bin / 1000 / adim) * adim); dqSonucCiz(B, P, t); });
+  B.addEventListener("click", async e => { const P = DQS.o; if (!P || S.depo.tab !== "karsilastir") return;
+    const satirK = e.target.closest("tr[data-dqkr]"); if (satirK && !e.target.closest("button, input, a")) { DQS.sec = satirK.dataset.dqkr; return ciz(); }
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.id === "dqEkle") { P.D.push(DQ_DEPO_BOS()); P.x.push({}); dqYaz(); bastan(); }
+    else if (t.dataset.dqsil != null) { if (!(await confirmBox(T("{a} karşılaştırmadan çıkarılsın mı? Girdiğiniz koşullar ve bu depoya yazdığınız alım tutarları silinir.", { a: esc(dqAd(P, t.dataset.dqsil)) }), T("Çıkar")))) return; P.D.splice(+t.dataset.dqsil, 1); P.x.splice(+t.dataset.dqsil, 1); yukle(dqDuz(P)); dqYaz(); bastan(); }
+    else if (t.id === "dqUygula") { const en = dqEnIyi(P); if (!en || !(await confirmBox(T("Yazdığınız tutarlar, aynı toplam alımın en kârlı dağılımıyla değiştirilsin mi?"), T("Değiştir")))) return; const m = 1 + P.zam / 100; P.x = en.x.map(h => Object.fromEntries(Object.entries(h).filter(([, v]) => v / m >= 0.5).map(([k, v]) => [k, Math.round(v / m)]))); /* öneri tam TL'ye yuvarlanır; kuruş farkı dengelemede ilk kutuya eklenir */ dqDengele(P); dqYaz(); ciz(); }
+    else if (t.dataset.dqpay) { const [i, o] = t.dataset.dqpay.split("|"); dqDepoPay(P, i, +o); dqYaz(); ciz(); }
+    else if (t.id === "dqKaydet") { const r = dqBenim(P); if (!(r.top > 0)) return toast(T("Önce alım tutarlarını girin."), true); if (P.K.length >= 30) return toast(T("En çok 30 kayıt tutulur; eskilerden silin."), true);
+      P.K.push({ t: new Date().toISOString(), ad: r.depo.map((d, i) => (d.cap >= 1 ? dqAd(P, i) + " %" + dqNf(d.cap / r.top * 100, d.cap / r.top > 0.995 ? 0 : 1) : "")).filter(Boolean).join(" + ").slice(0, 120), zam: P.zam, top: r.top, h: r.h, hed: r.t, d: r.d, depo: r.depo.map((d, i) => ({ ad: dqAd(P, i), cap: d.cap, k: d.k + d.hed })), s: JSON.parse(JSON.stringify({ g: P.g, kdv: P.kdv, zam: P.zam, taban: P.taban, alim: P.alim, D: P.D, x: P.x })) });
+      DQS.sec = P.K[P.K.length - 1].t; dqYaz(); ciz(); toast(T("Sonuç kaydedildi")); }
+    else if (t.id === "dqKTumSil") { if (!(await confirmBox(T("Kaydettiğiniz {n} sonucun hepsi silinsin mi? Depo koşulları ve alım tutarları değişmez.", { n: P.K.length }), T("Sil")))) return; P.K = []; DQS.sec = null; dqYaz(); ciz(); }
+    else if (t.dataset.dqksil != null) { if (!(await confirmBox(T("'{a}' kaydı silinsin mi?", { a: esc(P.K[t.dataset.dqksil]?.ad || "") }), T("Sil")))) return; P.K.splice(+t.dataset.dqksil, 1); dqYaz(); ciz(); }
+    else if (t.dataset.dqkac != null) { const k = P.K[t.dataset.dqkac]; if (!k || !(await confirmBox(T("Şu anki depo koşulları ve alım tutarları '{a}' kaydındaki haliyle değiştirilsin mi? Kaydetmediğiniz değişiklikler kaybolur.", { a: esc(k.ad || "") }), T("Değiştir")))) return; const K = P.K; yukle(dqDuz({ v: 4, ...JSON.parse(JSON.stringify(k.s)), K })); dqYaz(); bastan(); }
+    else if (t.id === "dqSifir") { if (!(await confirmBox(T("Bütün depolar, koşullar ve alım tutarları silinsin mi?"), T("Sıfırla")))) return; yukle(dqDuz({ v: 4 })); dqYaz(); bastan(); } });
+}
+/* sonuç (toplam kazanç + depo kartları) ve alım tablosu. Yeniden çizimde odak korunur: Tab ile sonraki kutuya geçilirken "change" olayı çizimi tetikler; o kutu yeniden bulunup odaklanır. */
+function dqSonucCiz(B, P, surgu) {
+  const ust = $("#dqUst", B), alim = $("#dqAlim", B); if (!ust) return;
+  const od = document.activeElement, odak = surgu ? null : od?.dataset?.dqx ? ["dqx", od.dataset.dqx] : od?.dataset?.dqt ? ["dqt", od.dataset.dqt] : od?.dataset?.dqs ? ["dqs", od.dataset.dqs] : od?.dataset?.dqpyo != null ? ["dqpyo", od.dataset.dqpyo] : od?.dataset?.dq && alim.contains(od) ? ["dq", od.dataset.dq] : null;
+  const n = P.D.length, r = dqBenim(P), U = r.U, m = r.m;
+  if (!n) { ust.innerHTML = `<div class="panel-h"><h2>${T("Depo karşılaştırması")}</h2></div><div class="empty">${T("Aşağıdan 'Depo ekle' ile depoları seçip koşullarını yazın; sonra hangi depodan ne kadar alacağınızı girin.")}</div>`; alim.innerHTML = ""; return; }
+  // en kârlı depo (ürün satırı başına): hücrede oran ve işaret
+  const enOran = {}; for (const u of U) if (!u.kan) enOran[u.key] = Math.max(...r.depo.map(d => d.R[u.key]));
+  const tekEn = u => r.depo.filter(d => Math.abs(d.R[u.key] - enOran[u.key]) < 1e-9).length < n || n === 1;
+  // --- sonuç
+  const en = r.top > 0 ? dqEnIyi(P) : null, fark = en ? en.d - r.d : 0, mxK = Math.max(1, ...r.depo.map(d => d.k + d.hed));
+  ust.innerHTML = `<div class="dq-ozet"><div><div class="dq-et">${T("Bu dağılımla yıllık kazancınız")}</div><div class="dq-buyuk num">${dqTL(r.d)} <small>TL</small></div>
+        <div class="muted">${r.top > 0 ? T("{a} TL alımda (%{z} zamla) · prim, iskonto ve vade {h}{t}", { a: dqTL(r.top), z: dqNf(P.zam), h: dqTL(r.h), t: r.t ? " · " + T("hediye {h}", { h: dqTL(r.t) }) : "" }) : T("Aşağıdaki tabloya hangi depodan ne kadar alacağınızı yazın.")}</div>${r.top > 0 ? `<button class="btn sm primary" id="dqKaydet" style="margin-top:8px" title="${esc(T("Bu sonucu, depolardan alımlar ve kazançla birlikte aşağıdaki listeye ekler; sonra ayarları değiştirip yeni sonuçlarla karşılaştırabilirsiniz"))}">${icon("plus")} ${T("Bu sonucu kaydet")}</button>` : ""}</div>
+      ${en && fark > 500 ? `<div class="dq-oneri"><div>${T("Aynı alımı en kârlı biçimde dağıtsaydınız:")} <b class="num">${dqTL(en.d)} TL</b> <span class="pos">(+${dqTL(fark)})</span></div><button class="btn sm" id="dqUygula" title="${esc(T("Alım tablosundaki tutarları en kârlı dağılımla değiştirir; sonra elle düzeltebilirsiniz"))}">${T("Tabloya uygula")}</button></div>` : en && r.top > 0 ? `<div class="dq-oneri dq-iyi"><div>✓ ${T("Bu alım için en kârlı dağılım bu.")}</div></div>` : ""}</div>
+    <div class="dq-kartlar">${r.depo.map((d, i) => { const D = P.D[i], top = d.k + d.hed;
+      return `<article class="dq-kart ${d.cap < 1 ? "dq-bos" : ""}" style="--dq:${DQ_RENK[i]}"><h3>${esc(dqAd(P, i))}</h3><div class="dq-kk num">${dqTL(top)} <small>TL</small></div><div class="dq-cub"><i style="width:${Math.max(0, d.k) / mxK * 100}%"></i>${d.hed ? `<i class="dq-h" style="width:${d.hed / mxK * 100}%"></i>` : ""}</div>
+        <div class="dq-kd"><span>${T("Alım")}</span><b class="num">${dqTL(d.cap)}</b></div><div class="dq-kd"><span>${T("Kazanç oranı")}</span><b class="num">${d.cap > 0 ? "%" + dqNf(top / d.cap * 100, 2) : "–"}</b></div>
+        ${D.hedef > 0 && d.cap >= 1 ? `<div class="dq-kd"><span>${T("Hedef")}</span><b class="num ${d.hedefOk ? "pos" : "neg"}">${d.hedefOk ? "✓ " + T("tutuyor") : "✗ " + T("{t} eksik", { t: dqTL(D.hedef - d.cap * (1 + P.kdv / 100)) })}</b></div>` : ""}
+        ${D.hediye > 0 && d.cap >= 1 ? `<div class="dq-kd"><span>${T("Hediye")}</span><b class="num ${d.hed ? "pos" : "neg"}">${d.hed ? "✓ " + dqTL(d.hed) : "✗ " + T("{t} eksik", { t: dqTL(D.esik - d.cap) })}</b></div>` : ""}</article>`; }).join("")}</div>`;
+  // --- kaydedilmiş sonuçlar: solda liste (kazancı yüksekten düşüğe), sağda seçili kaydın ürün × depo ayrıntısı
+  { const kay = $("#dqKay", B); kay.hidden = !P.K.length;
+    if (P.K.length && !surgu) { const L = P.K.map((k, i) => ({ k, i })).sort((a, b) => b.k.d - a.k.d || a.i - b.i), sec = (L.find(o => o.k.t === DQS.sec) || L[0]).k, enD = L[0].k.d, dN = Math.max(...P.K.map(k => k.depo.length)), dS = [...Array(dN).keys()].filter(j => P.K.some(k => k.depo[j]?.cap >= 1)),
+        dB = j => { const a = [...new Set(P.K.filter(k => k.depo[j]?.cap >= 1).map(k => k.depo[j].ad))]; return a.length === 1 ? a[0] : T("{n}. depo", { n: j + 1 }); };
+      const Q = dqDuz({ v: 4, ...sec.s }), rq = dqBenim(Q), kul = Q.D.map((d, j) => j).filter(j => rq.depo[j].cap >= 1), sat = rq.U.filter(u => kul.some(j => (Q.x[j]?.[u.key] || 0) >= 1)), dAd = j => sec.depo[j]?.ad || T("{n}. depo", { n: j + 1 });
+      kay.innerHTML = `<div class="panel-h"><h2>${T("Kaydettiğim sonuçlar")}</h2><span class="muted">${T("Kazancı yüksekten düşüğe sıralı. Satıra tıklayınca ayrıntısı sağda görünür.")}</span></div>
+      <div class="dq-kg"><div class="tw"><table class="t compact dq-kt" data-nosort><thead><tr><th>${T("Depolar ve payları")}</th><th class="r">${T("Zam")}</th>${dS.map(j => `<th class="r">${esc(dB(j))}<small class="dq-ks">${T("alım · kazanç")}</small></th>`).join("")}<th class="r">${T("Yıllık kazanç")}</th><th class="r">${P.K.length > 1 ? `<button type="button" class="dq-ts" id="dqKTumSil" title="${esc(T("Kaydettiğim bütün sonuçları siler"))}">${T("Tümünü sil")}</button>` : ""}</th></tr></thead><tbody>
+        ${L.map(({ k, i }) => `<tr data-dqkr="${esc(k.t)}" class="click ${k === sec ? "dq-ksec" : ""}" tabindex="0"><td><span class="dq-kadi">${esc(k.ad)}</span>${P.K.length > 1 && k.d === enD ? ` <span class="badge pos">${T("en yüksek")}</span>` : ""}</td><td class="r num">%${dqNf(k.zam)}</td>${dS.map(j => { const d = k.depo[j]; return `<td class="r num">${d && d.cap >= 1 ? `${dqTL(d.cap / (1 + k.zam / 100))}<small class="dq-ks">${dqTL(d.k)}</small>` : `<span class="faint">–</span>`}</td>`; }).join("")}<td class="r num"><b>${dqTL(k.d)}</b></td>
+          <td class="r" style="white-space:nowrap"><button class="btn sm dq-ib" data-dqkac="${i}" title="${esc(T("Geri yükle: depo koşullarını ve alım tutarlarını bu kayıttaki haline getirir"))}" aria-label="${esc(T("Geri yükle"))}">${icon("gecmis")}</button> <button class="btn sm dq-ib" data-dqksil="${i}" title="${esc(T("Sil"))}" aria-label="${esc(T("Sil"))}">${icon("cop")}</button></td></tr>`).join("")}</tbody></table></div>
+        <div class="dq-kayr-ic"><h3>${esc(sec.ad)}</h3><div class="muted">${T("%{z} zamla {a} TL alım · yıllık kazanç {k} TL", { z: dqNf(sec.zam), a: dqTL(sec.top), k: `<b>${dqTL(sec.d)}</b>` })}${sec.hed ? " · " + T("hediye {h}", { h: dqTL(sec.hed) }) : ""}</div>
+          <div class="tw"><table class="t compact" data-nosort><thead><tr><th>${T("Ürün")}</th>${kul.map(j => `<th class="r">${esc(dAd(j))}</th>`).join("")}<th class="r">${T("Toplam")}</th></tr></thead><tbody>
+            ${sat.map(u => `<tr><td>${esc(dqUrunAd(u))}</td>${kul.map(j => { const v = Q.x[j]?.[u.key] || 0; return `<td class="r num">${v >= 1 ? dqTL(v) : `<span class="faint">–</span>`}${v >= 1 && !u.kan ? ` <span class="faint">(%${dqNf(rq.depo[j].R[u.key] * 100, 2)})</span>` : ""}</td>`; }).join("")}<td class="r num">${dqTL(kul.reduce((t, j) => t + (Q.x[j]?.[u.key] || 0), 0))}</td></tr>`).join("")}
+            <tr class="tot"><td>${T("Toplam alım")}</td>${kul.map(j => `<td class="r num">${dqTL(rq.depo[j].cap / rq.m)}</td>`).join("")}<td class="r num">${dqTL(rq.top / rq.m)}</td></tr>
+            <tr><td>${T("%{z} zamla", { z: dqNf(Q.zam) })}</td>${kul.map(j => `<td class="r num muted">${dqTL(rq.depo[j].cap)}</td>`).join("")}<td class="r num muted">${dqTL(rq.top)}</td></tr>
+            <tr class="tot"><td>${T("Yıllık kazanç")}</td>${kul.map(j => `<td class="r num">${dqTL(sec.depo[j]?.k ?? rq.depo[j].k + rq.depo[j].hed)}</td>`).join("")}<td class="r num">${dqTL(sec.d)}</td></tr></tbody></table></div>
+          <div class="faint" style="font-size:12px">${T("Tutarlar bu yılın fiyatıyla, KDV hariç; parantez içinde o depoda o ürünün kazanç oranı.")} ${kul.map(j => `${esc(dAd(j))}: ${T("vade {v} gün", { v: dqNf(Q.D[j].vade) })}${Q.D[j].hedef > 0 ? " · " + T("hedef {h}", { h: dqTL(Q.D[j].hedef) }) : ""}${Q.D[j].hediye > 0 ? " · " + T("hediye {h}", { h: dqTL(Q.D[j].hediye) }) : ""}`).join(" | ")}</div></div></div>`; } }
+  // --- alım tablosu
+  const ham = P.x.map((h, i) => U.reduce((t, u) => t + (+h?.[u.key] || 0), 0)), topHam = ham.reduce((a, b) => a + b, 0), binde = (v, T0) => (T0 > 0 ? Math.round(v / T0 * 1000) : 0);
+  const altHtml = `<tr class="tot"><td colspan="2">${T("Toplam alım")}</td><td class="r num">${dqTL(ham.reduce((a, b) => a + b, 0))}</td>${ham.map(v => `<td class="r num">${dqTL(v)}</td>`).join("")}</tr>
+      <tr><td colspan="2">${T("%{z} zamla", { z: dqNf(P.zam) })}</td><td class="r num muted">${dqTL(r.top)}</td>${r.depo.map(d => `<td class="r num muted">${dqTL(d.cap)}</td>`).join("")}</tr>
+      <tr class="tot"><td colspan="2">${T("Yıllık kazanç")}</td><td class="r num">${dqTL(r.d)}</td>${r.depo.map(d => `<td class="r num">${dqTL(d.k + d.hed)}</td>`).join("")}</tr>`;
+  if (surgu) {   // sürgü çekiliyor: yalnız değerler güncellenir
+    for (const el of $$("[data-dqx]", alim)) { const [i, k] = el.dataset.dqx.split("|"); el.value = dqGoster(P.x[i]?.[k], 1); }
+    for (const el of $$("[data-dqs]", alim)) { if (el === surgu) continue; const [i, k] = el.dataset.dqs.split("|"); el.value = binde(P.x[i]?.[k] || 0, P.alim[k === "kan" ? "kan" : k.slice(0, 2)] || 0); }
+    for (const el of $$("[data-dqpyo]", alim)) el.value = dqGoster(topHam > 0 ? Math.round(ham[el.dataset.dqpyo] / topHam * 1000) / 10 : 0);
+    const alt = $("#dqAlt", alim); if (alt) alt.innerHTML = altHtml; return; }
+  const gruplar = [...DQ_KAT.map(([k, ad]) => ({ k, ad, L: U.filter(u => u.k === k) })), { k: "kan", ad: "Kan ürünü", L: U.filter(u => u.kan) }];
+  alim.innerHTML = `<div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("Hangi depodan ne kadar alacaksınız?")}</h2><span class="muted">${T("Önce bu yılki alımı yazın; sonra kutuya yazarak ya da çubuğu çekerek depolara dağıtın. Azalttığınız tutar sıradaki kutuya geçer. Yeşil, o üründe en kârlı depo.")}</span><span class="sp"></span><label class="dq-zam">${T("Beklenen ilaç zammı (%)")} <input class="i dq-i num" data-dq="zam" value="${esc(dqGoster(P.zam))}" inputmode="decimal" autocomplete="off"></label></div>
+    <div class="tw"><table class="t compact dq-x" data-nosort><thead><tr><th colspan="2">${T("Ürün")}</th><th class="r">${T("Bu yılki alım, KDV hariç")}</th>${P.D.map((d, i) => `<th class="dq-dh"><i class="dq-nk" style="background:${DQ_RENK[i]}"></i>${esc(dqAd(P, i))}${n > 1 ? `<div class="dq-pb"><button type="button" data-dqpay="${i}|1" title="${esc(T("Bütün alımı bu depoya yazar"))}">${T("Tümü")}</button><label title="${esc(T("Bu deponun toplam alımdaki payı. Yazdığınız oran her ürüne uygulanır; artan tutar sıradaki depoya geçer, eksik sıradaki depolardan alınır."))}">${T("Pay %")}<input data-dqpyo="${i}" value="${esc(dqGoster(topHam > 0 ? Math.round(ham[i] / topHam * 1000) / 10 : 0))}" inputmode="decimal" autocomplete="off" aria-label="${esc(dqAd(P, i) + " · " + T("Pay %"))}"></label><button type="button" data-dqpay="${i}|0" title="${esc(T("Bu depodaki bütün tutarları sıradaki depoya aktarır"))}">${T("Sıfırla")}</button></div>` : ""}</th>`).join("")}</tr></thead><tbody>
+      ${gruplar.map(g => g.L.map((u, ui) => `<tr class="${ui === 0 ? "dq-gb" : ""} ${g.k === "kan" ? "dq-kan" : ""}">${ui === 0 ? `<td rowspan="${g.L.length}" colspan="${g.L.length > 1 ? 1 : 2}" class="dq-ga">${T(g.ad)}</td>` : ""}${g.L.length > 1 ? `<td class="dq-al">${T(u.alt)}</td>` : ""}
+          ${ui === 0 ? `<td rowspan="${g.L.length}" class="dq-tt"><input class="i dq-i dq-tl num" data-dqt="${g.k}" value="${esc(dqGoster(P.alim[g.k], 1))}" inputmode="decimal" autocomplete="off" aria-label="${esc(T(g.ad) + " · " + T("Bu yılki alım, KDV hariç"))}"></td>` : ""}
+          ${P.D.map((d, i) => { const o = u.kan ? null : r.depo[i].R[u.key], iyi = !u.kan && tekEn(u) && Math.abs(o - enOran[u.key]) < 1e-9 && o > 0, v = P.x[i]?.[u.key] || 0;
+            return `<td class="dq-h ${iyi ? "dq-iyi" : ""}"><div class="dq-hu"><input type="range" class="dq-sg" style="--dq:${DQ_RENK[i]}" data-dqs="${i}|${u.key}" min="0" max="1000" step="1" value="${binde(v, P.alim[g.k] || 0)}" ${P.alim[g.k] > 0 && n * g.L.length > 1 ? "" : "disabled"} aria-label="${esc(dqUrunAd(u) + " · " + dqAd(P, i))}" tabindex="-1"><input class="i dq-i dq-tl num" data-dqx="${i}|${u.key}" value="${esc(dqGoster(v, 1))}" inputmode="decimal" autocomplete="off" aria-label="${esc(dqUrunAd(u) + " · " + dqAd(P, i))}"><span class="dq-or" title="${esc(T("Bu depoda bu ürünün kazanç oranı"))}">${u.kan ? "" : "%" + dqNf(o * 100, 2)}</span></div></td>`; }).join("")}</tr>`).join("")).join("")}</tbody>
+      <tbody id="dqAlt">${altHtml}</tbody></table></div>
+    <div class="hint" style="padding:8px 16px 12px">${T("Kazanç, {v} gün vadeli ve primsiz bir depodan aynı alımı yapmaya göre yıllık farktır: ek vadenin faiz getirisi, primler, iskontolar, risturn ve hediye. Kan ürününde kazanç yazılmaz; hedefe ve hediye eşiğine sayılır. Mal fazlası bütün depolarda eşit sayıldı. Rakamlar bilgi içindir; koşulları depodan yazılı alın.", { v: dqNf(P.taban) })}</div>`;
+  if (odak) { const el = [...$$(`[data-${odak[0]}]`, alim)].find(x => x.dataset[odak[0]] === odak[1]); if (el) { el.focus(); if (el.type !== "range") el.select?.(); } }
 }
 
 /* =====================================================================
@@ -21397,7 +21971,7 @@ async function ydHamYukle(J, ilerle, durum = {}) {
   const toplam = var_.reduce((x, t) => x + T_[t].length, 0) || 1; let yaz = 0;
   // satırlar aynı numaralarla, eşitleme tetikleyicileri çalışmadan yazılır (fn_ham_ekle)
   for (const t of var_) {
-    durum.tablo = t; const R = T_[t], adim = t === "hesaplar" ? 100000 : 1000;   // hesaplar kendine bağlı (ortak limit): tek seferde
+    durum.tablo = t; const R = T_[t], adim = t === "hesaplar" || t === "hayvan_hareketler" ? 100000 : 1000;   // kendine bağlı tablolar (hesaplar: ortak limit · hayvan_hareketler: çek cirosu) tek seferde: bağ iki ayrı parçaya düşerse yazma dururdu
     for (let i = 0; i < R.length; i += adim) {
       chk(await sb.rpc("fn_ham_ekle", { p_tablo: t, p_satirlar: R.slice(i, i + adim) }));
       yaz += Math.min(adim, R.length - i); ilerle(20 + Math.round(yaz / toplam * 72), T("Kayıtlar yazılıyor…") + ` ${t} (${nf0.format(yaz)} / ${nf0.format(toplam)})`);
@@ -28688,6 +29262,7 @@ const hvFirmaAlan = (V, s, firma) => (hvSA(V, s, firma).ilk ? {} : { firma });
 // sezon: ekim yılı (tohum ilkbaharda, söküm sonbaharda; son ödemeler ertesi yılın başında) — Nisan'dan önce önceki sezon
 const hvSezonOf = t => (+t.slice(5, 7) < 4 ? +t.slice(0, 4) - 1 : +t.slice(0, 4));
 async function havucVeri() {
+  await ctYukle().catch(() => {});
   const [te, is, od, a] = await Promise.all([S.api.havucTeslimler(), S.api.havucIsler(), S.api.havucOdemeler(), ayarG("havuc")]);
   return { te, is, od, ayar: hvAyar(a) };
 }
@@ -28791,6 +29366,7 @@ function hvCiz() {
   const isCols = [{ k: "ciftci", l: "Çiftçi", wd: 110 }, { k: "is_turu", l: "İş", list: "hvIsL", wd: 72 }, { k: "miktar", l: "Alan / sefer", tip: "sayi", d: 1, wd: 70 }, { k: "birim", l: "Fiyat", tip: "sayi", wd: 76 },
     { k: "tutar", l: "Tutar", tip: "sayi", zorunlu: true, wd: 86 }, { k: "aciklama", l: "Açıklama", wd: 90 }];
   const odCols = [{ k: "tarih", l: "Tarih", tip: "tarih", zorunlu: true, wd: 98 }, { k: "vade", l: "Vade", tip: "tarih", bos: true, wd: 92, t: "Çek, senet ya da vadeli ödemede paranın hesaba gireceği gün: tutar o gün nakit akışa beklenen giriş olarak yazılır. Tahsil edilince nakit akışta \"tahsil edildi\" yapın (gelir o gün yazılır). Vadeli satır hesaba işlenmez." }, { k: "tutar", l: "Tutar", tip: "sayi", zorunlu: true, wd: 96 }, { k: "aciklama", l: "Açıklama", wd: 150 },
+    { k: "_ct", l: "Çek / senet", salt: r => (r.vade && !r.hareket_id && +r.tutar > 0 ? ctHucre(`havuc:${r.id}`, { ad: r.firma || T("Havuç"), vade: r.vade, tutar: +r.tutar, tur: r.aciklama }) : ""), wd: 150 },
     { k: "_h", l: "Hesapta", salt: r => (tah ? (esl.has(r.id) ? `<span class="badge pos" title="${esc(T("Aynı tutarda hesap hareketi var"))}">✓</span>` : `<span class="badge warn" title="${esc(T("Hesaplarda bu tutarda havuç girişi bulunamadı"))}">${T("yok")}</span>`) : ""), wd: 60 },
     { k: "_hs", l: "Hesaba işle", tip: "hesap", wd: 150, t: "Seçilen hesaba aynı tutarda hesap hareketi (Havuç) yazılır; satırı değiştirince ya da silince o da değişir",
       hs: r => hiDurum(r, tah, "havuc", x => (esl.has(x.id) ? tah.find(h => h.id === esl.get(x.id)) : null)), vars: () => hiSon("havuc") }];
@@ -28989,11 +29565,12 @@ const tarimVadeDenet = async r => !(r.vade && r.tarih && r.vade < r.tarih) || co
 async function tarimVadeEsitle() {
   const [hv, hb, hbs] = await Promise.all([okuYaDaBos(S.api.havucOdemeler()), okuYaDaBos(S.api.hububatOdemeler()), okuYaDaBos(S.api.hububatSatislar())]);   // okuma hatası: eşitleme durur, kalem silinmez
   const vd = L => (L || []).filter(r => r.vade && !r.hareket_id && Math.abs(+r.tutar) > 0.004);
-  const HV_ = vd(hv), HB_ = vd(hb); const hedef = new Map();
+  const HV_ = vd(hv), HB_ = vd(hb); const hedef = new Map(), CK = await ctYukle(); await kartTatilYukle().catch(() => {});   // bankaya tahsile verilenler: 19od-cek-tahsil.js
   const islBul = async kat => { if (!kat) return null; try { return hiIsletme(await S.api.liste({ kategori_id: kat }, 0, 50)); } catch { return null; } };
   const kHv = katBul("Havuç")?.id ?? null, iHv = HV_.length ? await islBul(kHv) : null;
   for (const r of HV_) hedef.set(`havuc:od:${r.id}`, { kisi_id: null, hesap_id: null, isletme_id: iHv, kategori_id: kHv, yon: +r.tutar >= 0 ? "Giren" : "Çıkan", para_birimi: "TRY", kesin: true,
     tarih: r.vade, tutar: r2k(Math.abs(+r.tutar)), aciklama1: r.firma || T("Havuç"), aciklama2: [T("Çek / vadeli ödeme"), r.aciklama].filter(Boolean).join(" · ") });
+  for (const r of HV_) if (+r.tutar >= 0) ctUygula(hedef.get(`havuc:od:${r.id}`), CK[`havuc:${r.id}`], r.vade);
   const isl = new Map();
   for (const r of HB_) {
     // kategori: alıcıya o sezon en çok giden ürün (Hesaba işle ile aynı kural)
@@ -29002,6 +29579,7 @@ async function tarimVadeEsitle() {
     if (!isl.has(kat)) isl.set(kat, await islBul(kat));
     hedef.set(`hububat:od:${r.id}`, { kisi_id: null, hesap_id: null, isletme_id: isl.get(kat), kategori_id: kat, yon: +r.tutar >= 0 ? "Giren" : "Çıkan", para_birimi: "TRY", kesin: true,
       tarih: r.vade, tutar: r2k(Math.abs(+r.tutar)), aciklama1: r.alici || null, aciklama2: [T("Çek / vadeli ödeme"), r.aciklama].filter(Boolean).join(" · ") });
+    if (+r.tutar >= 0) ctUygula(hedef.get(`hububat:od:${r.id}`), CK[`hububat:${r.id}`], r.vade);
   }
   const bizim = k => /^(havuc|hububat):od:/.test(k || "");
   const plan = [...((await S.api.nakitListe({ kaynak_on: "havuc:od:" }, 0, 5000)) || []), ...((await S.api.nakitListe({ kaynak_on: "hububat:od:" }, 0, 5000)) || [])].filter(r => bizim(r.kaynak));   // plan okunamazsa hata: aynı kalem ikinci kez açılmasın
@@ -29047,6 +29625,7 @@ function hbSA(V, s) {
   return { O, K, tmo: Array.isArray(x.tmo) ? x.tmo : [] };
 }
 async function hububatVeri() {
+  await ctYukle().catch(() => {});
   const [sa, de, od, a] = await Promise.all([S.api.hububatSatislar(), S.api.hububatDestekler(), S.api.hububatOdemeler(), ayarG("hububat")]);
   return { sa, de, od, ayar: hbAyar(a) };
 }
@@ -29358,7 +29937,7 @@ function hbAliciCiz(B, H) {
     const t = e.L.map(h => `${fdate(h.tarih)} ${nf2.format(+h.tutar)} ${h.aciklama1 || ""}`).join("\n");
     return Math.abs(e.fark) <= 100 ? `<span class="badge pos" title="${esc(t)}">✓${e.L.length > 1 ? ` ${e.L.length}` : ""}</span>` : `<span class="badge warn" title="${esc(T("Hesaplara geçen: {t}", { t }))}">≈ ${nf2.format(e.fark / 100)}</span>`; };
   const odCols = [{ k: "tarih", l: "Tarih", tip: "tarih", zorunlu: true, wd: 92 }, { k: "vade", l: "Vade", tip: "tarih", bos: true, wd: 92, t: "Çek, senet ya da vadeli ödemede paranın hesaba gireceği gün: tutar o gün nakit akışa beklenen giriş olarak yazılır. Tahsil edilince nakit akışta \"tahsil edildi\" yapın (gelir o gün yazılır). Vadeli satır hesaba işlenmez." }, { k: "alici", l: "Alıcı", list: "hbAliciL", wd: 96 }, { k: "tutar", l: "Tutar", tip: "sayi", zorunlu: true, wd: 100 },
-    { k: "aciklama", l: "Açıklama", wd: 120 }, { k: "_h", l: "Hesapta", salt: hesapta, wd: 72, t: "Hesap hareketlerinde aynı tutar (ya da aynı günlerdeki girişlerin toplamı)" },
+    { k: "aciklama", l: "Açıklama", wd: 120 }, { k: "_ct", l: "Çek / senet", salt: r => (r.vade && !r.hareket_id && +r.tutar > 0 ? ctHucre(`hububat:${r.id}`, { ad: r.alici, vade: r.vade, tutar: +r.tutar, tur: r.aciklama }) : ""), wd: 150 }, { k: "_h", l: "Hesapta", salt: hesapta, wd: 72, t: "Hesap hareketlerinde aynı tutar (ya da aynı günlerdeki girişlerin toplamı)" },
     { k: "_hs", l: "Hesaba işle", tip: "hesap", wd: 150, t: "Seçilen hesaba aynı tutarda hesap hareketi (alıcının ürünü kategorisinde) yazılır; satırı değiştirince ya da silince o da değişir",
       hs: r => hiDurum(r, tah, "hububat", x => { const e = esl.get(x.id); return e && Math.abs(e.fark) <= 100 ? e.L[0] : null; }), vars: () => hiSon("hububat") }];
   // tahsilat → hesap hareketi: kategori alıcıya en çok giden ürün (Buğday, Arpa …)
@@ -31034,6 +31613,7 @@ const hyGun = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice
 const hyIso = g => new Date(Math.floor(g) * 864e5).toISOString().slice(0, 10);
 const hyUsd = v => `${pnN(v, 2)} $`;
 async function hayvanVeri() {
+  await ctYukle().catch(() => {});   // bankaya tahsile verilen çekler (yalnız gösterim; eşitleme kendi okur ve okuyamazsa durur)
   // hz: hasat hizmetleri (Tarım › ÇKS); alınan çek bir biçerciye / sökümcüye ciro edildiyse ödeme satırında cek_id yazılıdır
   const [hr, ms, pf, ym, hz] = await Promise.all([S.api.hayvanHareketler(), S.api.hayvanMasraflar(), ayarG("hayvan_perf").catch(() => null), ayarG("hayvan_yem").catch(() => null), S.api.tarimHizmetler().catch(() => [])]);
   HY.perf = { randiman: 0.5, ...(pf || {}) }; HY.yem = ym && typeof ym === "object" ? ym : {};
@@ -31061,11 +31641,15 @@ function hyHesap(V) {
   for (const x of H) if (!x.ticari) od.set(anah(x, x.islem), (od.get(anah(x, x.islem)) || 0) + x.net);
   // fazla tahsilatın iadesi: satışa bağlanan ödeme (Borç) o satışın tahsilatından düşer (aynı cari / parti / no ile alış yoksa)
   const alisK = new Set(H.filter(z => z.islem === "Alış").map(z => anah(z, "")));
+  const grp = new Map(); for (const x of H) if (x.ticari) { const k = anah(x, x.islem), g = grp.get(k) || { n: 0, i: 0 }; g.n++; grp.set(k, g); }
   // partilere göre kümülatif adet (sıra: tarih, giriş)
   const kum = new Map();
   for (const x of H) {
     const k = kum.get(x.parti || "") || { a: 0, s: 0 }; if (x.islem === "Alış") k.a += x.a; if (x.islem === "Satış") k.s += x.a; kum.set(x.parti || "", k); x.kumA = k.a; x.kumS = k.s;
-    if (x.ticari) { x.iade = x.islem === "Satış" && !alisK.has(anah(x, "")) ? hyR2(od.get(anah(x, "Borç")) || 0) : 0; x.odenen = hyR2((od.get(anah(x, HY_KARSI[x.islem])) || 0) - x.iade); x.kalan = hyR2(x.net - x.odenen); x.birimF = x.a ? x.net / x.a : 0;
+    if (x.ticari) { /* Aynı cari / parti / no ile birden çok alış (ya da satış) varsa ödeme her birine ayrı ayrı değil, tarih sırasıyla paylaştırılır: önce ilki kapanır,
+         artan sonrakine geçer; fazlası son satırda kalır. Tek satırda sonuç eskisiyle aynıdır. */
+      const gk = anah(x, x.islem), G = grp.get(gk); if (G.i === 0) { G.iade = x.islem === "Satış" && !alisK.has(anah(x, "")) ? hyR2(od.get(anah(x, "Borç")) || 0) : 0; G.kalan = hyR2((od.get(anah(x, HY_KARSI[x.islem])) || 0) - G.iade); }
+      const sonMu = ++G.i === G.n; x.iade = G.i === 1 ? G.iade : 0; x.odenen = sonMu ? hyR2(G.kalan) : hyR2(Math.max(0, Math.min(x.net, G.kalan))); G.kalan = hyR2(G.kalan - x.odenen); x.kalan = hyR2(x.net - x.odenen); x.birimF = x.a ? x.net / x.a : 0;
       // peşinat (işlem günü beklenen) ve vadeli kısım: ödemeler önce peşinattan düşer. Vade yoksa tamamı peşin sayılır.
       const pes = x.vade ? Math.min(+x.pesinat || 0, x.net) : x.net; x.pKalan = hyR2(Math.max(0, Math.min(pes - x.odenen, x.kalan))); x.vKalan = hyR2(Math.max(0, x.kalan - x.pKalan)); }
     x.yonlu = x.islem === "Alış" || x.islem === "Alacak" ? x.net : -x.net;
@@ -31673,7 +32257,7 @@ function hyCekGrup(H) {
   return G;
 }
 // ciro edilebilecek alınan çekler (vadesi geçmemiş, ciro edilmemiş; düzenlenen kaydın kendi çeki dahil)
-const hyPortfoy = (H, kendi) => hyCekGrup(H).filter(c => c.x.islem === "Alacak" && c.x.birim === "Çek" && (c.id === +kendi || (c.x.vade >= todayISO() && !c.ciro.length))).sort((a, b) => a.x.vade.localeCompare(b.x.vade));
+const hyPortfoy = (H, kendi) => hyCekGrup(H).filter(c => c.x.islem === "Alacak" && c.x.birim === "Çek" && (c.id === +kendi || (c.x.vade >= todayISO() && !c.ciro.length && !CT.K[`hayvan:${c.id}`] /* bankaya tahsile verilen çek ciro edilemez */))).sort((a, b) => a.x.vade.localeCompare(b.x.vade));
 const hyCekEtiket = c => `${fdate(c.x.vade)} · ${c.x.cari || "—"} · ${nf2.format(c.net)}${c.x.aciklama1 ? ` · ${c.x.aciklama1}` : ""}`;
 
 /* ---------- cariler ---------- */
@@ -31682,7 +32266,13 @@ function hyCariCiz(B, H) {
   // acikP: her carinin yalnız hesabı kapanmamış parti numaraları toplanır (kapanmış parti numaralarının alış / satış / ödeme tutarları dışarıda kalır)
   const L = acikP ? H.CLA.filter(c => c.cari) : H.CL.filter(c => c.cari && (hepsi || Math.abs(c.bakiye) > 0.5 || Math.abs(c.borcumuz) > 0.5 || Math.abs(c.alacagimiz) > 0.5));
   // aynı çekin parçaları tek satır; ciro edilen alınan çek "ciro → cari" olarak tek satır (ciro ödemesi ayrıca gösterilmez)
-  const cekG = hyCekGrup(H).filter(c => !c.cirolu && c.x.vade >= addDays(bugun, -30)).sort((a, b) => a.x.vade.localeCompare(b.x.vade) || a.id - b.id);
+  let cekBas = bugun; for (let n = 0, i = 0; n < 2 && i < 20; i++) { cekBas = addDays(cekBas, -1); if (!kartTatilMi(cekBas)) n++; }   /* iki iş günü geri (hafta sonu ve yüklüyse resmi tatiller sayılmaz); eskiler Çek ve senetler sayfasında */
+  const cekTum = hyCekGrup(H).filter(c => !c.cirolu && c.x.vade >= cekBas).sort((a, b) => a.x.vade.localeCompare(b.x.vade) || a.id - b.id);
+  // kutunun süzgeçleri: cari ve durum (elde: alınmış, ciro edilmemiş, bankaya verilmemiş)
+  const cekDur = c => (c.ciro.length ? "ciro" : c.x.islem !== "Alacak" ? "verilen" : CT.K[`hayvan:${c.id}`] ? "tahsil" : "elde"), cekCariL = [...new Set(cekTum.map(c => c.x.cari || ""))].filter(Boolean).sort((a, b) => a.localeCompare(b, "tr"));
+  if (f.cekCari && !cekCariL.includes(f.cekCari)) f.cekCari = "";
+  const cekG = cekTum.filter(c => (!f.cekCari || (c.x.cari || "") === f.cekCari) && (!f.cekDurum || cekDur(c) === f.cekDurum));
+  const cekDurL = [["", "Tüm durumlar"], ["elde", "Elde"], ["tahsil", "Tahsilde"], ["ciro", "Ciro edildi"], ["verilen", "Verilen"]].filter(([k]) => !k || k === f.cekDurum || cekTum.some(c => cekDur(c) === k));
   const z = v => (Math.abs(v) > 0.005 ? nf2.format(v) : `<span class="faint">·</span>`);
   B.innerHTML = `<div class="pn-iki pn-avust"><div class="pn-sut">
       <section class="panel pn-uza"><div class="panel-h"><h2>${T("Cari bakiyeler")}</h2><div style="display:flex;gap:14px;flex-wrap:wrap"><label class="switch" title="${esc(T("Her carinin yalnız hesabı kapanmamış parti numaraları (P009/4 gibi) toplanır; kapanmış olanların alış, satış ve ödemeleri gösterilmez."))}"><input type="checkbox" id="hyCa" ${acikP ? "checked" : ""}> ${T("Yalnız açık parti numaraları")}</label>
@@ -31698,18 +32288,22 @@ function hyCariCiz(B, H) {
           : `<div class="empty">${T("Açık bakiyesi olan cari yok.")}</div>`}
         <div class="sumrow"><span class="muted">${T("Cariye tıklayınca hesap ekstresi açılır")}${acikP ? " · " + T("Tutarlar yalnız adı yazan (hesabı kapanmamış) parti numaralarına aittir; ekstrede aynısını görmek için 'Yalnız açık olanları göster'e basın.") : ""}</span></div></section>
     </div><div class="pn-sut">
-      <section class="panel"><div class="panel-h"><h2>${T("Çek ve senetler")}</h2><span class="muted">${T("Son 30 gün ve ileri vadeli")}</span></div>
+      <section class="panel"><div class="panel-h"><h2>${T("Çek ve senetler")}</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="muted">${T("Son 2 iş günü ve ileri vadeli")}</span>
+          <select class="i" id="hyCkC" aria-label="${esc(T("Cari"))}" style="width:auto;max-width:170px;height:28px;padding:2px 6px;font-size:12.5px"><option value="">${T("Tüm cariler")}</option>${cekCariL.map(a => `<option ${a === f.cekCari ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+          <select class="i" id="hyCkD" aria-label="${esc(T("Durum"))}" style="width:auto;height:28px;padding:2px 6px;font-size:12.5px">${cekDurL.map(([k, l]) => `<option value="${k}" ${k === (f.cekDurum || "") ? "selected" : ""}>${T(l)}</option>`).join("")}</select></div></div>
         ${cekG.length ? `<div class="tw"><table class="t hy-t"><thead><tr><th>${T("Vade")}</th><th>${T("Cari")}</th><th></th><th class="r">${T("Tutar")}</th><th>${T("Banka / not")}</th></tr></thead>
           <tbody>${cekG.map(c => { const x = c.x, cr = c.ciro[0]?.x;
             return `<tr class="${x.vade < bugun && !cr ? "hy-gec" : ""}" title="${esc(c.parti.length > 1 ? T("{n} partiye bölünmüş: {p}", { n: c.parti.length, p: c.parti.join(", ") }) : c.parti[0] || "")}"><td class="num">${fdate(x.vade)}${x.vade >= bugun ? ` <span class="faint">${T("{g} gün", { g: dayDiff(bugun, x.vade) })}</span>` : ""}</td><td>${esc(x.cari || "")}</td>
-            <td>${cr ? `<span class="badge">${T("ciro → {c}", { c: esc(cr.cari || "—") })}</span>` : `<span class="badge ${x.islem === "Alacak" ? "pos" : "warn"}">${x.islem === "Alacak" ? T("alınan") : T("verilen")} ${esc(T(x.birim))}</span>`}</td>
+            <td>${cr ? `<span class="badge">${T("ciro → {c}", { c: esc(cr.cari || "—") })}</span>` : `${x.islem === "Alacak" && CT.K[`hayvan:${c.id}`] ? "" /* bankaya verilen: ciroda olduğu gibi yalnız "tahsilde → banka" rozeti */ : `<span class="badge ${x.islem === "Alacak" ? "pos" : "warn"}">${x.islem === "Alacak" ? T("alınan") : T("verilen")} ${esc(T(x.birim))}</span> `}${x.islem === "Alacak" ? ctHucre(`hayvan:${c.id}`, { ad: x.cari, vade: x.vade, tutar: c.net, tur: T(x.birim) }) : ""}`}</td>
             <td class="r num ${cr ? "faint" : ""}">${nf2.format(c.net)}</td><td class="muted">${esc(x.aciklama1 || "")}</td></tr>`; }).join("")}</tbody></table></div>`
-          : `<div class="empty">${T("Vadesi yaklaşan çek ya da senet yok.")}</div>`}</section>
+          : `<div class="empty">${T(cekTum.length ? "Bu süzgece uyan çek ya da senet yok." : "Vadesi yaklaşan çek ya da senet yok.")}</div>`}
+        ${cekG.length && (f.cekCari || f.cekDurum) ? `<div class="sumrow"><span class="muted">${T("{n} kayıt", { n: cekG.length })}</span><b class="num">${nf2.format(cekG.reduce((t, c) => t + c.net, 0))}</b></div>` : ""}</section>
       ${H.yetim.length ? `<section class="panel"><div class="panel-h"><h2>${T("Bağsız ödemeler")}</h2><span class="muted">${T("Cari, parti ve no'su bir alış ya da satışla tutmuyor")}</span></div>
         <div class="tw"><table class="t hy-t"><tbody>${H.yetim.slice(0, 30).map(x => `<tr data-hid="${x.id}" class="click"><td class="num">${fdate(x.tarih)}</td><td>${esc(x.cari || "")}</td><td class="num">${esc(`${x.parti || "—"}/${x.no ?? "—"}`)}</td><td class="r num">${nf2.format(x.net)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
     </div></div>`;
   if ($("#hyCh", B)) $("#hyCh", B).onchange = e => { f.cariHepsi = e.target.checked; hyCiz(); };
   $("#hyCa", B).onchange = e => { f.cariAcikP = e.target.checked; hyCiz(); };
+  $("#hyCkC", B).onchange = e => { f.cekCari = e.target.value; hyCiz(); }; $("#hyCkD", B).onchange = e => { f.cekDurum = e.target.value; hyCiz(); };
   const ac = e => { const tr = e.target.closest("tr[data-hyc]"); if (tr) hyEkstre(H, tr.dataset.hyc); };
   $(".hy-c tbody", B)?.addEventListener("click", ac); $(".hy-c tbody", B)?.addEventListener("keydown", e => { if (e.key === "Enter") ac(e); });
   $$("tr[data-hid]", B).forEach(tr => tr.onclick = () => hyDuzenle(H, H.H.find(x => x.id === +tr.dataset.hid)));
@@ -31904,7 +32498,7 @@ async function hayvanNakitEsitle() {
   // ciro: alınan çek alışa ödeme olarak verildiyse ne alınan çekin girişi ne de ödemenin çıkışı yazılır (para hesaba hiç uğramaz)
   const cirolu = new Set(H.H.filter(y => y.ciro_id).map(y => +y.ciro_id));
   for (const d of V.dis || []) cirolu.add(+d.cek_id);   // hasat hizmeti ödemesine ciro edilen çek de tahsil edilmeyecek
-  const cg = new Map();
+  const cg = new Map(), CK = await ctYukle(); await kartTatilYukle().catch(() => {});   // bankaya tahsile verilen alınan çekler: 19od-cek-tahsil.js
   for (const x of H.H) {
     if (x.ciro_id) continue;
     if (x.ticari || !["Çek", "Senet"].includes(x.birim) || !x.vade || +x.id <= +(M.bas_id || 0) || !(x.net > 0.5)) continue;   // vadesi geçmiş olanlar aşağıda: yalnız kalemi açık duruyorsa kalır
@@ -31916,6 +32510,7 @@ async function hayvanNakitEsitle() {
     const pt = [...new Set(L.map(y => y.parti && `${y.parti}/${y.no ?? "–"}`).filter(Boolean))].join(", ");
     hedef.set(`hayvan:${x.id}:c`, { kisi_id: null, hesap_id: null, isletme_id: M.isletme_id ?? null, kategori_id: kat, yon: x.islem === "Alacak" ? "Giren" : "Çıkan", para_birimi: "TRY", kesin: true,
       tarih: x.vade, ...(x.birim === "Senet" && x.islem !== "Alacak" ? { _sv: x.vade } : {}), tutar: hyR2(L.reduce((t, y) => t + y.net, 0)), aciklama1: x.cari || null, aciklama2: [T(x.islem === "Alacak" ? "Alınan {b}" : "Verilen {b}", { b: T(x.birim) }), pt, x.aciklama1].filter(Boolean).join(" · ") });
+    if (x.islem === "Alacak") ctUygula(hedef.get(`hayvan:${x.id}:c`), CK[`hayvan:${x.id}`], x.vade);
   }
   for (const x of H.H) {
     if (!x.ticari || +x.id <= +(M.bas_id || 0) || !(x.kalan > 0.5)) continue;
@@ -31937,7 +32532,7 @@ async function hayvanNakitEsitle() {
   const bugun = todayISO(); for (const [k, h] of [...hedef]) if (/^hayvan:\d+:c$/.test(k) && h.tarih < bugun && !plan.some(r => r.kaynak === k && !r.odendi)) hedef.delete(k);
   // okunan dönemden (son 2 yıl) eski masraf kalemi: ödenmiş kalemi artık okunmadığı için yeniden açılmasın; kalemi hâlâ açıksa (bekleyenlerde) durur
   const alt = addDays(bugun, -730); for (const [k, h] of [...hedef]) if (/^hymasraf:/.test(k) && h.tarih < alt && !plan.some(r => r.kaynak === k)) hedef.delete(k);
-  return nkEsitle({ hedef, plan, bizim: k => /^(hayvan|hymasraf):/.test(k), alanlar: ["tarih", "aciklama1", "aciklama2", "isletme_id", "kategori_id", "yon", ...(vadeVar ? ["vade"] : [])],
+  return nkEsitle({ hedef, plan, bizim: k => /^(hayvan|hymasraf):/.test(k), alanlar: ["tarih", "aciklama1", "aciklama2", "isletme_id", "kategori_id", "yon", ...(vadeVar ? ["vade"] : [])], kosullu: ["hesap_id"] /* yalnız tahsile verilen çekte dolu gelir */,
     tutarIzle: k => /^hayvan:\d+:[pv]$/.test(k || "") });   // alış / satışın kalanı: nakit akışta tarihi elle ertelense de tutar tahsilat / ödemelerle güncellenir. Ortak kurallar: 18c-esitle.js
 }
 const hayvanNakitSirala = () => nakitIsSirala(hayvanNakitEsitle, true);
@@ -32450,6 +33045,63 @@ function hyYemBagla(B) {
   $$("[data-ubsil]", B).forEach(b => b.onclick = () => { const A = hyYemAyar(), birim = { ...A.birim }; delete birim[b.dataset.ubsil]; yazAyar({ ...A, birim }); });
   $$("[data-ybsil]", B).forEach(b => b.onclick = () => { const A = hyYemAyar(); yazAyar({ ...A, bitti: A.bitti.filter((_, i) => i !== +b.dataset.ybsil) }); });
 }
+
+/* ============================================================
+   ALINAN ÇEK / SENET · BANKAYA TAHSİLE VERME
+   Hayvancılık (çek ve senet listesi) ile Tarım › Havuç / Hububat tahsilatlarındaki vadeli (çek / senet) satırlar için "bankaya verildi" işareti.
+   Ayar "cek_tahsil" = { "<mod>:<kimlik>": [hesap_id, verildiği gün, çekin bankası aynı mı (1 / 0)] }
+     mod: hayvan (kimlik = çek grubunun ilk kaydı) · havuc · hububat (kimlik = tahsilat satırı)
+   Yalnız "çek nerede" bilgisidir: cari bakiye, kâr, ödenen / kalan değişmez. Etkileri:
+     • listede "tahsilde → banka" rozeti; çek ciro edilebilecekler arasından çıkar
+     • nakit akıştaki tahsilat kalemine banka hesabı ve paranın hesaba geçeceği gün yazılır:
+         çekin bankası aynıysa vade günü (iş günü değilse ilk iş günü); farklı bankaysa ondan sonraki iş günü.
+         Çek vadeden sonra verildiyse vade yerine verildiği gün esas alınır.
+   ============================================================ */
+const CT = { K: {}, o: null };
+const CT_B = new Map();   // ekrandaki satırların bilgisi (pencere başlığı için): anahtar → { ad, vade, tutar, tur }
+const ctDuz = x => { const o = {}; for (const [k, v] of Object.entries(x || {})) if (/^(hayvan|havuc|hububat):\d+$/.test(k) && Array.isArray(v) && v[0]) o[k] = [+v[0], String(v[1] || ""), v[2] ? 1 : 0]; return o; };
+async function ctYukle() { const v = await ayarG("cek_tahsil"); CT.o = ayarTaban(ctDuz(v)); CT.K = CT.o; return CT.K; }
+// paranın hesaba geçeceği gün (KART_TATIL yüklü olmalı: kartTatilYukle)
+function ctGun(vade, verildi, ayni) { let d = kartIsGunu(verildi && verildi > vade ? verildi : vade); if (!ayni) d = kartIsGunu(addDays(d, 1)); return d; }
+// nakit akış hedef kalemine uygular (eşitlemeler çağırır)
+function ctUygula(h, kayit, vade) {
+  if (!kayit || !vade) return h; const hes = S.lk.hesaplar.find(x => x.id == kayit[0]), gun = ctGun(vade, kayit[1], !!kayit[2]);
+  h.hesap_id = hes ? hes.id : null; h.tarih = gun; h.aciklama2 = [h.aciklama2, T("tahsilde: {b}", { b: hes ? hes.ad : "—" }), gun !== vade ? T("Vade {t}", { t: fdate(vade) }) : ""].filter(Boolean).join(" · "); return h;
+}
+// satırdaki düğme / rozet
+function ctHucre(key, b) {
+  CT_B.set(key, b); const k = CT.K[key], hes = k && S.lk.hesaplar.find(x => x.id == k[0]);
+  return k ? `<button type="button" class="badge acc ct-b" data-ct="${esc(key)}" title="${esc(T("Bankaya tahsile verildi ({t}). Değiştirmek ya da geri almak için tıklayın.", { t: fdate(k[1]) }))}">${T("tahsilde → {b}", { b: esc(hes ? hes.ad : "—") })}</button>`
+    : `<button type="button" class="btn ghost sm ct-v" data-ct="${esc(key)}" title="${esc(T("Çek / senet bankaya tahsile verildiyse işaretleyin: nakit akışta banka ve paranın hesaba geçeceği gün yazılır."))}">${T("Bankaya ver")}</button>`;
+}
+function ctSonra(key) {
+  const mod = key.split(":")[0];
+  if (mod === "hayvan") { hayvanNakitSirala(); return hyYenile(); }
+  tarimVadeSirala(); return mod === "havuc" ? hvYenile() : hbYenile();
+}
+async function ctAc(key) {
+  await kartTatilYukle().catch(() => {}); try { await ctYukle(); } catch (e) { return toast(errMsg(e), true); }
+  const b = CT_B.get(key) || {}, k = CT.K[key], H = S.lk.hesaplar.filter(h => (h.aktif !== false && h.tur === "Banka" && (h.para_birimi || "TRY") === "TRY") || (k && h.id == k[0])).sort((x, y) => hiHesapAd(x.id).localeCompare(hiHesapAd(y.id), "tr"));   /* önce hesap sahibi, sonra banka */
+  const sc = document.createElement("div"); sc.className = "modal-scrim"; const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog");
+  m.innerHTML = `<div><b>${T("Bankaya tahsile ver")}</b><div class="muted" style="margin-top:4px">${esc([b.ad, b.tur, b.vade ? T("Vade {t}", { t: fdate(b.vade) }) : "", b.tutar != null ? nf2.format(b.tutar) : ""].filter(Boolean).join(" · "))}</div></div>
+    <label class="f">${T("Banka hesabı")}<select class="i" id="ctH"><option value="" data-ara="hesap">—</option>${H.map(h => `<option value="${h.id}" ${k && h.id == k[0] ? "selected" : ""}>${esc(hiHesapAd(h.id))}</option>`).join("")}</select></label>
+    <label class="f">${T("Bankaya verildiği gün")}<input class="i" type="date" id="ctT" value="${esc(k?.[1] || todayISO())}"></label>
+    <label class="switch"><input type="checkbox" id="ctA" ${k?.[2] ? "checked" : ""}> ${T("Çekin bankası bu bankayla aynı")}</label>
+    <div class="muted" id="ctG"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">${k ? `<button class="btn tehlike" id="ctSil" style="margin-right:auto">${T("Geri al")}</button>` : ""}<button class="btn" id="ctNo">${T("Vazgeç")}</button><button class="btn primary" id="ctOk">${T("Kaydet")}</button></div>`;
+  document.body.append(sc, m);
+  const g = id => m.querySelector("#" + id), kapat = () => { sc.remove(); m.remove(); };
+  const gun = () => { g("ctG").textContent = b.vade ? T("Paranın hesaba geçeceği gün: {t}", { t: fdate(ctGun(b.vade, g("ctT").value, g("ctA").checked)) }) + " · " + T(g("ctA").checked ? "aynı banka: vade günü" : "farklı banka: vadeden sonraki iş günü") : ""; };
+  g("ctT").onchange = gun; g("ctA").onchange = gun; gun(); g("ctNo").onclick = kapat; sc.onclick = kapat; setTimeout(() => (g("ctHAra") || g("ctH"))?.focus(), 30);   /* seçim kutusu yazınca süzülen arama kutusuna dönüşür (05-hizli.js) */
+  const yaz = async degis => { try { degis(); await ayarYerindeYaz("cek_tahsil", CT.o, ctDuz); CT.K = CT.o; kapat(); await ctSonra(key); } catch (e) { toast(errMsg(e), true); } };
+  g("ctOk").onclick = () => { const hs = +g("ctH").value, t = g("ctT").value; if (!hs) return toast(T("Banka hesabını seçin."), true); if (!t) return toast(T("Tarihi girin."), true);
+    yaz(() => { CT.o[key] = [hs, t, g("ctA").checked ? 1 : 0]; }).then(() => toast(T("Bankaya verildi olarak işaretlendi"))); };
+  /* geri alınca hayvancılık kalemindeki banka da boşaltılır (o eşitleme hesabı yalnız dolu gelince yazar); ödenmiş / bağlanmış kaleme dokunulmaz */
+  const hesapBosalt = async () => { const m2 = /^hayvan:(\d+)$/.exec(key); if (!m2) return; const kay = `hayvan:${m2[1]}:c`, L = ((await S.api.nakitListe({ kaynak_on: kay }, 0, 50)) || []).filter(r => r.kaynak === kay && !r.odendi && !r.hareket_id && r.hesap_id == k[0]);
+    for (const r of L) await S.api.nakitGuncelle(r.id, { hesap_id: null }, { bekleyen: true }); };
+  if (k) g("ctSil").onclick = () => yaz(() => { delete CT.o[key]; }).then(() => hesapBosalt().catch(() => {})).then(() => toast(T("İşaret kaldırıldı")));
+}
+document.addEventListener("click", e => { const bt = e.target.closest?.("[data-ct]"); if (!bt) return; e.preventDefault(); e.stopPropagation(); ctAc(bt.dataset.ct); }, true);
 
 /* =====================================================================
    SULAMA ELEKTRİĞİ — Excel "Elektrik Faturası Takip" (Medaş + Fiyat Liste)
@@ -34811,8 +35463,8 @@ const kdvBos = () => ({ donem: todayISO().slice(0, 7), isl: eczIsletmeleri().sli
   satirlar: [{ tur: "alis", ad: "", t: {} }, { tur: "satis", ad: "", t: {} }], gecmis: [] });
 /* Sabit satırlar: fatura tablolarındaki satırlarla aynı başlıklar; adı değiştirilemez, silinemez. Kullanıcının eklediği satırlar bunların altında durur.
    Eski kayıtlarda aynı adla başlayan satır varsa o satır sabit satır olur (tutarları yerinde kalır); yoksa boş sabit satır eklenir. */
-const KDV_SABIT = [["alis", "mal", "Mal alışı", /^mal al/], ["alis", "masraf", "Masraf", /^masraf/], ["satis", "sgk", "SGK faturaları", /^sgk/],
-  ["satis", "kurum", "Kurum ve diğer satış faturaları", /^kurum/], ["satis", "iade", "İade faturaları", /^iade/], ["satis", "pos", "POS satışları (e-arşiv faturalar)", /^pos/]];
+const KDV_SABIT = [["alis", "mal", "Mal alışı", /^mal al/], ["alis", "masraf", "Masraf", /^masraf/], ["alis", "iadeg", "İade (gelen)", /^iade/], ["satis", "sgk", "SGK faturaları", /^sgk/],
+  ["satis", "kurum", "Kurum ve diğer satış faturaları", /^kurum/], ["satis", "iade", "İade (giden)", /^iade/], ["satis", "pos", "POS satışları (e-arşiv faturalar)", /^pos/]];
 function kdvSabitle(K) {
   if (!K || !Array.isArray(K.satirlar)) return K;
   const ilk = !K.satirlar.some(r => r.sabit), dolu = r => Object.values(r.t || {}).some(v => v != null && v !== "" && +v !== 0);
@@ -34855,27 +35507,27 @@ const kdvSonucHtml = v => (Math.abs(v) < 0.005 ? `<b class="num">${nf2.format(0)
   : `<b class="num ${v < 0 ? "neg" : ""}">${nf2.format(Math.abs(v))}</b><small class="${v < 0 ? "neg" : "muted"}">${v < 0 ? T("ödenecek") : T("devreden")}</small>`);
 /* bu ayın farkı (devir hariç): alış − satış. Artıysa alış fazla (devire eklenir), eksiyse satış fazla (devirden düşer) */
 const kdvFarkHtml = v => (Math.abs(v) < 0.005 ? `<b class="num">${nf2.format(0)}</b><small class="faint">—</small>`
-  : `<b class="num ${v < 0 ? "neg" : ""}">${nf2.format(Math.abs(v))}</b><small class="${v < 0 ? "neg" : "muted"}">${v < 0 ? T("satış fazla") : T("alış fazla")}</small>`);
+  : `<b class="num ${v < 0 ? "neg" : ""}">${nf2.format(Math.abs(v))}</b><small class="${v < 0 ? "neg" : "muted"}">${v < 0 ? T("giden fazla") : T("gelen fazla")}</small>`);
 function kdvKart(K) {
   const H = kdvHesap(K), n = K.isl.length;
   const hucre = (alan, r, i) => { const v = alan === "devir" ? K.devir?.[i] : K.satirlar[r].t?.[i];
     return `<td><input class="kdv-i num" data-kdvk="${alan}" ${r != null ? `data-r="${r}"` : ""} data-i="${i}" value="${v == null || v === "" ? "" : fmtInput(+v)}" inputmode="decimal" autocomplete="off" aria-label="${esc(kdvKisa(i))}"></td>`; };
   const satir = (r, idx) => `<tr data-kdvr="${idx}"><th>${r.sabit ? `<span class="kdv-sb">${esc(T(r.ad))}</span>` : `<input class="kdv-ad" data-r="${idx}" value="${esc(r.ad || "")}" placeholder="${esc(T("Satıra ad verin"))}" aria-label="${esc(T("Satır adı"))}">`}</th>
     ${K.isl.map(i => hucre("t", idx, i)).join("")}<td class="kdv-xc">${r.sabit ? "" : `<button type="button" class="kdv-x" data-kdvx="${idx}" title="${esc(T("Satırı sil"))}" aria-label="${esc(T("Satırı sil"))}">${icon("x")}</button>`}</td></tr>`;
-  const grup = tur => `<tr class="kdv-bas"><td colspan="${n + 2}"><span>${tur === "alis" ? T("Alış KDV") : T("Satış KDV")}</span><button type="button" class="btn ghost sm" data-kdvek="${tur}">${icon("plus")}<span>${tur === "alis" ? T("alış satırı") : T("satış satırı")}</span></button></td></tr>`
+  const grup = tur => `<tr class="kdv-bas"><td colspan="${n + 2}"><span>${tur === "alis" ? T("Gelen fatura KDV'si") : T("Giden fatura KDV'si")}</span><button type="button" class="btn ghost sm" data-kdvek="${tur}">${icon("plus")}<span>${tur === "alis" ? T("gelen satırı") : T("giden satırı")}</span></button></td></tr>`
     + K.satirlar.map((r, i) => [r, i]).filter(([r]) => r.tur === tur).map(([r, i]) => satir(r, i)).join("")
-    + `<tr class="kdv-ara"><th>${tur === "alis" ? T("Alış KDV toplamı") : T("Satış KDV toplamı")}</th>${K.isl.map(i => `<td class="num" data-kdvt="${tur}:${i}">${nf2.format(H[i][tur])}</td>`).join("")}<td></td></tr>`;
+    + `<tr class="kdv-ara"><th>${tur === "alis" ? T("Gelen fatura KDV'si toplamı") : T("Giden fatura KDV'si toplamı")}</th>${K.isl.map(i => `<td class="num" data-kdvt="${tur}:${i}">${nf2.format(H[i][tur])}</td>`).join("")}<td></td></tr>`;
   const son = K.gecmis?.[0];
   return `<section class="panel kdv-kart kdv-pro" data-kdv data-kdvn="${n}">
     <div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("KDV takibi")} <span class="muted" style="font-weight:400">· ${esc(kdvAy(K.donem))}</span> <span class="nt-durum" data-kdvd></span></h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${n ? `<button type="button" class="btn sm" data-kdvfat title="${esc(T("Aşağıdaki fatura tablolarından bu ayın alış ve satış KDV'sini getirir; yazmadan önce eski ve yeni rakamı gösterir"))}">${icon("dl")} ${T("Faturalardan getir")}</button>` : ""}${n && K.gecmis?.length ? `<button type="button" class="btn sm" data-kdvgec>${T("Geçmiş ({n})", { n: K.gecmis.length })}</button>` : ""}<button type="button" class="btn sm" data-kdvayar title="${esc(T("Dönem ve eczaneler"))}">${icon("kalem")} ${T("Dönem ve eczaneler")}</button>${n ? `<button type="button" class="btn sm primary" data-kdvdevret title="${esc(T("Devreden KDV {s} devrine yazılır; alış ve satış tutarları sıfırlanır", { s: kdvAy(kdvSonrakiAy(K.donem)) }))}">${T("{a} devret →", { a: ayAdi(+kdvSonrakiAy(K.donem).slice(5, 7) - 1) })}</button>` : ""}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${n ? `<button type="button" class="btn sm" data-kdvfat title="${esc(T("Aşağıdaki fatura tablolarından bu ayın gelen ve giden fatura KDV'sini getirir; yazmadan önce eski ve yeni rakamı gösterir"))}">${icon("dl")} ${T("Faturalardan getir")}</button>` : ""}${n && K.gecmis?.length ? `<button type="button" class="btn sm" data-kdvgec>${T("Geçmiş ({n})", { n: K.gecmis.length })}</button>` : ""}<button type="button" class="btn sm" data-kdvayar title="${esc(T("Dönem ve eczaneler"))}">${icon("kalem")} ${T("Dönem ve eczaneler")}</button>${n ? `<button type="button" class="btn sm primary" data-kdvdevret title="${esc(T("Devreden KDV {s} devrine yazılır; alış ve satış tutarları sıfırlanır", { s: kdvAy(kdvSonrakiAy(K.donem)) }))}">${T("{a} devret →", { a: ayAdi(+kdvSonrakiAy(K.donem).slice(5, 7) - 1) })}</button>` : ""}</div></div>
     ${n ? `<div class="tw kdv-tw"><table class="t compact kdv-t" data-nosort style="min-width:${284 + n * 128}px">
       <colgroup><col class="kdv-c0">${K.isl.map(() => "<col class=\"kdv-ci\">").join("")}<col class="kdv-cx"></colgroup>
       <thead><tr><th>${T("Kalem")}</th>${K.isl.map(i => `<th class="r">${esc(isletmeAd(i) || kdvKisa(i))}</th>`).join("")}<th></th></tr></thead>
       <tbody><tr class="kdv-dv"><th title="${esc(T("Önceki aydan devreden KDV"))}">${T("Önceki aydan devir")}</th>${K.isl.map(i => hucre("devir", null, i)).join("")}<td></td></tr>
         ${grup("alis")}${grup("satis")}</tbody>
-      <tfoot><tr class="kdv-fark"><th title="${esc(T("Önceki aydan devir hesaba katılmadan, yalnız bu ayın alış ve satış KDV'si arasındaki fark"))}">${T("Bu ayın farkı")} <span class="faint" style="font-weight:400">· ${T("alış − satış")}</span></th>${K.isl.map(i => `<td data-kdvf="${i}">${kdvFarkHtml(H[i].alis - H[i].satis)}</td>`).join("")}<td></td></tr>
-        <tr class="sk-ftt"><th title="${esc(T("Devir + alış − satış"))}">${T("Sonuç")} <span class="faint" style="font-weight:400">· ${T("devir eklenmiş")}</span></th>${K.isl.map(i => `<td data-kdvs="${i}">${kdvSonucHtml(H[i].sonuc)}</td>`).join("")}<td></td></tr></tfoot>
+      <tfoot><tr class="kdv-fark"><th title="${esc(T("Önceki aydan devir hesaba katılmadan, yalnız bu ayın gelen ve giden fatura KDV'si arasındaki fark"))}">${T("Bu ayın farkı")} <span class="faint" style="font-weight:400">· ${T("gelen − giden")}</span></th>${K.isl.map(i => `<td data-kdvf="${i}">${kdvFarkHtml(H[i].alis - H[i].satis)}</td>`).join("")}<td></td></tr>
+        <tr class="sk-ftt"><th title="${esc(T("Devir + gelen − giden"))}">${T("Sonuç")} <span class="faint" style="font-weight:400">· ${T("devir eklenmiş")}</span></th>${K.isl.map(i => `<td data-kdvs="${i}">${kdvSonucHtml(H[i].sonuc)}</td>`).join("")}<td></td></tr></tfoot>
     </table></div>
     <div class="hint" style="padding:8px 16px 12px">${T("Ödenecek KDV ve beyanname damga vergisi izleyen ayın 28'inde nakit akışa yazılır. Hücrelere tutarı yazın ya da 'Faturalardan getir' ile aşağıdaki tablolardan alın; ay bitince 'devret' ile kapatın.")}</div>
     <div class="kdv-gecmis" hidden>${son ? `<div class="tw"><table class="t compact kdv-t kdv-gt" data-nosort style="min-width:${350 + n * 128}px"><colgroup><col class="kdv-c0">${K.isl.map(() => "<col class=\"kdv-ci\">").join("")}<col class="kdv-cg"></colgroup><thead><tr><th>${T("Dönem")}</th>${K.isl.map(i => `<th class="r">${esc(isletmeAd(i) || kdvKisa(i))}</th>`).join("")}<th></th></tr></thead><tbody>
@@ -35056,7 +35708,10 @@ const kdvNakitPlanla = () => { clearTimeout(KDV_PLAN); KDV_PLAN = setTimeout(() 
    Elle girilen diğer satırlara dokunulmaz (istenirse silinir); devir değişmez. Yazmadan önce eski ve yeni tutar gösterilir, onay istenir. */
 async function kdvFaturadan() {
   const K = KDV.K; let O; try { O = await skKdvOzet(K.donem); } catch (er) { return toast(errMsg(er), true); }
-  const H = kdvHesap(K), L = K.isl.map(i => ({ i, o: O[i] || null })).filter(x => x.o && (x.o.alN || x.o.gidN || x.o.pos));
+  /* sifA: o eczanenin bu ay yüklü gelen faturası var ama hiçbiri KDV'ye girmiyor (hepsi iş dışı / hariç yapılmış) ve takipte daha önce faturalardan yazılmış
+     Mal alışı / Masraf tutarı duruyor: eski tutar kalmasın diye önizlemede gösterilir ve onayla sıfırlanır. Hiç fatura yüklenmemiş aya dokunulmaz. */
+  const eskiA = i => ["mal", "masraf", "iadeg"].reduce((t, k) => t + Math.abs(+K.satirlar.find(r => r.sabit === k)?.t?.[i] || 0), 0);
+  const H = kdvHesap(K), L = K.isl.map(i => ({ i, o: O[i] || null })).map(x => ({ ...x, sifA: !!(x.o && x.o.alTum > 0 && !x.o.alN && eskiA(x.i) > 0.005) })).filter(x => x.o && (x.o.alN || x.o.gidN || x.o.pos || x.sifA));
   if (!L.length) return toast(T("{a} için bu eczanelere ait yüklenmiş fatura ya da satış verisi yok.", { a: kdvAy(K.donem) }), true);
   kdvSabitle(K);
   /* yazma kuralı (önizleme ve kayıt aynı işlevi kullanır): rakamlar sabit satırlara yazılır (Mal alışı, Masraf; SGK, Kurum ve diğer, İade, POS).
@@ -35065,21 +35720,21 @@ async function kdvFaturadan() {
   const uygula = (KK, c) => { const sb = k => KK.satirlar.find(r => r.sabit === k), koy = (k, i, v) => { const r = sb(k); r.t = r.t || {}; if (Math.abs(v) < 0.005) delete r.t[i]; else r.t[i] = v; };
     const eskiSil = (tur, i, elleSil) => { for (const r of KK.satirlar) if (r.tur === tur && !r.sabit && r.t && (r.oto === "fat" || elleSil)) delete r.t[i]; };
     for (const x of L) {
-      if (c.a && x.o.alN) { koy("mal", x.i, x.o.k.mal); koy("masraf", x.i, x.o.k.masraf); eskiSil("alis", x.i, c.as); }
+      if (c.a && (x.o.alN || x.sifA)) { koy("mal", x.i, x.o.k.mal); koy("masraf", x.i, x.o.k.masraf); koy("iadeg", x.i, x.o.k.iadeg || 0); eskiSil("alis", x.i, c.as); }
       if (c.s && (x.o.gidN || x.o.pos)) { if (x.o.gidN) { koy("sgk", x.i, x.o.k.sgk); koy("kurum", x.i, x.o.k.kurum); koy("iade", x.i, x.o.k.iade); } if (x.o.pos) koy("pos", x.i, x.o.k.pos); eskiSil("satis", x.i, c.ss); } }
     KK.satirlar = KK.satirlar.filter(r => r.oto !== "fat" || Object.values(r.t || {}).some(v => v != null && v !== "" && +v !== 0));
     return KK; };
-  const alV = L.filter(x => x.o.alN), saV = L.filter(x => x.o.gidN || x.o.pos), dA = alV.reduce((s, x) => s + elle(K, "alis", x.i), 0), dS = saV.reduce((s, x) => s + elle(K, "satis", x.i), 0);
+  const alV = L.filter(x => x.o.alN || x.sifA), saV = L.filter(x => x.o.gidN || x.o.pos), dA = alV.reduce((s, x) => s + elle(K, "alis", x.i), 0), dS = saV.reduce((s, x) => s + elle(K, "satis", x.i), 0);
   const sonra = (x, yazA, yazS, silA, silS) => kdvHesap(uygula(JSON.parse(JSON.stringify(K)), { a: yazA, s: yazS, as: silA, ss: silS }))[x.i].sonuc;
   const d = openDrawer(T("Faturalardan getir") + " · " + kdvAy(K.donem), `
-    <div class="hint yrd">${T("Fatura tablolarındaki rakamlar takipteki aynı adlı satırlara yazılır: Mal alışı, Masraf, SGK faturaları, Kurum ve diğer satış faturaları, İade faturaları, POS satışları. Bu satırlardaki eski tutarın yerine geçer. Devir ve kendi eklediğiniz satırlar değişmez. POS raporu yüklenmemişse POS satırına dokunulmaz.")}</div>
-    <div class="tw"><table class="t compact" data-nosort><thead><tr><th>${T("Eczane")}</th><th class="r">${T("Alış KDV · şimdi")}</th><th class="r">${T("Alış KDV · faturalardan")}</th><th class="r">${T("Satış KDV · şimdi")}</th><th class="r">${T("Satış KDV · faturalardan")}</th><th class="r">${T("Sonuç · şimdi")}</th><th class="r">${T("Sonuç · yazınca")}</th></tr></thead><tbody>
-      ${L.map(x => `<tr><td>${esc(kdvKisa(x.i))}</td><td class="r num">${nf2.format(H[x.i].alis)}</td><td class="r num">${x.o.alN ? `<b>${nf2.format(x.o.alis)}</b><div class="faint">${T("{n} fatura", { n: nf0.format(x.o.alN) })}</div>` : `<span class="faint">${T("veri yok")}</span>`}</td><td class="r num">${nf2.format(H[x.i].satis)}</td><td class="r num">${x.o.gidN || x.o.pos ? `<b>${nf2.format(x.o.satis)}</b><div class="faint">${T("{n} giden fatura", { n: nf0.format(x.o.gidN) })} · ${x.o.pos ? T("POS {n} fiş", { n: nf0.format(x.o.posN) }) : T("POS raporu yok")}</div>` : `<span class="faint">${T("veri yok")}</span>`}</td><td class="r num">${kdvSonucHtml(H[x.i].sonuc)}</td><td class="r num" data-kfs="${x.i}"></td></tr>`).join("")}</tbody></table></div>
-    ${L.some(x => x.o.bos) ? `<div class="note warn"><span>${T("Sınıflanmamış fatura var ({n}); bunlar alış KDV'sine katılmadı. Önce aşağıdaki satıcı listesinden sınıflayın.", { n: nf0.format(L.reduce((s, x) => s + x.o.bos, 0)) })}</span></div>` : ""}
-    ${saV.some(x => !x.o.pos) ? `<div class="note warn"><span>${T("POS raporu yüklenmemiş eczane var; satış KDV'si eksik olur.")}</span></div>` : ""}
-    <div class="f" style="margin-top:12px"><label class="switch"><input type="checkbox" id="kfA" ${alV.length ? "checked" : "disabled"}> ${T("Alış KDV'sini yaz")}</label>
+    <div class="hint yrd">${T("Fatura tablolarındaki rakamlar takipteki aynı adlı satırlara yazılır. Gelen: Mal alışı, Masraf, İade (gelen). Giden: SGK faturaları, Kurum ve diğer satış faturaları, İade (giden), POS satışları. Bu satırlardaki eski tutarın yerine geçer. Devir ve kendi eklediğiniz satırlar değişmez. POS raporu yüklenmemişse POS satırına dokunulmaz.")}</div>
+    <div class="tw"><table class="t compact" data-nosort><thead><tr><th>${T("Eczane")}</th><th class="r">${T("Gelen fatura KDV'si · şimdi")}</th><th class="r">${T("Gelen fatura KDV'si · faturalardan")}</th><th class="r">${T("Giden fatura KDV'si · şimdi")}</th><th class="r">${T("Giden fatura KDV'si · faturalardan")}</th><th class="r">${T("Sonuç · şimdi")}</th><th class="r">${T("Sonuç · yazınca")}</th></tr></thead><tbody>
+      ${L.map(x => `<tr><td>${esc(kdvKisa(x.i))}</td><td class="r num">${nf2.format(H[x.i].alis)}</td><td class="r num">${x.o.alN ? `<b>${nf2.format(x.o.alis)}</b><div class="faint">${T("{n} fatura", { n: nf0.format(x.o.alN) })}</div>` : x.sifA ? `<b>${nf2.format(0)}</b><div class="faint">${T("{n} faturanın hiçbiri KDV'ye girmiyor", { n: nf0.format(x.o.alTum) })}</div>` : `<span class="faint">${T("veri yok")}</span>`}</td><td class="r num">${nf2.format(H[x.i].satis)}</td><td class="r num">${x.o.gidN || x.o.pos ? `<b>${nf2.format(x.o.satis)}</b><div class="faint">${T("{n} giden fatura", { n: nf0.format(x.o.gidN) })} · ${x.o.pos ? T("POS {n} fiş", { n: nf0.format(x.o.posN) }) : T("POS raporu yok")}</div>` : `<span class="faint">${T("veri yok")}</span>`}</td><td class="r num">${kdvSonucHtml(H[x.i].sonuc)}</td><td class="r num" data-kfs="${x.i}"></td></tr>`).join("")}</tbody></table></div>
+    ${L.some(x => x.o.bos) ? `<div class="note warn"><span>${T("Sınıflanmamış fatura var ({n}); bunlar gelen fatura KDV'sine katılmadı. Önce aşağıdaki satıcı listesinden sınıflayın.", { n: nf0.format(L.reduce((s, x) => s + x.o.bos, 0)) })}</span></div>` : ""}
+    ${saV.some(x => !x.o.pos) ? `<div class="note warn"><span>${T("POS raporu yüklenmemiş eczane var; giden fatura KDV'si eksik olur.")}</span></div>` : ""}
+    <div class="f" style="margin-top:12px"><label class="switch"><input type="checkbox" id="kfA" ${alV.length ? "checked" : "disabled"}> ${T("Gelen fatura KDV'sini yaz")}</label>
       ${dA > 0.005 ? `<label class="switch" style="margin-left:22px"><input type="checkbox" id="kfAS"> ${T("Kendi eklediğim alış satırlarındaki tutarları da sil ({t}); aynı faturalar oradaysa iki kez sayılır", { t: nf2.format(dA) })}</label>` : ""}</div>
-    <div class="f"><label class="switch"><input type="checkbox" id="kfS" ${saV.length ? "checked" : "disabled"}> ${T("Satış KDV'sini yaz")}</label>
+    <div class="f"><label class="switch"><input type="checkbox" id="kfS" ${saV.length ? "checked" : "disabled"}> ${T("Giden fatura KDV'sini yaz")}</label>
       ${dS > 0.005 ? `<label class="switch" style="margin-left:22px"><input type="checkbox" id="kfSS"> ${T("Kendi eklediğim satış satırlarındaki tutarları da sil ({t}); aynı satışlar oradaysa iki kez sayılır", { t: nf2.format(dS) })}</label>` : ""}</div>
     <div class="hint yrd">${T("Kaydedince nakit akıştaki bu ayın KDV ödeme tutarı yeni sonuca göre güncellenir. Eksik fatura varsa rakam da eksik olur; kâğıt faturaları 'Elle fatura ekle' ile girin ya da takipte ayrı satıra yazın.")}</div>`,
     `<button class="btn" id="kfV">${T("Vazgeç")}</button><button class="btn primary" id="kfK">${T("Yaz")}</button>`);
@@ -36693,11 +37348,17 @@ const gdId = () => Date.now() * 100 + Math.floor(Math.random() * 100);
 // kalem bazında stok, ortalama maliyet ve her kullanımın maliyeti (h.mal)
 function gdHesap(a = GD.a) {
   const K = new Map(a.kalem.map(k => { const A = a.h.filter(h => h.kalem === k.id && gdGir(h)), qa = A.reduce((t, h) => t + (+h.miktar || 0), 0);
-    return [k.id, { k, alinan: 0, alTut: 0, kullanilan: 0, kulTut: 0, q: 0, v: 0, H: [], genel: qa ? A.reduce((t, h) => t + (+h.tutar || 0), 0) / qa : 0 }]; }));
+    return [k.id, { k, alinan: 0, alTut: 0, kullanilan: 0, kulTut: 0, q: 0, v: 0, H: [], E: [], genel: qa ? A.reduce((t, h) => t + (+h.tutar || 0), 0) / qa : 0 }]; }));
   for (const h of a.h.slice().sort((p, q) => p.tarih.localeCompare(q.tarih) || (gdGir(p) ? -1 : 1) - (gdGir(q) ? -1 : 1) || p.id - q.id)) {
     const s = K.get(h.kalem); if (!s) continue; const m = +h.miktar || 0;
-    if (gdGir(h)) { s.alinan += m; s.alTut += +h.tutar || 0; s.q += m; s.v += +h.tutar || 0; s.H.push({ ...h, mal: +h.tutar || 0 }); }
-    else { const ort = s.q > 1e-9 ? s.v / s.q : s.alinan ? s.alTut / s.alinan : s.genel, mal = m * ort; s.kullanilan += m; s.kulTut += mal; s.q -= m; s.v -= mal; if (s.q < 1e-9) s.v = s.q * ort; s.H.push({ ...h, mal }); }   // stok yetmezse (alış sonra girildiyse) eldeki ya da genel ortalama
+    if (gdGir(h)) { const tut = +h.tutar || 0, p = m > 1e-9 ? tut / m : 0;
+      /* Stok eksideyken gelen alış önce açığı kapatır: açıktaki kullanım geçici ortalamayla giderleştirilmişti, gerçek alış fiyatıyla arasındaki fark
+         o kullanımın maliyetine eklenir. Böylece miktar sıfırlanınca stok değeri de sıfırlanır, toplam gider toplam alışa eşit olur. */
+      if (s.q < -1e-9 && m > 1e-9) { let k = Math.min(m, -s.q); const kapanan = k; while (k > 1e-9 && s.E.length) { const e = s.E[0], a = Math.min(k, e.q), fark = a * (p - e.ort); e.r.mal += fark; s.kulTut += fark; e.q -= a; k -= a; if (e.q < 1e-9) s.E.shift(); }
+        s.alinan += m; s.alTut += tut; s.q += m; s.v = s.q > 1e-9 ? s.q * p : s.q < -1e-9 && s.E.length ? s.q * s.E[0].ort : 0; s.H.push({ ...h, mal: tut }); void kapanan; }
+      else { s.alinan += m; s.alTut += tut; s.q += m; s.v += tut; s.H.push({ ...h, mal: tut }); } }
+    else { const ort = s.q > 1e-9 ? s.v / s.q : s.alinan ? s.alTut / s.alinan : s.genel, mal = m * ort, once = s.q; s.kullanilan += m; s.kulTut += mal; s.q -= m; s.v -= mal; if (s.q < 1e-9) s.v = s.q * ort; const r = { ...h, mal }; s.H.push(r);
+      if (s.q < -1e-9) s.E.push({ r, q: Math.min(m, m - Math.max(0, once)), ort }); }   // stok yetmezse (alış sonra girildiyse) eldeki ya da genel ortalama; açık kısım E'de bekler
   }
   for (const s of K.values()) { s.ort = s.q > 1e-9 ? s.v / s.q : s.genel; s.H.reverse(); }
   return K;
@@ -38397,14 +39058,14 @@ async function skSatYukle(fs, isl, ciz, islAd) {
     const GL = OK.filter(F => { if (!F.ettn || !F.tarih) return false; if (FA.alici[F.alVkn] != null && FA.alici[F.satVkn] == null) { gelen++; return false; } return true; });
     if (!GL.length && !pos) throw new Error(gelen ? T("Seçilen {n} fatura size kesilmiş (gelen) fatura; bunları 'Alış faturası yükle' düğmesinden yükleyin.", { n: nf0.format(gelen) }) : T("Seçilen dosyalarda giden e-fatura ya da POS satış raporu bulunamadı."));
     FA.aylar.sort(); const gr = GL.length ? await skSatEkle(GL, isl) : (await skFatAyarYaz(), null); if (!gr && posAy.length) SK.ft = { ...(SK.ft || { q: "", sinif: "", sat: "" }), ay: posAy.sort().pop() };
-    toast([gr ? T("{y} giden fatura satış KDV'sine eklendi.", { y: nf0.format(gr.yeni) }) + (gr.vardi ? " " + T("{n} fatura daha önce yüklenmişti; yeniden sayılmadı.", { n: nf0.format(gr.vardi) }) : "") : "", pos ? T("POS raporu: {n} fiş, {e} için kaydedildi.", { n: nf0.format(pos), e: islAd(isl) }) : "", gelen ? T("{n} gelen fatura alınmadı.", { n: nf0.format(gelen) }) : "", hata ? T("{n} dosya okunamadı.", { n: hata }) : "", ...uyar].filter(Boolean).join(" "), uyar.some(u => /Dikkat|Warning/.test(u)));
+    toast([gr ? T("{y} giden fatura KDV'ye eklendi.", { y: nf0.format(gr.yeni) }) + (gr.vardi ? " " + T("{n} fatura daha önce yüklenmişti; yeniden sayılmadı.", { n: nf0.format(gr.vardi) }) : "") : "", pos ? T("POS raporu: {n} fiş, {e} için kaydedildi.", { n: nf0.format(pos), e: islAd(isl) }) : "", gelen ? T("{n} gelen fatura alınmadı.", { n: nf0.format(gelen) }) : "", hata ? T("{n} dosya okunamadı.", { n: hata }) : "", ...uyar].filter(Boolean).join(" "), uyar.some(u => /Dikkat|Warning/.test(u)));
   } catch (er) { toast(errMsg(er), true); } ciz();
 }
 const skFatAyarYaz = async () => { await ayarYerindeYaz("stok_fat_ayar", SK.FA, skFatAyarDuz); SK.FA.aylar.sort(); };
 /* KDV matrahı: faturanın kendi yazdığı, oran başına KDV matrahlarının toplamı (KDV bu tutardan hesaplanır). Faturadaki "vergiler hariç tutar" alanı
    SGK ve kurum faturalarında kesintiler nedeniyle KDV matrahından büyük olabildiği için kullanılmaz; oran başına matrah yoksa (elle girilen fatura) girilen matrah alınır. */
 const skMat = (kdvL, yedek) => { const m = (kdvL || []).reduce((t, k) => t + (+k[1] || 0), 0); return m > 0.005 ? Math.round(m * 100) / 100 : +yedek || 0; };
-const skFatSinif = (FA, ettn, f) => (f[5] === "I" ? "iade" : FA.tek[ettn] || (f[12] && FA.abone[f[2] + "|" + f[12]]) || FA.sinif[f[2]] || (f[10] > 0 ? "mal" : ""));
+const skFatSinif = (FA, ettn, f) => (f[5] === "I" ? (FA.tek[ettn] === "disi" ? "disi" : "iade") : FA.tek[ettn] || (f[12] && FA.abone[f[2] + "|" + f[12]]) || FA.sinif[f[2]] || (f[10] > 0 ? "mal" : ""));
 /* okunan faturaları aylık özetlere ekler; aynı ETTN yeniden yüklenirse üzerine yazılır (iki kez sayılmaz). Tanınmayan alıcı, yükleme sırasında seçili eczaneye bağlanır (Faturalar · KDV sekmesinden değiştirilir). */
 async function skFatEkle(FL, isl) {
   const FA = await skFatAyar(), ay = new Map(); let ef = null, efOkundu = false; const yeniAl = [];
@@ -38430,7 +39091,7 @@ const skDisiTd = v => `<td class="r num">${Math.abs(v) >= 0.005 ? nf2.format(v) 
 function skFatCiz(Ic, A, ciz, islAd) {
   const FA = SK.FA, bekle = pr => { Ic.innerHTML = `<div class="loading" style="padding:18px">${T("Yükleniyor…")}</div>`; pr.then(() => { if (Ic.isConnected) ciz(); }).catch(er => { Ic.innerHTML = `<div class="empty">${esc(errMsg(er))}</div>`; }); };
   if (!FA) return bekle(skFatAyar());
-  if (!FA.aylar.length) { Ic.innerHTML = `<div class="empty">${T("Henüz fatura yüklenmedi. E-fatura portalından indirdiğiniz XML ya da ZIP dosyalarını yükleyin.")}<div style="margin-top:12px"><label class="btn sm primary">${icon("plus")} ${T("Alış faturası yükle (XML / ZIP)")}<input type="file" data-ftaly accept=".xml,.zip,text/xml,application/xml,application/zip" multiple hidden></label> <button class="btn sm" id="ftEk">${icon("plus")} ${T("Elle fatura ekle")}</button> <label class="btn sm">${icon("plus")} ${T("Satış: giden fatura / POS raporu yükle")}<input type="file" id="ftSatD" accept=".xml,.zip,.xlsx" multiple hidden></label></div></div>`; $("#ftEk", Ic).onclick = () => skFatElle(null, todayISO().slice(0, 7), ciz); $("[data-ftaly]", Ic).onchange = async e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) { await skAlisYukle(fs, SK.isl, islAd); ciz(); } }; $("#ftSatD", Ic).onchange = e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) skSatYukle(fs, SK.isl, ciz, islAd); }; return; }
+  if (!FA.aylar.length) { Ic.innerHTML = `<div class="empty">${T("Henüz fatura yüklenmedi. E-fatura portalından indirdiğiniz XML ya da ZIP dosyalarını yükleyin.")}<div style="margin-top:12px"><label class="btn sm primary">${icon("plus")} ${T("Gelen fatura yükle (XML / ZIP)")}<input type="file" data-ftaly accept=".xml,.zip,text/xml,application/xml,application/zip" multiple hidden></label> <button class="btn sm" id="ftEk">${icon("plus")} ${T("Elle fatura ekle")}</button> <label class="btn sm">${icon("plus")} ${T("Satış: giden fatura / POS raporu yükle")}<input type="file" id="ftSatD" accept=".xml,.zip,.xlsx" multiple hidden></label></div></div>`; $("#ftEk", Ic).onclick = () => skFatElle(null, todayISO().slice(0, 7), ciz); $("[data-ftaly]", Ic).onchange = async e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) { await skAlisYukle(fs, SK.isl, islAd); ciz(); } }; $("#ftSatD", Ic).onchange = e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) skSatYukle(fs, SK.isl, ciz, islAd); }; return; }
   const F = SK.ft = SK.ft || { ay: "", q: "", sinif: "", sat: "" }; if (!FA.aylar.includes(F.ay)) F.ay = FA.aylar[FA.aylar.length - 1];
   const M = SK.FM?.[F.ay]; if (!M) return bekle(skFatAy(F.ay));
   const SMa = SK.SM?.[F.ay]; if (!SMa) return bekle(skSatAy(F.ay));
@@ -38438,7 +39099,7 @@ function skFatCiz(Ic, A, ciz, islAd) {
   const hepsi = Object.entries(M.F).map(([ettn, f]) => ({ ettn, f, isl: /^isl:/.test(f[4]) ? +f[4].slice(4) : +FA.alici[f[4]] || 0, s: skFatSinif(FA, ettn, f), kdv: r2((f[7] || []).reduce((t, k) => t + (+k[2] || 0), 0)) }));
   const ben = hepsi.filter(x => x.isl === SK.isl), oranlar = [...new Set(ben.flatMap(x => (x.f[7] || []).filter(k => +k[2]).map(k => +k[0])))].sort((a, b) => a - b);
   const topla = L => L.reduce((t, x) => { t.n++; t.matrah += skMat(x.f[7], x.f[6]); t.kdv += x.kdv; { const dg = +x.f[8] || 0, ek = skDigEk(x.f, x.kdv); t.diger += ek; t.digIc += dg - ek; } t.od += +x.f[9] || 0; for (const k of x.f[7] || []) { t.k[+k[0]] = (t.k[+k[0]] || 0) + (+k[2] || 0); t.m[+k[0]] = (t.m[+k[0]] || 0) + (+k[1] || 0); } return t; }, { n: 0, matrah: 0, kdv: 0, diger: 0, digIc: 0, od: 0, k: {}, m: {} });
-  const G = s => ben.filter(x => x.s === s), tMal = topla(G("mal")), tMas = topla(G("masraf")), tTop = topla(ben.filter(x => x.s === "mal" || x.s === "masraf")), tDis = topla(G("disi")), tBos = topla(G("")), tIade = topla(G("iade"));
+  const G = s => ben.filter(x => x.s === s), tMal = topla(G("mal")), tMas = topla(G("masraf")), tTop = topla(ben.filter(x => x.s === "mal" || x.s === "masraf" || x.s === "iade")), tDis = topla(G("disi")), tBos = topla(G("")), tIade = topla(G("iade"));
   const digerVar = ben.some(x => +x.f[8]);
   /* satış tarafı */
   const GS = Object.entries(SMa.G).filter(([, g]) => +FA.alici[g[8]] === SK.isl).map(([ettn, g]) => ({ ettn, g, kdv: r2((g[5] || []).reduce((s, k) => s + (+k[2] || 0), 0)), tur: /IADE/.test(g[3]) ? "iade" : g[3] === "SGK" ? "sgk" : "diger" })).map(x => ({ ...x, tutmaz: Math.abs(skMat(x.g[5], x.g[4]) + x.kdv + (+x.g[6] || 0) - (+x.g[7] || 0)) > 1 })), PS = SMa.P[SK.isl] || null;
@@ -38448,12 +39109,12 @@ function skFatCiz(Ic, A, ciz, islAd) {
   const sH = [sS, sD, sI, sP].reduce((s, x) => { s.n += x.n; s.matrah += x.matrah; s.kdv += x.kdv; s.od += x.od; for (const [o, v] of Object.entries(x.k)) s.k[o] = (s.k[o] || 0) + v; return s; }, { n: 0, matrah: 0, kdv: 0, od: 0, k: {} }), satVar = GS.length > 0 || !!PS, fark = r2(sH.kdv - tTop.kdv);
   const sDisiVar = [sS, sD, sI, sP].some(s => Math.abs(s.od - s.matrah - s.kdv) >= 0.005);
   const sSat = (ad, s, cls = "", acik = "") => `<tr class="${cls}"><td title="${esc(acik)}">${ad}</td><td class="r num">${nf0.format(s.n)}</td><td class="r num">${nf2.format(s.matrah)}</td>${sOran.map(o => `<td class="r num">${s.k[o] ? nf2.format(s.k[o]) : `<span class="z">—</span>`}</td>`).join("")}<td class="r num"><b>${nf2.format(s.kdv)}</b></td>${sDisiVar ? skDisiTd(s.od - s.matrah - s.kdv) : ""}<td class="r num">${nf2.format(s.od)}</td></tr>`;
-  const satHtml = `<section class="panel" style="margin-top:14px"><div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("Satış KDV'si")} <span class="muted" style="font-weight:400">· ${esc(islAd(SK.isl))} · ${ayAdi(+F.ay.slice(5, 7) - 1)} ${F.ay.slice(0, 4)}</span></h2>
+  const satHtml = `<section class="panel" style="margin-top:14px"><div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("Giden fatura KDV'si")} <span class="muted" style="font-weight:400">· ${esc(islAd(SK.isl))} · ${ayAdi(+F.ay.slice(5, 7) - 1)} ${F.ay.slice(0, 4)}</span></h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn sm" title="${esc(T("E-fatura portalından indirilen 'Giden Faturalar' ZIP / XML dosyaları ve POS satış raporu (Excel). POS raporu bu eczaneye yazılır."))}">${icon("plus")} ${T("Giden fatura / POS raporu yükle")}<input type="file" id="ftSatD" accept=".xml,.zip,.xlsx" multiple hidden></label>${satVar ? `<button class="btn sm ghost" id="ftSatSil">${T("Bu ayın satış verisini sil")}</button>` : ""}</div></div>
     ${satVar ? `<div class="tw"><table class="t compact" data-nosort><thead><tr><th>${T("Kaynak")}</th><th class="r">${T("Belge")}</th><th class="r" title="${esc(T("Belgelerin kendi yazdığı KDV matrahlarının toplamı. SGK ve kurum faturalarında kesintilerden sonraki, KDV'nin hesaplandığı tutardır."))}">${T("KDV matrahı")}</th>${sOran.map(o => `<th class="r">KDV %${nf0.format(o)}</th>`).join("")}<th class="r">${T("KDV toplamı")}</th>${sDisiVar ? skDisiTh() : ""}<th class="r">${T("Belge toplamı")}</th></tr></thead><tbody>
-      ${sSat(T("SGK faturaları"), sS)}${sSat(T("Kurum ve diğer satış faturaları"), sD)}${sSat(T("İade faturaları"), sI, "", T("Depoya kestiğiniz iade faturaları satış tarafında tutulur"))}${sSat(T("POS satışları (e-arşiv faturalar)"), sP, PS ? "" : "muted", PS ? `${PS.dosya || ""} · ${fdate(PS.ilk)} – ${fdate(PS.son)}${PS.muaf ? " · " + T("KDV'siz (muaf) tutar") + " " + nf2.format(PS.muaf) : ""}` : T("Bu ay için POS raporu yüklenmedi"))}${sSat(`<b>${T("Satış KDV'si toplamı")}</b>`, sH, "sk-ftt")}</tbody></table></div>
-    <div class="hint" style="padding:8px 16px 4px">${PS ? T("POS raporu: {n} fiş, {a} – {b}.", { n: nf0.format(PS.n), a: fdate(PS.ilk), b: fdate(PS.son) }) : `<b>${T("Bu ay için POS raporu yüklenmedi; satış KDV'si eksik.")}</b>`} ${T("Giden e-fatura: {n}.", { n: nf0.format(GS.length) })}${GS.some(x => x.tutmaz) ? ` <b>${T("{n} giden faturada KDV matrahı + KDV, fatura toplamını tutmuyor; aşağıdaki listede ≠ işaretli.", { n: nf0.format(GS.filter(x => x.tutmaz).length) })}</b>` : ""}</div>
-    <div class="sk-ftf"><span>${T("Satış KDV'si")} <b class="num">${nf2.format(sH.kdv)}</b></span><span>− ${T("İndirilecek KDV (mal + masraf)")} <b class="num">${nf2.format(tTop.kdv)}</b></span><span>= <b class="num ${fark > 0 ? "neg" : "pos"}">${nf2.format(Math.abs(fark))}</b> ${fark > 0 ? T("satış KDV'si fazla (ödenecek yönünde)") : T("alış KDV'si fazla (devreden yönünde)")}</span></div>
+      ${sSat(T("SGK faturaları"), sS)}${sSat(T("Kurum ve diğer satış faturaları"), sD)}${sSat(T("İade (giden)"), sI, "", T("Depoya kestiğiniz iade faturaları giden tarafında tutulur"))}${sSat(T("POS satışları (e-arşiv faturalar)"), sP, PS ? "" : "muted", PS ? `${PS.dosya || ""} · ${fdate(PS.ilk)} – ${fdate(PS.son)}${PS.muaf ? " · " + T("KDV'siz (muaf) tutar") + " " + nf2.format(PS.muaf) : ""}` : T("Bu ay için POS raporu yüklenmedi"))}${sSat(`<b>${T("Giden fatura KDV'si toplamı")}</b>`, sH, "sk-ftt")}</tbody></table></div>
+    <div class="hint" style="padding:8px 16px 4px">${PS ? T("POS raporu: {n} fiş, {a} – {b}.", { n: nf0.format(PS.n), a: fdate(PS.ilk), b: fdate(PS.son) }) : `<b>${T("Bu ay için POS raporu yüklenmedi; giden fatura KDV'si eksik.")}</b>`} ${T("Giden e-fatura: {n}.", { n: nf0.format(GS.length) })}${GS.some(x => x.tutmaz) ? ` <b>${T("{n} giden faturada KDV matrahı + KDV, fatura toplamını tutmuyor; aşağıdaki listede ≠ işaretli.", { n: nf0.format(GS.filter(x => x.tutmaz).length) })}</b>` : ""}</div>
+    <div class="sk-ftf"><span>${T("Giden fatura KDV'si")} <b class="num">${nf2.format(sH.kdv)}</b></span><span>− ${T("İndirilecek KDV (mal + masraf + iade)")} <b class="num">${nf2.format(tTop.kdv)}</b></span><span>= <b class="num ${fark > 0 ? "neg" : "pos"}">${nf2.format(Math.abs(fark))}</b> ${fark > 0 ? T("giden fatura KDV'si fazla (ödenecek yönünde)") : T("gelen fatura KDV'si fazla (devreden yönünde)")}</span></div>
     <div class="hint" style="padding:0 16px 12px">${T("Önceki aydan devreden KDV bu hesapta yoktur; yalnız yüklenen belgeler sayılır. Bilgi içindir: yukarıdaki KDV takibini ve muhasebe rakamını kontrol etmek için kullanın.")}</div>
     ${GS.length ? `<details class="sk-fay" id="ftGid" ${SK.ftGidAcik ? "open" : ""}><summary>${T("Giden faturalar")} · ${nf0.format(GS.length)}</summary><div class="tw"><table class="t compact"><thead><tr><th>${T("Tarih")}</th><th>${T("Fatura no")}</th><th>${T("Alıcı")}</th><th>${T("Tür")}</th><th class="r">${T("Matrah")}</th><th class="r">${T("KDV")}</th><th class="r">${T("Fatura toplamı")}</th></tr></thead><tbody>${GS.slice().sort((a, b) => (a.g[0] < b.g[0] ? 1 : -1)).map(x => `<tr><td data-v="${x.g[0]}">${fdate(x.g[0])}</td><td><span class="faint">${esc(x.g[1])}</span></td><td>${esc(x.g[2])}</td><td>${x.tur === "sgk" ? "SGK" : x.tur === "iade" ? T("İade") : T("Satış")}</td><td class="r num">${nf2.format(skMat(x.g[5], x.g[4]))}</td><td class="r num">${nf2.format(x.kdv)}</td><td class="r num">${nf2.format(+x.g[7] || 0)}${x.tutmaz ? ` <span class="badge warn" title="${esc(T("KDV matrahı + KDV, fatura toplamını tutmuyor: faturada KDV dökümüne yazılmamış bir kalem olabilir"))}">≠</span>` : ""}</td></tr>`).join("")}</tbody></table></div></details>` : ""}` : `<div class="empty">${T("Bu ay için satış verisi yüklenmedi. E-fatura portalından 'Giden Faturalar' ZIP'ini ve POS satış raporunu (Excel) yükleyin.")}</div>`}</section>`;
   const disiVar = [tMal, tMas, tDis, tBos].some(t => t && Math.abs(t.od - t.matrah - t.kdv - (t.diger || 0)) >= 0.005);
@@ -38470,23 +39131,23 @@ function skFatCiz(Ic, A, ciz, islAd) {
   const L = ben.filter(x => uS(x) && uSat(x) && uQ(x)).sort((a, b) => (a.f[0] < b.f[0] ? 1 : a.f[0] > b.f[0] ? -1 : b.f[6] - a.f[6]));
   const filtreli = !!(F.sinif || F.sat || q), alL = [...new Set([...hepsi.map(x => x.f[4]), ...Object.values(SMa.G).map(g => g[8])])].filter(v => v && !/^isl:/.test(v)), bosN = ben.filter(x => x.f[14] === 2).length;
   const sec = (attr, deger, bos) => `<select class="i" ${attr} style="width:auto;height:28px;padding-top:0;padding-bottom:0"><option value="">${bos}</option>${SK_FSINIF.map(([k, ad]) => `<option value="${k}" ${deger === k ? "selected" : ""}>${T(ad)}</option>`).join("")}</select>`;
-  const rozet = s => (s === "" ? `<span class="badge warn">${T("Sınıflanmamış")}</span>` : s === "iade" ? `<span class="badge">${T("İade")}</span>` : esc(T(sAd[s])));
+  const rozet = s => (s === "" ? `<span class="badge warn">${T("Sınıflanmamış")}</span>` : s === "iade" ? `<span class="badge">${T("İade (gelen)")}</span>` : esc(T(sAd[s])));
   const altHtml = ben.length ? `<details class="sk-fay sk-fay2" id="ftSatc" ${(SK.ftSatcAcik ?? tBos.n > 0) ? "open" : ""}><summary>${T("Satıcılar")} · ${nf0.format(SL.length)}${tBos.n ? ` <span class="badge warn">${T("{n} fatura sınıflanmamış", { n: nf0.format(tBos.n) })}</span>` : ""}</summary>
       <div class="hint" style="padding:8px 16px 0">${T("Sınıfı bir kez seçin: o satıcının sonraki faturalarına da uygulanır. 'Otomatik': barkodlu ürün satırı olan fatura mal alışı sayılır, olmayan sınıflanmamış kalır. Elektrik, doğalgaz, telefon gibi faturalarda abone numarası okunabiliyorsa satıcının altında her abone ayrı satırda görünür: iş yeri abonesini masraf, ev abonesini iş dışı seçin; sonraki aylarda da öyle sayılır. Tek bir faturayı farklı sınıflamak için alttaki fatura listesini kullanın.")}</div>
       <div class="tw sk-kt"><table class="t compact" data-nosort><thead><tr><th>${T("Satıcı")}</th><th class="r">${T("Fatura")}</th><th class="r">${T("Matrah")}</th><th class="r">${T("KDV")}</th><th class="r">${T("Fatura toplamı")}</th><th>${T("Şimdiki sınıf")}</th><th>${T("Satıcının / abonenin sınıfı")}</th></tr></thead><tbody>
       ${SL.map(s => `<tr><td><button type="button" class="linklike" data-ftsg="${esc(s.vkn)}" title="${esc(T("Bu satıcının faturalarını göster"))}">${esc(s.ad || s.vkn)}</button></td><td class="r num">${nf0.format(s.n)}</td><td class="r num">${nf2.format(s.matrah)}</td><td class="r num">${nf2.format(s.kdv)}</td><td class="r num">${nf2.format(s.od)}</td><td>${[...s.S].map(rozet).join(" · ")}</td><td>${sec(`data-ftsat="${esc(s.vkn)}"`, FA.sinif[s.vkn] || "", T("Otomatik"))}</td></tr>` + [...s.AB.values()].sort((a, b) => a.no.localeCompare(b.no)).map(a => `<tr class="sk-fta"><td style="padding-left:26px">↳ ${T("Abone")} <b>${esc(a.no)}</b>${a.ad ? ` <span class="faint">· ${esc(a.ad)}</span>` : ""}</td><td class="r num">${nf0.format(a.n)}</td><td class="r num">${nf2.format(a.matrah)}</td><td class="r num">${nf2.format(a.kdv)}</td><td class="r num">${nf2.format(a.od)}</td><td>${[...a.S].map(rozet).join(" · ")}</td><td>${sec(`data-ftab="${esc(s.vkn + "|" + a.no)}"`, FA.abone[s.vkn + "|" + a.no] || "", T("Satıcıya göre"))}</td></tr>`).join("")).join("")}</tbody></table></div></details>
     <details class="sk-fay sk-fay2" id="ftFatc" ${(filtreli || SK.ftFatcAcik) ? "open" : ""}><summary>${T("Gelen faturalar")} · ${nf0.format(L.length)}</summary>
-      <div class="cs-f sk-zf"><select class="i" id="ftS" style="width:auto" aria-label="${esc(T("Sınıf"))}"><option value="">${T("Tüm sınıflar")}</option>${[...SK_FSINIF, ["bos", "Sınıflanmamış"], ["iade", "İade"]].filter(([k]) => sinN.get(k) || F.sinif === k).map(([k, ad]) => `<option value="${k}" ${F.sinif === k ? "selected" : ""}>${T(ad)} (${nf0.format(sinN.get(k) || 0)})</option>`).join("")}</select>
+      <div class="cs-f sk-zf"><select class="i" id="ftS" style="width:auto" aria-label="${esc(T("Sınıf"))}"><option value="">${T("Tüm sınıflar")}</option>${[...SK_FSINIF, ["bos", "Sınıflanmamış"], ["iade", "İade (gelen)"]].filter(([k]) => sinN.get(k) || F.sinif === k).map(([k, ad]) => `<option value="${k}" ${F.sinif === k ? "selected" : ""}>${T(ad)} (${nf0.format(sinN.get(k) || 0)})</option>`).join("")}</select>
         <select class="i" id="ftSat" style="width:auto;max-width:260px" aria-label="${esc(T("Satıcı"))}"><option value="">${T("Tüm satıcılar")}</option>${SL.filter(s => satN.get(s.vkn) || F.sat === s.vkn).sort((a, b) => String(a.ad).localeCompare(String(b.ad), "tr")).map(s => `<option value="${esc(s.vkn)}" ${F.sat === s.vkn ? "selected" : ""}>${esc(s.ad || s.vkn)} (${nf0.format(satN.get(s.vkn) || 0)})</option>`).join("")}</select>
         <input class="i" id="ftQ" placeholder="${esc(T("Satıcı ya da fatura no"))}" value="${esc(F.q)}" style="width:200px">${filtreli ? `<button class="btn sm" id="ftTem">${icon("x")} ${T("Filtreleri temizle")}</button>${filtreliB(true)}` : ""}</div>
       <div class="tw">${L.length ? `<table class="t compact"><thead><tr><th>${T("Tarih")}</th><th>${T("Fatura no")}</th><th>${T("Satıcı")}</th><th class="r">${T("Matrah")}</th><th class="r">${T("KDV")}</th><th class="r">${T("Fatura toplamı")}</th><th>${T("Sınıf")}</th><th data-nosort>${T("Bu faturanın sınıfı")}</th></tr></thead><tbody>
-      ${L.slice(0, 500).map(x => `<tr><td data-v="${x.f[0]}">${fdate(x.f[0])}</td><td><span class="faint">${esc(x.f[1])}</span>${x.f[14] ? ` <button type="button" class="badge ${x.f[14] === 2 ? "warn" : ""} linklike" data-ftduz="${esc(x.ettn)}" title="${esc(T("Elle girilen fatura: düzenlemek için tıklayın"))}">${x.f[14] === 2 ? T("tutar yazın") : T("elle")} ✎</button>` : ""}</td><td>${esc(x.f[3])}${x.f[12] ? ` <span class="faint" title="${esc(x.f[13] || "")}">· ${T("abone")} ${esc(x.f[12])}</span>` : ""}</td><td class="r num">${nf2.format(skMat(x.f[7], x.f[6]))}</td><td class="r num" title="${esc((x.f[7] || []).map(k => "%" + nf0.format(+k[0]) + ": " + nf2.format(+k[2] || 0)).join(" · "))}">${nf2.format(x.kdv)}</td><td class="r num">${nf2.format(+x.f[9] || 0)}</td><td>${rozet(x.s)}</td><td>${x.s === "iade" ? "" : sec(`data-ftfat="${esc(x.ettn)}"`, FA.tek[x.ettn] || "", T("Satıcıya göre"))}</td></tr>`).join("")}</tbody></table>${L.length > 500 ? `<div class="hint" style="padding:8px 16px">${T("İlk 500 fatura gösteriliyor; süzgeçle daraltın.")}</div>` : ""}` : `<div class="empty">${T("Bu filtrelere uyan fatura yok.")}</div>`}</div></details>` : "";
-  Ic.innerHTML = `<div class="ft-ust"><section class="panel"><div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("Alış KDV'si")} <span class="muted" style="font-weight:400">· ${esc(islAd(SK.isl))} · ${ayAdi(+F.ay.slice(5, 7) - 1)} ${F.ay.slice(0, 4)}</span></h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="i" id="ftAy" style="width:auto" aria-label="${esc(T("Ay"))}">${FA.aylar.slice().reverse().map(a => `<option value="${a}" ${a === F.ay ? "selected" : ""}>${ayAdi(+a.slice(5, 7) - 1)} ${a.slice(0, 4)}</option>`).join("")}</select><label class="btn sm" title="${esc(T("E-fatura portalından indirilen gelen fatura XML / ZIP dosyaları; ürün alış fiyatları da buradan güncellenir"))}">${icon("plus")} ${T("Alış faturası yükle (XML / ZIP)")}<input type="file" data-ftaly accept=".xml,.zip,text/xml,application/xml,application/zip" multiple hidden></label><button class="btn sm" id="ftEk" title="${esc(T("E-fatura portalında olmayan kâğıt / e-arşiv faturalar (telefon, internet, su …)"))}">${icon("plus")} ${T("Elle fatura ekle")}</button><button class="btn sm" id="ftKop" title="${esc(T("Geçen ay elle girdiğiniz faturaları bu aya tutarsız olarak kopyalar; yalnız tutarları yazarsınız"))}">${T("Geçen aydan kopyala")}</button><button class="btn sm" id="ftCsv">${icon("dl")} ${T("Excel'e aktar (CSV)")}</button>${ben.some(x => !x.f[14]) ? `<button class="btn sm ghost" id="ftSil">${T("Bu ayın e-faturalarını sil")}</button>` : ""}</div></div>
+      ${L.slice(0, 500).map(x => `<tr><td data-v="${x.f[0]}">${fdate(x.f[0])}</td><td><span class="faint">${esc(x.f[1])}</span>${x.f[14] ? ` <button type="button" class="badge ${x.f[14] === 2 ? "warn" : ""} linklike" data-ftduz="${esc(x.ettn)}" title="${esc(T("Elle girilen fatura: düzenlemek için tıklayın"))}">${x.f[14] === 2 ? T("tutar yazın") : T("elle")} ✎</button>` : ""}</td><td>${esc(x.f[3])}${x.f[12] ? ` <span class="faint" title="${esc(x.f[13] || "")}">· ${T("abone")} ${esc(x.f[12])}</span>` : ""}</td><td class="r num">${nf2.format(skMat(x.f[7], x.f[6]))}</td><td class="r num" title="${esc((x.f[7] || []).map(k => "%" + nf0.format(+k[0]) + ": " + nf2.format(+k[2] || 0)).join(" · "))}">${nf2.format(x.kdv)}</td><td class="r num">${nf2.format(+x.f[9] || 0)}</td><td>${rozet(x.s)}</td><td>${x.f[5] === "I" ? `<select class="i" data-ftfat="${esc(x.ettn)}" style="width:auto;height:28px;padding-top:0;padding-bottom:0"><option value="">${T("İade (gelen)")}</option><option value="disi" ${x.s === "disi" ? "selected" : ""}>${T("İş dışı")}</option></select>` : sec(`data-ftfat="${esc(x.ettn)}"`, FA.tek[x.ettn] || "", T("Satıcıya göre"))}</td></tr>`).join("")}</tbody></table>${L.length > 500 ? `<div class="hint" style="padding:8px 16px">${T("İlk 500 fatura gösteriliyor; süzgeçle daraltın.")}</div>` : ""}` : `<div class="empty">${T("Bu filtrelere uyan fatura yok.")}</div>`}</div></details>` : "";
+  Ic.innerHTML = `<div class="ft-ust"><section class="panel"><div class="panel-h" style="gap:10px;flex-wrap:wrap"><h2>${T("Gelen fatura KDV'si")} <span class="muted" style="font-weight:400">· ${esc(islAd(SK.isl))} · ${ayAdi(+F.ay.slice(5, 7) - 1)} ${F.ay.slice(0, 4)}</span></h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="i" id="ftAy" style="width:auto" aria-label="${esc(T("Ay"))}">${FA.aylar.slice().reverse().map(a => `<option value="${a}" ${a === F.ay ? "selected" : ""}>${ayAdi(+a.slice(5, 7) - 1)} ${a.slice(0, 4)}</option>`).join("")}</select><label class="btn sm" title="${esc(T("E-fatura portalından indirilen gelen fatura XML / ZIP dosyaları; ürün alış fiyatları da buradan güncellenir"))}">${icon("plus")} ${T("Gelen fatura yükle (XML / ZIP)")}<input type="file" data-ftaly accept=".xml,.zip,text/xml,application/xml,application/zip" multiple hidden></label><button class="btn sm" id="ftEk" title="${esc(T("E-fatura portalında olmayan kâğıt / e-arşiv faturalar (telefon, internet, su …)"))}">${icon("plus")} ${T("Elle fatura ekle")}</button><button class="btn sm" id="ftKop" title="${esc(T("Geçen ay elle girdiğiniz faturaları bu aya tutarsız olarak kopyalar; yalnız tutarları yazarsınız"))}">${T("Geçen aydan kopyala")}</button><button class="btn sm" id="ftCsv">${icon("dl")} ${T("Excel'e aktar (CSV)")}</button>${ben.some(x => !x.f[14]) ? `<button class="btn sm ghost" id="ftSil">${T("Bu ayın e-faturalarını sil")}</button>` : ""}</div></div>
     ${ben.length ? `<div class="tw" style="margin-top:10px"><table class="t compact" data-nosort><thead><tr><th>${T("Sınıf")}</th><th class="r">${T("Fatura")}</th><th class="r" title="${esc(T("Faturaların kendi yazdığı KDV matrahlarının toplamı (KDV'siz / istisna matrahlar dahil). Oran başına matrah için KDV tutarının üzerine gelin."))}">${T("KDV matrahı")}</th>${oranlar.map(o => `<th class="r">KDV %${nf0.format(o)}</th>`).join("")}<th class="r">${T("KDV toplamı")}</th>${digerVar ? `<th class="r" title="${esc(T("KDV matrahına girmeyen diğer vergiler (ör. özel iletişim vergisi); KDV toplamına katılmaz. KDV matrahının içinde olan vergiler (ör. elektrik tüketim vergisi) matrahta sayılır, burada tekrar gösterilmez; • işaretinin üzerine gelince tutarı görünür."))}">${T("Diğer vergi")}</th>` : ""}${disiVar ? skDisiTh() : ""}<th class="r" title="${esc(T("Faturaların ödenecek tutarları toplamı"))}">${T("Fatura toplamı")}</th></tr></thead><tbody>
-      ${sat(T("Mal alışı"), tMal)}${sat(T("Masraf"), tMas)}${sat(`<b>${T("İndirilecek KDV (mal + masraf)")}</b>`, tTop, "sk-ftt")}
-      ${tDis.n ? sat(T("İş dışı (hariç)"), tDis, "muted", T("Toplama katılmaz")) : ""}${tBos.n ? sat(`<span class="badge warn">${T("Sınıflanmamış")}</span> ${T("(hariç)")}`, tBos, "", T("Aşağıdaki satıcı listesinden sınıfını seçin; seçilene kadar toplama katılmaz")) : ""}${tIade.n ? sat(T("İade faturaları (hariç)"), tIade, "muted", T("Toplama katılmaz")) : ""}</tbody></table></div>
-    <div class="hint" style="padding:8px 16px 12px">${T("Yalnız yüklediğiniz e-faturalar sayılır: bu ay {n} fatura yüklü; portaldaki sayıyla karşılaştırın. Kâğıt fatura ve fişler burada yoktur. Rakamlar bilgi içindir, beyannamenin yerine geçmez.", { n: nf0.format(ben.length) })}${tBos.n ? ` <b>${T("{n} fatura sınıflanmamış; toplamın dışında.", { n: nf0.format(tBos.n) })}</b>` : ""}${bosN ? ` <b>${T("Geçen aydan kopyalanan {n} faturanın tutarı yazılmadı; fatura listesinde 'tutar yazın' işaretlidir.", { n: nf0.format(bosN) })}</b>` : ""}</div>` : `<div class="empty">${T("Bu ayda bu eczaneye bağlı alış faturası yok.")}</div>`}${altHtml}</section>
+      ${sat(T("Mal alışı"), tMal)}${sat(T("Masraf"), tMas)}${tIade.n ? sat(T("İade (gelen)"), tIade, "", T("Size kesilen iade faturaları: KDV'si indirilecek KDV'ye katılır. KDV'ye girmeyecekse fatura listesinden 'İş dışı' yapın.")) : ""}${sat(`<b>${T("İndirilecek KDV (mal + masraf + iade)")}</b>`, tTop, "sk-ftt")}
+      ${tDis.n ? sat(T("İş dışı (hariç)"), tDis, "muted", T("Toplama katılmaz")) : ""}${tBos.n ? sat(`<span class="badge warn">${T("Sınıflanmamış")}</span> ${T("(hariç)")}`, tBos, "", T("Aşağıdaki satıcı listesinden sınıfını seçin; seçilene kadar toplama katılmaz")) : ""}</tbody></table></div>
+    <div class="hint" style="padding:8px 16px 12px">${T("Yalnız yüklediğiniz e-faturalar sayılır: bu ay {n} fatura yüklü; portaldaki sayıyla karşılaştırın. Kâğıt fatura ve fişler burada yoktur. Rakamlar bilgi içindir, beyannamenin yerine geçmez.", { n: nf0.format(ben.length) })}${tBos.n ? ` <b>${T("{n} fatura sınıflanmamış; toplamın dışında.", { n: nf0.format(tBos.n) })}</b>` : ""}${bosN ? ` <b>${T("Geçen aydan kopyalanan {n} faturanın tutarı yazılmadı; fatura listesinde 'tutar yazın' işaretlidir.", { n: nf0.format(bosN) })}</b>` : ""}</div>` : `<div class="empty">${T("Bu ayda bu eczaneye bağlı gelen fatura yok.")}</div>`}${altHtml}</section>
     ${satHtml}</div>`;
   const yaz = async () => { try { await skFatAyarYaz(); } catch (er) { toast(errMsg(er), true); } ciz(); };
   $("#ftAy", Ic).onchange = e => { F.ay = e.target.value; F.sat = ""; ciz(); };
@@ -38512,7 +39173,7 @@ function skFatCiz(Ic, A, ciz, islAd) {
   if ($("#ftS", Ic)) { $("#ftS", Ic).onchange = e => { F.sinif = e.target.value; ciz(); }; $("#ftSat", Ic).onchange = e => { F.sat = e.target.value; ciz(); }; skAnlik($("#ftQ", Ic), F, ciz); }
   if ($("#ftTem", Ic)) $("#ftTem", Ic).onclick = () => { Object.assign(F, { q: "", sinif: "", sat: "" }); ciz(); };
   $("#ftCsv", Ic).onclick = () => { const lines = [[T("Tarih"), T("Fatura no"), T("Satıcı"), T("Sınıf"), T("Matrah"), ...oranlar.map(o => "KDV %" + o), T("KDV toplamı"), T("Diğer vergi"), T("Fatura toplamı"), T("Abone"), T("Kaynak"), "ETTN"].map(csvCell).join(";")];
-    for (const x of ben.slice().sort((a, b) => (a.f[0] < b.f[0] ? -1 : 1))) lines.push([x.f[0], x.f[1], x.f[3], x.s === "" ? T("Sınıflanmamış") : x.s === "iade" ? T("İade") : T(sAd[x.s]), r2(skMat(x.f[7], x.f[6])), ...oranlar.map(o => r2((x.f[7] || []).filter(k => +k[0] === o).reduce((t, k) => t + (+k[2] || 0), 0))), x.kdv, r2(+x.f[8] || 0), r2(+x.f[9] || 0), x.f[12] ? `="${x.f[12]}"` : "", x.f[14] ? T("elle") : T("e-fatura"), x.f[14] ? "" : x.ettn].map(csvCell).join(";"));
+    for (const x of ben.slice().sort((a, b) => (a.f[0] < b.f[0] ? -1 : 1))) lines.push([x.f[0], x.f[1], x.f[3], x.s === "" ? T("Sınıflanmamış") : x.s === "iade" ? T("İade (gelen)") : T(sAd[x.s]), r2(skMat(x.f[7], x.f[6])), ...oranlar.map(o => r2((x.f[7] || []).filter(k => +k[0] === o).reduce((t, k) => t + (+k[2] || 0), 0))), x.kdv, r2(+x.f[8] || 0), r2(+x.f[9] || 0), x.f[12] ? `="${x.f[12]}"` : "", x.f[14] ? T("elle") : T("e-fatura"), x.f[14] ? "" : x.ettn].map(csvCell).join(";"));
     download(`${T("faturalar-kdv")}-${F.ay}.csv`, "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8"); };
   if ($("#ftSil", Ic)) $("#ftSil", Ic).onclick = async () => { if (!(await confirmBox(T("{ay} ayında {e} için yüklenen {n} e-faturanın özeti silinsin mi? Elle girdiğiniz faturalar, alış fiyatları ve başka hiçbir kayıt etkilenmez.", { ay: `${ayAdi(+F.ay.slice(5, 7) - 1)} ${F.ay.slice(0, 4)}`, e: islAd(SK.isl), n: nf0.format(ben.filter(x => !x.f[14]).length) }), T("Sil")))) return;
     try { for (const x of ben) { if (x.f[14]) continue; delete M.F[x.ettn]; delete FA.tek[x.ettn]; } await skFatYaz(F.ay); if (!Object.keys(M.F).length) FA.aylar = FA.aylar.filter(a => a !== F.ay); await skFatAyarYaz(); } catch (er) { toast(errMsg(er), true); } ciz(); };
@@ -38581,9 +39242,9 @@ function skAyarCiz(Ic, ciz) {
 /* Notlar'daki KDV takibi için: bir ayın, eczane başına Faturalar · KDV rakamları (sekmedeki tablolarla aynı kurallar: mal + masraf; SGK + kurum + iade + POS) */
 async function skKdvOzet(ay) {
   const FA = await skFatAyar(), M = await skFatAy(ay), Sa = await skSatAy(ay), r2 = v => Math.round(v * 100) / 100, O = {};
-  const al = i => (O[i] = O[i] || { alis: 0, alN: 0, bos: 0, satis: 0, gidN: 0, pos: false, posN: 0, k: { mal: 0, masraf: 0, sgk: 0, kurum: 0, iade: 0, pos: 0 } }), kdv = L => (L || []).reduce((s, k) => s + (+k[2] || 0), 0);
-  for (const [ettn, f] of Object.entries(M.F)) { const i = /^isl:/.test(f[4]) ? +f[4].slice(4) : +FA.alici[f[4]] || 0; if (!i) continue; const s = skFatSinif(FA, ettn, f), o = al(i);
-    if (s === "mal" || s === "masraf") { o.alis += r2(kdv(f[7])); o.k[s] += r2(kdv(f[7])); o.alN++; } else if (s === "") o.bos++; }
+  const al = i => (O[i] = O[i] || { alis: 0, alN: 0, alTum: 0 /* sınıfı ne olursa olsun yüklü gelen fatura */, bos: 0, satis: 0, gidN: 0, pos: false, posN: 0, k: { mal: 0, masraf: 0, iadeg: 0 /* gelen iade faturaları: indirilecek KDV */, sgk: 0, kurum: 0, iade: 0, pos: 0 } }), kdv = L => (L || []).reduce((s, k) => s + (+k[2] || 0), 0);
+  for (const [ettn, f] of Object.entries(M.F)) { const i = /^isl:/.test(f[4]) ? +f[4].slice(4) : +FA.alici[f[4]] || 0; if (!i) continue; const s = skFatSinif(FA, ettn, f), o = al(i); o.alTum++;
+    if (s === "mal" || s === "masraf" || s === "iade") { o.alis += r2(kdv(f[7])); o.k[s === "iade" ? "iadeg" : s] += r2(kdv(f[7])); o.alN++; } else if (s === "") o.bos++; }
   for (const g of Object.values(Sa.G)) { const i = +FA.alici[g[8]] || 0; if (!i) continue; const o = al(i); o.satis += r2(kdv(g[5])); o.k[/IADE/.test(g[3]) ? "iade" : g[3] === "SGK" ? "sgk" : "kurum"] += r2(kdv(g[5])); o.gidN++; }
   for (const [i, P] of Object.entries(Sa.P)) { const o = al(+i); o.satis += r2(kdv(P.k)); o.k.pos += r2(kdv(P.k)); o.pos = true; o.posN = +P.n || 0; }
   for (const o of Object.values(O)) { o.alis = r2(o.alis); o.satis = r2(o.satis); for (const k of Object.keys(o.k)) o.k[k] = r2(o.k[k]); }
@@ -38601,7 +39262,9 @@ async function skAlisYukle(fs, isl, islAd) {
         for (const [ad, m] of metin) { try { OK.push(skFaturaOku(m)); } catch (er) { kotu(ad, er); } }
         /* giden (eczanenin kestiği) faturalar alış değildir; satış KDV'sine yazılır: satıcısı daha önce 'alıcı' olarak görülmüş bir VKN ise ya da aynı satıcı bu yüklemede 3+ farklı alıcıya fatura kesmişse */
         const kendi = new Set(Object.keys((await skFatAyar()).alici)); try { for (const v of Object.keys((await ayarG("efatura"))?.alici || {})) kendi.add(v); } catch { /* yoksay */ }
-        const sa = new Map(); for (const F of OK) { if (!F.satVkn) continue; if (!sa.has(F.satVkn)) sa.set(F.satVkn, new Set()); sa.get(F.satVkn).add(F.alVkn || "?"); } for (const [v, s] of sa) if (s.size >= 3) kendi.add(v);
+        const sa = new Map(); for (const F of OK) { if (!F.satVkn) continue; if (!sa.has(F.satVkn)) sa.set(F.satVkn, new Set()); sa.get(F.satVkn).add(F.alVkn || "?"); } /* "3+ farklı alıcı" kestirimi yalnız eczaneler henüz tanınmıyorken (ilk yükleme) kullanılır: eczaneler tanındıktan sonra başka bir satıcının (örn. bir deponun
+           üç ayrı alıcıya kestiği) faturaları "bizim kestiğimiz" sanılıp giden tarafına yazılmasın. */
+        const kendiVar = kendi.size > 0; for (const [v, s] of sa) if (!kendiVar && s.size >= 3) kendi.add(v);
         for (const F of OK) { if (F.satVkn && kendi.has(F.satVkn)) { giden++; if (F.ettn && F.tarih) GL.push(F); continue; }
           if (F.ettn && F.tarih) FL.push(F);
           if (F.tip.includes("IADE")) { iade++; continue; } nBs += skBsizIsle(BS, FA0, F, A2); if (!F.satir.length || !F.tarih) { bos++; continue; } nF++; if (F.alici) alici.add(F.alici);
@@ -38609,7 +39272,7 @@ async function skAlisYukle(fs, isl, islAd) {
         if (!nF && !FL.length && !GL.length) throw new Error(T("Seçilen dosyalarda e-fatura bulunamadı.") + (hata ? " " + T("{n} dosya okunamadı.", { n: hata }) : ""));
         if (nF || nBs) await skAlisYaz({ yuklendi: new Date().toISOString(), A: A2 }); const bsDeg = BS.degisti; delete BS.degisti; if (bsDeg) await skBsizYaz(); const bsYeni = Object.keys(BS.S).length - bsBek0;
         const fr = FL.length ? await skFatEkle(FL, isl) : null, gr = GL.length ? await skSatEkle(GL, isl) : null;
-        toast(T("{f} fatura okundu, {u} ürünün alış fiyatı güncellendi.", { f: nf0.format(nF), u: nf0.format(nU) }) + (iade ? " " + T("{n} iade faturası atlandı.", { n: iade }) : "") + (bos ? " " + T("{n} faturada barkodlu ürün satırı yoktu.", { n: bos }) : "") + (hata ? " " + T("{n} dosya okunamadı.", { n: hata }) : "") + (nBs ? " " + T("{n} barkodsuz satır, daha önceki eşleştirmenizle ürüne yazıldı.", { n: nf0.format(nBs) }) : "") + (bsYeni > 0 ? " " + T("{n} yeni barkodsuz satır eşleştirme bekliyor (Stok ve sipariş › Kontrol).", { n: nf0.format(bsYeni) }) : "") + (gr ? " " + T("{n} giden (sizin kestiğiniz) fatura satış KDV'sine yazıldı.", { n: nf0.format(GL.length) }) : "")
+        toast(T("{f} fatura okundu, {u} ürünün alış fiyatı güncellendi.", { f: nf0.format(nF), u: nf0.format(nU) }) + (iade ? " " + T("{n} iade faturası atlandı.", { n: iade }) : "") + (bos ? " " + T("{n} faturada barkodlu ürün satırı yoktu.", { n: bos }) : "") + (hata ? " " + T("{n} dosya okunamadı.", { n: hata }) : "") + (nBs ? " " + T("{n} barkodsuz satır, daha önceki eşleştirmenizle ürüne yazıldı.", { n: nf0.format(nBs) }) : "") + (bsYeni > 0 ? " " + T("{n} yeni barkodsuz satır eşleştirme bekliyor (Stok ve sipariş › Kontrol).", { n: nf0.format(bsYeni) }) : "") + (gr ? " " + T("{n} giden (sizin kestiğiniz) fatura KDV'ye yazıldı.", { n: nf0.format(GL.length) }) : "")
           + (fr ? " " + T("KDV özetine {y} yeni fatura eklendi.", { y: nf0.format(fr.yeni) }) + (fr.vardi ? " " + T("{n} fatura daha önce yüklenmişti; yeniden sayılmadı.", { n: nf0.format(fr.vardi) }) : "") + (fr.yeniAl.length ? " " + fr.yeniAl.slice(0, 3).map(([a, i]) => T("Alıcı {a} → {e}.", { a: a || "?", e: islAd(i) })).join(" ") : "") : ""));
         if (hataL.length) bilgiBox(`<h3 style="margin:0 0 6px">${T("Okunamayan dosyalar · {n}", { n: hataL.length })}</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">${T("Bu dosyalar hiçbir yere yazılmadı; diğer faturalar işlendi. e-irsaliye ve yanıt dosyaları fatura olmadığı için zaten sayılmaz.")}</div><div style="display:grid;gap:8px">${hataL.slice(0, 300).map(([a, n]) => `<div style="border-top:1px solid var(--line);padding-top:8px"><div style="overflow-wrap:anywhere;font-size:13px">${esc(a)}</div><div class="neg" style="font-size:12.5px">${esc(n)}</div></div>`).join("")}</div>`); }
       catch (er) { toast(errMsg(er), true); }
@@ -38706,7 +39369,7 @@ function pdfFatura(S) {
    alış ve satış faturalarından KDV özeti (19w-stok-fatura.js). İkisi aynı kayıtları kullanmaya devam eder (ayar "arac_kdv", "stok_fat_*", "stok_sat_*").
    ===================================================================== */
 async function viewKdv(m) {
-  m.innerHTML = `<div class="page-head"><div><h1>${T("KDV")}</h1><p class="lead">${T("KDV takibi ve faturalardan alış / satış KDV'si")}</p></div></div><div id="kdvSayfa"><div class="loading" style="padding:18px">${T("Yükleniyor…")}</div></div>`;
+  m.innerHTML = `<div class="page-head"><div><h1>${T("KDV")}</h1><p class="lead">${T("KDV takibi ve faturalardan gelen / giden fatura KDV'si")}</p></div></div><div id="kdvSayfa"><div class="loading" style="padding:18px">${T("Yükleniyor…")}</div></div>`;
   const B = $("#kdvSayfa", m), ECZ = eczIsletmeleri();
   if (!S.lk.isletmeler.length) { B.innerHTML = `<div class="empty">${T("Önce Tanımlar'dan bir işletme ekleyin.")}</div>`; return; }
   try { const k = await ayarG("arac_kdv"); KDV.K = k ? ayarTaban(kdvDuzle(k)) : kdvDuzle(kdvBos());   /* taban, düzenlenmiş (kimlikli) hal: birleştirme satır kimliğiyle yapılır */ await skFatAyar(); } catch (e) { B.innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; return; }
@@ -38993,6 +39656,9 @@ function pfFindTwin(pool, used, w) {
   for (const h of pool) {
     if (used.has(h.id) || h.tarih !== w.tarih || +h.hesap_id !== +w.hesap_id || h.yon !== w.yon || h.para_birimi !== w.para_birimi) continue;
     const hs = String(h.ek?.Sembol || "").toUpperCase(); if (sym && hs && hs !== sym) continue;
+    /* işlem türü de aynı olmalı: elle girilmiş para yatırma (Deposit) bir alımla (Buy) eşleşip onun kaydına dönüşmesin. Tür, kategoriden ve varsa "İşlem" bilgisinden anlaşılır. */
+    if (w.kategori_id != null && h.kategori_id != null && +h.kategori_id !== +w.kategori_id) continue;
+    if (w.ek?.İşlem && h.ek?.İşlem && h.ek.İşlem !== w.ek.İşlem) continue;
     const d = Math.abs(+h.tutar - w.tutar); if (d <= tol && d < bd) { best = h; bd = d; }
   }
   return best;
